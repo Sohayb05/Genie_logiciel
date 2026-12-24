@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_05" targetNamespace="http://centre-formation/bpmn">
+<bpmn:collaboration id="Collab" name="Évaluer et délivrer l&#x27;attestation"><bpmn:participant id="Pool" name="Centre de formation" processRef="Process_1"/><bpmn:participant id="Ext" name="Stagiaire"/><bpmn:messageFlow id="Msg_0" name="Avis de non-délivrance" sourceRef="N_n" targetRef="Ext"/><bpmn:messageFlow id="Msg_1" name="Attestation" sourceRef="N_i" targetRef="Ext"/></bpmn:collaboration>
+<bpmn:process id="Process_1" name="Évaluer et délivrer l&#x27;attestation" isExecutable="false"><bpmn:laneSet id="LS"><bpmn:lane id="Lane_0" name="Application"><bpmn:flowNodeRef>N_d</bpmn:flowNodeRef><bpmn:flowNodeRef>N_g</bpmn:flowNodeRef><bpmn:flowNodeRef>N_n</bpmn:flowNodeRef><bpmn:flowNodeRef>N_y</bpmn:flowNodeRef><bpmn:flowNodeRef>N_h</bpmn:flowNodeRef><bpmn:flowNodeRef>N_i</bpmn:flowNodeRef><bpmn:flowNodeRef>N_z</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="Lane_1" name="Formateur"><bpmn:flowNodeRef>N_a</bpmn:flowNodeRef><bpmn:flowNodeRef>N_b</bpmn:flowNodeRef><bpmn:flowNodeRef>N_c</bpmn:flowNodeRef></bpmn:lane><bpmn:lane id="Lane_2" name="Responsable pédagogique"><bpmn:flowNodeRef>N_v</bpmn:flowNodeRef></bpmn:lane></bpmn:laneSet>
+<bpmn:startEvent id="N_a" name="Session terminée"><bpmn:outgoing>Flow_0</bpmn:outgoing></bpmn:startEvent>
+<bpmn:manualTask id="N_b" name="Évaluer les stagiaires"><bpmn:incoming>Flow_0</bpmn:incoming><bpmn:outgoing>Flow_1</bpmn:outgoing></bpmn:manualTask>
+<bpmn:userTask id="N_c" name="Saisir les résultats"><bpmn:incoming>Flow_1</bpmn:incoming><bpmn:outgoing>Flow_2</bpmn:outgoing><bpmn:dataOutputAssociation id="As_c_0"><bpmn:targetRef>Ref_c_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:userTask>
+<bpmn:serviceTask id="N_d" name="Vérifier l&#x27;assiduité et le résultat"><bpmn:incoming>Flow_2</bpmn:incoming><bpmn:outgoing>Flow_3</bpmn:outgoing><bpmn:property id="Prop_d" name="__targetRef_placeholder"/><bpmn:dataInputAssociation id="As_d_0"><bpmn:sourceRef>Ref_d_0</bpmn:sourceRef><bpmn:targetRef>Prop_d</bpmn:targetRef></bpmn:dataInputAssociation><bpmn:dataInputAssociation id="As_d_1"><bpmn:sourceRef>Ref_d_1</bpmn:sourceRef><bpmn:targetRef>Prop_d</bpmn:targetRef></bpmn:dataInputAssociation></bpmn:serviceTask>
+<bpmn:exclusiveGateway id="N_g" name="Conditions remplies ?"><bpmn:incoming>Flow_3</bpmn:incoming><bpmn:outgoing>Flow_4</bpmn:outgoing><bpmn:outgoing>Flow_5</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:serviceTask id="N_n" name="Notifier la non-délivrance"><bpmn:incoming>Flow_5</bpmn:incoming><bpmn:outgoing>Flow_6</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:endEvent id="N_y" name="Attestation non délivrée"><bpmn:incoming>Flow_6</bpmn:incoming></bpmn:endEvent>
+<bpmn:userTask id="N_v" name="Valider l&#x27;attestation"><bpmn:incoming>Flow_4</bpmn:incoming><bpmn:outgoing>Flow_7</bpmn:outgoing><bpmn:property id="Prop_v" name="__targetRef_placeholder"/><bpmn:dataInputAssociation id="As_v_0"><bpmn:sourceRef>Ref_v_0</bpmn:sourceRef><bpmn:targetRef>Prop_v</bpmn:targetRef></bpmn:dataInputAssociation></bpmn:userTask>
+<bpmn:serviceTask id="N_h" name="Générer l&#x27;attestation en PDF"><bpmn:incoming>Flow_7</bpmn:incoming><bpmn:outgoing>Flow_8</bpmn:outgoing><bpmn:dataOutputAssociation id="As_h_0"><bpmn:targetRef>Ref_h_0</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:serviceTask>
+<bpmn:serviceTask id="N_i" name="Envoyer l&#x27;attestation"><bpmn:incoming>Flow_8</bpmn:incoming><bpmn:outgoing>Flow_9</bpmn:outgoing><bpmn:property id="Prop_i" name="__targetRef_placeholder"/><bpmn:dataInputAssociation id="As_i_0"><bpmn:sourceRef>Ref_i_0</bpmn:sourceRef><bpmn:targetRef>Prop_i</bpmn:targetRef></bpmn:dataInputAssociation></bpmn:serviceTask>
+<bpmn:endEvent id="N_z" name="Attestation envoyée"><bpmn:incoming>Flow_9</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="Flow_0" sourceRef="N_a" targetRef="N_b"/>
+<bpmn:sequenceFlow id="Flow_1" sourceRef="N_b" targetRef="N_c"/>
+<bpmn:sequenceFlow id="Flow_2" sourceRef="N_c" targetRef="N_d"/>
+<bpmn:sequenceFlow id="Flow_3" sourceRef="N_d" targetRef="N_g"/>
+<bpmn:sequenceFlow id="Flow_4" sourceRef="N_g" targetRef="N_v" name="oui"/>
+<bpmn:sequenceFlow id="Flow_5" sourceRef="N_g" targetRef="N_n" name="non"/>
+<bpmn:sequenceFlow id="Flow_6" sourceRef="N_n" targetRef="N_y"/>
+<bpmn:sequenceFlow id="Flow_7" sourceRef="N_v" targetRef="N_h"/>
+<bpmn:sequenceFlow id="Flow_8" sourceRef="N_h" targetRef="N_i"/>
+<bpmn:sequenceFlow id="Flow_9" sourceRef="N_i" targetRef="N_z"/>
+<bpmn:dataObject id="Data_0" name="Évaluation"/><bpmn:dataObject id="Data_1" name="Feuille de présence"/><bpmn:dataObject id="Data_2" name="Attestation"/><bpmn:dataObjectReference id="Ref_c_0" name="Évaluation" dataObjectRef="Data_0"/><bpmn:dataObjectReference id="Ref_d_0" name="Feuille de présence" dataObjectRef="Data_1"/><bpmn:dataObjectReference id="Ref_d_1" name="Évaluation" dataObjectRef="Data_0"/><bpmn:dataObjectReference id="Ref_v_0" name="Évaluation" dataObjectRef="Data_0"/><bpmn:dataObjectReference id="Ref_h_0" name="Attestation" dataObjectRef="Data_2"/><bpmn:dataObjectReference id="Ref_i_0" name="Attestation" dataObjectRef="Data_2"/></bpmn:process>
+<bpmndi:BPMNDiagram id="Diagram"><bpmndi:BPMNPlane id="Plane" bpmnElement="Collab"><bpmndi:BPMNShape id="Pool_di" bpmnElement="Pool" isHorizontal="true"><dc:Bounds x="60" y="190" width="2125" height="820"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="90" y="190" width="2095" height="410"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="90" y="600" width="2095" height="205"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="90" y="805" width="2095" height="205"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Ext_di" bpmnElement="Ext" isHorizontal="true"><dc:Bounds x="60" y="80" width="2125" height="60"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N_a_di" bpmnElement="N_a"><dc:Bounds x="172" y="662" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="148" y="702" width="84" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N_b_di" bpmnElement="N_b"><dc:Bounds x="320" y="640" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Ref_c_0_di" bpmnElement="Ref_c_0"><dc:Bounds x="546" y="734" width="28" height="38"/><bpmndi:BPMNLabel><dc:Bounds x="520" y="773" width="80" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N_c_di" bpmnElement="N_c"><dc:Bounds x="505" y="640" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Ref_d_0_di" bpmnElement="Ref_d_0"><dc:Bounds x="689" y="324" width="28" height="38"/><bpmndi:BPMNLabel><dc:Bounds x="663" y="363" width="80" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Ref_d_1_di" bpmnElement="Ref_d_1"><dc:Bounds x="773" y="324" width="28" height="38"/><bpmndi:BPMNLabel><dc:Bounds x="747" y="363" width="80" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N_d_di" bpmnElement="N_d"><dc:Bounds x="690" y="230" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N_g_di" bpmnElement="N_g" isMarkerVisible="true"><dc:Bounds x="905" y="245" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="888" y="214" width="84" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N_n_di" bpmnElement="N_n"><dc:Bounds x="1060" y="435" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N_y_di" bpmnElement="N_y"><dc:Bounds x="1282" y="457" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1258" y="497" width="84" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Ref_v_0_di" bpmnElement="Ref_v_0"><dc:Bounds x="1471" y="939" width="28" height="38"/><bpmndi:BPMNLabel><dc:Bounds x="1445" y="978" width="80" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N_v_di" bpmnElement="N_v"><dc:Bounds x="1430" y="845" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Ref_h_0_di" bpmnElement="Ref_h_0"><dc:Bounds x="1656" y="324" width="28" height="38"/><bpmndi:BPMNLabel><dc:Bounds x="1630" y="363" width="80" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N_h_di" bpmnElement="N_h"><dc:Bounds x="1615" y="230" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="Ref_i_0_di" bpmnElement="Ref_i_0"><dc:Bounds x="1841" y="324" width="28" height="38"/><bpmndi:BPMNLabel><dc:Bounds x="1815" y="363" width="80" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N_i_di" bpmnElement="N_i"><dc:Bounds x="1800" y="230" width="110" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="N_z_di" bpmnElement="N_z"><dc:Bounds x="2022" y="252" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1998" y="292" width="84" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="Flow_0_di" bpmnElement="Flow_0"><di:waypoint x="208" y="680"/><di:waypoint x="320" y="680"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="430" y="680"/><di:waypoint x="505" y="680"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="615" y="680"/><di:waypoint x="665" y="680"/><di:waypoint x="665" y="270"/><di:waypoint x="690" y="270"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="800" y="270"/><di:waypoint x="905" y="270"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="955" y="270"/><di:waypoint x="1405" y="270"/><di:waypoint x="1405" y="885"/><di:waypoint x="1430" y="885"/><bpmndi:BPMNLabel><dc:Bounds x="961" y="250" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="930" y="295"/><di:waypoint x="930" y="475"/><di:waypoint x="1060" y="475"/><bpmndi:BPMNLabel><dc:Bounds x="938" y="310" width="24" height="14"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="1170" y="475"/><di:waypoint x="1282" y="475"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"><di:waypoint x="1540" y="885"/><di:waypoint x="1590" y="885"/><di:waypoint x="1590" y="270"/><di:waypoint x="1615" y="270"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8"><di:waypoint x="1725" y="270"/><di:waypoint x="1800" y="270"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9"><di:waypoint x="1910" y="270"/><di:waypoint x="2022" y="270"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="As_c_0_di" bpmnElement="As_c_0"><di:waypoint x="560" y="720"/><di:waypoint x="560" y="734"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="As_d_0_di" bpmnElement="As_d_0"><di:waypoint x="703" y="324"/><di:waypoint x="703" y="310"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="As_d_1_di" bpmnElement="As_d_1"><di:waypoint x="787" y="324"/><di:waypoint x="787" y="310"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="As_v_0_di" bpmnElement="As_v_0"><di:waypoint x="1485" y="939"/><di:waypoint x="1485" y="925"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="As_h_0_di" bpmnElement="As_h_0"><di:waypoint x="1670" y="310"/><di:waypoint x="1670" y="324"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="As_i_0_di" bpmnElement="As_i_0"><di:waypoint x="1855" y="324"/><di:waypoint x="1855" y="310"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Msg_0_di" bpmnElement="Msg_0"><di:waypoint x="1115" y="435"/><di:waypoint x="1115" y="140"/><bpmndi:BPMNLabel><dc:Bounds x="1121" y="150" width="90" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="Msg_1_di" bpmnElement="Msg_1"><di:waypoint x="1855" y="230"/><di:waypoint x="1855" y="140"/><bpmndi:BPMNLabel><dc:Bounds x="1861" y="150" width="90" height="28"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge></bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

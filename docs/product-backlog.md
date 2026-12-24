@@ -1,680 +1,615 @@
-# Product Backlog : Gestion de stock alimentaire
+# Product Backlog : Gestion d'un centre de formation
 
-Source : `README.md` du projet (cahier des charges). Les codes UC, EF, ENF et RG renvoient à ce document.
+Source : le cahier des charges ([README](../README.md)) et l'[analyse](analyse/). Les codes UC, EF, ENF et RG renvoient à ces documents.
+
+> **À faire valider par l'enseignant.** La consigne ne décrit pas le centre : les processus, les règles et les seuils sont des hypothèses de l'équipe.
 
 ## 1. Vision du produit
 
-Pour une société de produits alimentaires qui traite encore ses livraisons avec des factures papier,
-l'application web dématérialise la vérification des factures, les bons de livraison et le réapprovisionnement.
-Elle montre en temps réel les produits disponibles, en rupture et périmés, et trace chaque mouvement avec son auteur.
+Pour un centre de formation qui veut suivre ses sessions du besoin jusqu'à l'attestation,
+l'application web réunit la planification, les inscriptions, la facturation, les présences et les résultats.
+Elle évite les doubles réservations, respecte la capacité des sessions et donne à chaque stagiaire ses documents en ligne.
 
 ## 2. Epics
 
 | Epic | Objectif | UC | US | Points |
 |------|----------|----|----|--------|
-| Authentification et comptes | Réserver l'accès à des comptes personnels avec des rôles | UC01, UC02, UC03 | 5 | 15 |
-| Gestion du stock | Connaître et tenir à jour l'état du stock, par lots | UC04, UC05, UC06, UC07, UC08, UC09, UC10, UC11, UC12, UC13, UC14, UC28, UC29 | 12 | 29 |
-| Livraison et facturation | Vérifier les factures, livrer et traiter les réclamations | UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC27 | 9 | 29 |
-| Réapprovisionnement | Commander aux fournisseurs et réceptionner les livraisons | UC23, UC24, UC25, UC26 | 5 | 20 |
-| **Total** | | **29 UC** | **31** | **93** |
+| Comptes et accès | Réserver l'accès à des comptes personnels avec des rôles | UC01, UC02, UC03 | 3 | 13 |
+| Formations et sessions | Planifier et publier des sessions sans conflit | UC04, UC05, UC06, UC07, UC08, UC09 | 5 | 17 |
+| Inscriptions | Traiter les demandes et attribuer les places | UC10, UC11, UC12, UC13, UC14 | 4 | 16 |
+| Facturation | Facturer, encaisser et fournir les documents | UC15, UC16, UC17, UC18, UC19 | 5 | 15 |
+| Présences | Suivre l'assiduité et les absences | UC20, UC21, UC22, UC23, UC24 | 5 | 14 |
+| Évaluation et attestation | Évaluer les stagiaires et délivrer les attestations | UC25, UC26, UC27, UC28 | 4 | 13 |
+| **Total** | | **28 UC** | **26** | **88** |
 
 ## 3. Tableau récapitulatif
 
 | ID | Titre | Epic | UC | Priorité | Points | Sprint | Dépendances |
 |----|-------|------|----|----------|--------|--------|-------------|
-| US-01 | Se connecter à l'application | Authentification et comptes | UC01 | P0 | 5 | 1 | aucune |
-| US-02 | Verrouiller un compte après 5 échecs | Authentification et comptes | UC01 | P0 | 2 | 3 | US-01 |
-| US-03 | Changer son mot de passe | Authentification et comptes | UC02 | P0 | 3 | 1 | US-01 |
-| US-04 | Créer un compte utilisateur | Authentification et comptes | UC03 | P0 | 3 | 1 | US-01 |
-| US-05 | Modifier ou désactiver un compte | Authentification et comptes | UC03 | P0 | 2 | 3 | US-04 |
-| US-06 | Consulter les produits disponibles | Gestion du stock | UC04 | P0 | 3 | 1 | US-01 |
-| US-07 | Rechercher et filtrer un produit | Gestion du stock | UC05 | P1 | 2 | 4 | US-06 |
-| US-08 | Consulter les ruptures de stock | Gestion du stock | UC06 | P0 | 1 | 3 | US-06 |
-| US-09 | Consulter les produits périmés | Gestion du stock | UC07 | P0 | 2 | 1 | US-12 |
-| US-10 | Ajouter un produit | Gestion du stock | UC09 | P0 | 3 | 1 | US-01 |
-| US-11 | Modifier un produit | Gestion du stock | UC10 | P1 | 2 | 4 | US-10 |
-| US-12 | Ajouter une quantité par lot | Gestion du stock | UC11 | P0 | 3 | 1 | US-10 |
-| US-13 | Supprimer un lot périmé avec archivage | Gestion du stock | UC12, UC13 | P0 | 3 | 1 | US-09 |
-| US-14 | Gérer les catégories | Gestion du stock | UC14 | P2 | 2 | 4 | US-01 |
-| US-15 | Imprimer l'inventaire | Gestion du stock | UC08 | P1 | 3 | 4 | US-06, US-12 |
-| US-16 | Consulter le tableau de bord | Gestion du stock | UC28 | P2 | 3 | 4 | US-08, US-09, US-19 |
-| US-17 | Consulter l'historique des mouvements | Gestion du stock | UC29 | P2 | 2 | 4 | US-12, US-13, US-26 |
-| US-18 | Gérer les clients | Livraison et facturation | UC27 | P1 | 2 | 2 | US-01 |
-| US-19 | Générer une facture client | Livraison et facturation | UC15 | P0 | 8 | 2 | US-10, US-18 |
-| US-20 | Imprimer la facture | Livraison et facturation | UC16 | P1 | 2 | 4 | US-19 |
-| US-21 | Vérifier une facture client | Livraison et facturation | UC17 | P0 | 3 | 2 | US-19 |
-| US-22 | Générer le bon de livraison | Livraison et facturation | UC18 | P0 | 3 | 2 | US-21 |
-| US-23 | Imprimer le bon de livraison | Livraison et facturation | UC19 | P1 | 1 | 2 | US-22 |
-| US-24 | Envoyer une réclamation | Livraison et facturation | UC20 | P1 | 2 | 2 | US-21 |
-| US-25 | Traiter une réclamation | Livraison et facturation | UC21 | P1 | 3 | 4 | US-24 |
-| US-26 | Confirmer la livraison | Livraison et facturation | UC22 | P0 | 5 | 2 | US-12, US-22 |
-| US-27 | Gérer les fournisseurs | Réapprovisionnement | UC26 | P1 | 2 | 3 | US-01 |
-| US-28 | Générer une demande d'approvisionnement | Réapprovisionnement | UC23 | P0 | 8 | 3 | US-08, US-27 |
-| US-29 | Enregistrer un devis fournisseur | Réapprovisionnement | UC24 | P1 | 3 | 3 | US-28 |
-| US-30 | Accepter ou refuser un devis | Réapprovisionnement | UC24 | P1 | 2 | 3 | US-29 |
-| US-31 | Réceptionner une livraison fournisseur | Réapprovisionnement | UC25 | P1 | 5 | 3 | US-12, US-30 |
+| US-01 | Se connecter à l'application | Comptes et accès | UC01 | P0 | 5 | 1 | aucune |
+| US-02 | Créer son compte stagiaire | Comptes et accès | UC02 | P0 | 3 | 1 | US-01 |
+| US-03 | Gérer les comptes utilisateurs | Comptes et accès | UC03 | P0 | 5 | 1 | US-01 |
+| US-04 | Gérer les formations | Formations et sessions | UC04 | P0 | 3 | 1 | US-01 |
+| US-05 | Gérer les salles | Formations et sessions | UC05 | P1 | 2 | 1 | US-01 |
+| US-06 | Planifier une session sans conflit | Formations et sessions | UC06, UC07 | P0 | 8 | 1 | US-03, US-04, US-05 |
+| US-07 | Répondre à une proposition de session | Formations et sessions | UC08 | P1 | 2 | 1 | US-06 |
+| US-08 | Valider et publier une session | Formations et sessions | UC09 | P0 | 2 | 1 | US-07 |
+| US-09 | Consulter le catalogue | Inscriptions | UC10 | P0 | 3 | 1 | US-08 |
+| US-10 | Déposer une demande d'inscription | Inscriptions | UC11 | P0 | 5 | 2 | US-02, US-09 |
+| US-11 | Vérifier ou refuser une demande | Inscriptions | UC12, UC13 | P0 | 3 | 2 | US-10 |
+| US-12 | Attribuer une place | Inscriptions | UC14 | P0 | 5 | 2 | US-11 |
+| US-13 | Générer la facture | Facturation | UC15 | P0 | 5 | 2 | US-12 |
+| US-14 | Enregistrer un paiement | Facturation | UC16 | P0 | 3 | 2 | US-13 |
+| US-15 | Envoyer le reçu | Facturation | UC17 | P1 | 2 | 2 | US-14 |
+| US-16 | Relancer les factures échues | Facturation | UC18 | P2 | 2 | 3 | US-13 |
+| US-17 | Consulter ses documents | Facturation | UC19 | P1 | 3 | 2 | US-13 |
+| US-18 | Générer la feuille de présence | Présences | UC20 | P0 | 3 | 3 | US-12 |
+| US-19 | Saisir les présences | Présences | UC21 | P0 | 5 | 3 | US-18 |
+| US-20 | Notifier une absence | Présences | UC22 | P2 | 2 | 3 | US-19 |
+| US-21 | Déposer un justificatif d'absence | Présences | UC23 | P1 | 2 | 3 | US-19 |
+| US-22 | Traiter une absence | Présences | UC24 | P1 | 2 | 3 | US-19, US-21 |
+| US-23 | Saisir les résultats | Évaluation et attestation | UC25 | P0 | 3 | 3 | US-12 |
+| US-24 | Vérifier les conditions de délivrance | Évaluation et attestation | UC26 | P0 | 3 | 3 | US-19, US-23 |
+| US-25 | Valider une attestation | Évaluation et attestation | UC27 | P0 | 2 | 3 | US-24 |
+| US-26 | Générer l'attestation en PDF | Évaluation et attestation | UC28 | P0 | 5 | 3 | US-17, US-25 |
+
+### Priorité selon la valeur métier
 
 | Priorité | US | Points |
 |----------|----|--------|
-| P0 (Must) | 16 | 57 |
-| P1 (Should) | 12 | 29 |
-| P2 (Could) | 3 | 7 |
+| P0 (Must) | 18 | 71 |
+| P1 (Should) | 6 | 13 |
+| P2 (Could) | 2 | 4 |
 
-Les priorités viennent du README : Haute = P0, Moyenne = P1, Basse = P2. Les story points sont une première estimation, à confirmer en équipe au Planning Poker.
+| US | Priorité | Valeur métier |
+|----|----------|---------------|
+| US-01 Se connecter à l'application | P0 | Condition de tous les autres cas |
+| US-02 Créer son compte stagiaire | P0 | Sans compte, aucune inscription en ligne |
+| US-03 Gérer les comptes utilisateurs | P0 | Donne leurs accès aux employés et aux formateurs |
+| US-04 Gérer les formations | P0 | Base du catalogue |
+| US-06 Planifier une session sans conflit | P0 | Crée l'offre que le centre vend |
+| US-08 Valider et publier une session | P0 | Ouvre les inscriptions |
+| US-09 Consulter le catalogue | P0 | Point d'entrée des stagiaires |
+| US-10 Déposer une demande d'inscription | P0 | Remplace le dossier papier |
+| US-11 Vérifier ou refuser une demande | P0 | Garantit des dossiers conformes |
+| US-12 Attribuer une place | P0 | Évite de dépasser la capacité |
+| US-13 Générer la facture | P0 | Permet au centre d'être payé |
+| US-14 Enregistrer un paiement | P0 | Suit les sommes dues |
+| US-18 Générer la feuille de présence | P0 | Nécessaire pour faire l'appel |
+| US-19 Saisir les présences | P0 | Conditionne l'attestation |
+| US-23 Saisir les résultats | P0 | Conditionne l'attestation |
+| US-24 Vérifier les conditions de délivrance | P0 | Applique les mêmes règles à tous |
+| US-25 Valider une attestation | P0 | Engage la responsabilité du centre |
+| US-26 Générer l'attestation en PDF | P0 | Résultat attendu par le stagiaire |
+| US-05 Gérer les salles | P1 | Des salles initiales peuvent suffire au début |
+| US-07 Répondre à une proposition de session | P1 | L'accord peut d'abord se faire par téléphone |
+| US-15 Envoyer le reçu | P1 | Preuve de paiement pour le stagiaire |
+| US-17 Consulter ses documents | P1 | Factures, reçus et attestations au même endroit |
+| US-21 Déposer un justificatif d'absence | P1 | Évite les échanges de papiers |
+| US-22 Traiter une absence | P1 | Fiabilise le suivi des absences |
+| US-16 Relancer les factures échues | P2 | L'agent peut relancer lui-même |
+| US-20 Notifier une absence | P2 | Confort, sans blocage du processus |
+
+### Estimation
+
+Les story points sont une **proposition de départ**. L'équipe doit les confirmer au Planning Poker : chaque membre vote avec une carte (1, 2, 3, 5, 8, 13), les votes extrêmes s'expliquent, puis l'équipe revote. Une US estimée à 13 est découpée. US de référence proposée : US-05 = 2 points.
 
 ## 4. Fiches des user stories
 
-## Epic : Authentification et comptes
+## Epic : Comptes et accès
 
 ### US-01 : Se connecter à l'application
-**En tant qu**'utilisateur, **je veux** me connecter avec mon login et mon mot de passe **afin d**'accéder uniquement aux fonctions de mon rôle.
-- Epic : Authentification et comptes
+**En tant qu**'utilisateur, **je veux** me connecter avec mon e-mail et mon mot de passe **afin d**'accéder uniquement aux fonctions de mon rôle.
+- Epic : Comptes et accès
 - Cas d'utilisation et exigences liés : UC01, EF01, ENF01, ENF02, ENF04
 - Priorité : P0 (Must)
 - Story points : 5
 - Sprint : 1
 - Dépendances : aucune
 - Critères d'acceptation :
-  - **Étant donné** un compte actif, **quand** je saisis un login et un mot de passe corrects, **alors** ma session s'ouvre et j'arrive sur la page d'accueil de mon rôle (Q1)
-  - **Étant donné** un login ou un mot de passe incorrect, **quand** je valide le formulaire, **alors** un message d'erreur s'affiche, sans préciser lequel des deux est faux, et aucune session n'est ouverte
-  - **Étant donné** un visiteur non connecté, **quand** il ouvre une page autre que la page de connexion, **alors** il est redirigé vers la page de connexion
+  - **Étant donné** un compte actif, **quand** je saisis un e-mail et un mot de passe corrects, **alors** ma session s'ouvre et j'arrive sur la page d'accueil de mon rôle
+  - **Étant donné** un e-mail ou un mot de passe incorrect, **quand** je valide le formulaire, **alors** un message d'erreur s'affiche, sans préciser lequel des deux est faux, et aucune session n'est ouverte
   - **Étant donné** un utilisateur connecté, **quand** il ouvre une page réservée à un autre rôle, **alors** l'accès est refusé
-- Tâches techniques :
-  - Pages (présentation) : page de connexion, page d'accueil par rôle, authentification par cookie, autorisation par rôle
-  - Service (métier) : `ICompteService.Authentifier`, hachage salé PBKDF2 ou BCrypt
-  - Data en ADO.NET (données) : `IUtilisateurRepository.GetByLogin` avec requête paramétrée
-  - Base MySQL : table `utilisateur`, un compte de test par rôle
-  - Tests : connexion réussie, mauvais mot de passe, compte inactif, accès interdit
+- Tâches techniques (8 h) :
+  - Pages (présentation) : page de connexion, accueil par rôle, authentification par cookie, autorisation par rôle (2 h)
+  - Service (métier) : `ICompteService.Authentifier`, hachage salé des mots de passe (2,5 h)
+  - Data en ADO.NET (données) : `IUtilisateurRepository.GetByEmail` (1,5 h)
+  - Base MySQL : table `utilisateur` (0,5 h)
+  - Tests : connexion réussie, mauvais mot de passe, compte inactif, accès interdit (1,5 h)
 
-### US-02 : Verrouiller un compte après 5 échecs
-**En tant qu**'utilisateur, **je veux** que mon compte soit verrouillé après 5 échecs de connexion consécutifs **afin d**'empêcher un tiers de deviner mon mot de passe.
-- Epic : Authentification et comptes
-- Cas d'utilisation et exigences liés : UC01, ENF06
-- Priorité : P0 (Must)
-- Story points : 2
-- Sprint : 3
-- Dépendances : US-01
-- Critères d'acceptation :
-  - **Étant donné** un compte actif avec 4 échecs consécutifs, **quand** une 5e tentative échoue, **alors** le compte est verrouillé et un message l'indique
-  - **Étant donné** un compte verrouillé, **quand** le bon mot de passe est saisi, **alors** la connexion est refusée
-  - **Étant donné** un compte avec moins de 5 échecs, **quand** la connexion réussit, **alors** le compteur d'échecs revient à 0
-- Tâches techniques :
-  - Pages (présentation) : message de compte verrouillé sur la page de connexion
-  - Service (métier) : compteur d'échecs et verrouillage dans `ICompteService`
-  - Data en ADO.NET (données) : mise à jour du compteur dans `IUtilisateurRepository`
-  - Base MySQL : colonne `nb_echecs_connexion` de `utilisateur`
-  - Tests : 4 échecs, 5 échecs, remise à zéro
-
-### US-03 : Changer son mot de passe
-**En tant qu**'utilisateur, **je veux** changer mon mot de passe **afin de** garder mon compte protégé.
-- Epic : Authentification et comptes
-- Cas d'utilisation et exigences liés : UC02, ENF03, ENF04, ENF05
+### US-02 : Créer son compte stagiaire
+**En tant que** stagiaire, **je veux** créer mon compte en ligne **afin de** demander une inscription sans me déplacer.
+- Epic : Comptes et accès
+- Cas d'utilisation et exigences liés : UC02, EF02, ENF04
 - Priorité : P0 (Must)
 - Story points : 3
 - Sprint : 1
 - Dépendances : US-01
 - Critères d'acceptation :
-  - **Étant donné** un utilisateur connecté, **quand** il saisit un nouveau mot de passe d'au moins 8 caractères, avec des caractères alphabétiques et non alphabétiques, **alors** le mot de passe est enregistré haché et la date de changement est mise à jour
-  - **Étant donné** un nouveau mot de passe trop court ou uniquement alphabétique, **quand** le formulaire est validé, **alors** le changement est refusé et la règle à respecter est affichée
-  - **Étant donné** un chef de stock dont le mot de passe a plus de 30 jours, **quand** il se connecte, **alors** il est redirigé vers le changement de mot de passe (Q2)
-- Tâches techniques :
-  - Pages (présentation) : page de changement de mot de passe, redirection si expiré
-  - Service (métier) : règle ENF03 et `DoitChangerMotDePasse` dans `ICompteService`
-  - Data en ADO.NET (données) : mise à jour du hash et de la date dans `IUtilisateurRepository`
-  - Base MySQL : colonnes `mot_de_passe_hash` et `date_changement_mdp`
-  - Tests : mots de passe valides et invalides, expiration à 30 jours
+  - **Étant donné** un visiteur sans compte, **quand** il saisit son nom, son prénom, un e-mail et un mot de passe d'au moins 8 caractères, **alors** un compte actif au rôle stagiaire est créé et il peut se connecter
+  - **Étant donné** un e-mail déjà utilisé, **quand** il valide le formulaire, **alors** la création est refusée avec un message clair
+  - **Étant donné** un mot de passe de moins de 8 caractères, **quand** il valide le formulaire, **alors** la création est refusée et la règle est affichée
+- Tâches techniques (5 h) :
+  - Pages (présentation) : formulaire public de création de compte (1,5 h)
+  - Service (métier) : `ICompteService.CreerCompteStagiaire` et contrôles (1 h)
+  - Data en ADO.NET (données) : `IUtilisateurRepository.Insert` (1 h)
+  - Base MySQL : unicité de l'e-mail dans `utilisateur` (0,5 h)
+  - Tests : création valide, e-mail en double, mot de passe trop court (1 h)
 
-### US-04 : Créer un compte utilisateur
-**En tant qu**'administrateur, **je veux** créer un compte et lui attribuer un rôle **afin de** donner à chaque personne un accès personnel adapté à son travail.
-- Epic : Authentification et comptes
-- Cas d'utilisation et exigences liés : UC03, EF02, ENF02, ENF03, ENF04
+### US-03 : Gérer les comptes utilisateurs
+**En tant qu**'administrateur, **je veux** créer, modifier et désactiver des comptes et leur attribuer un rôle **afin de** donner à chaque personne l'accès adapté à son travail.
+- Epic : Comptes et accès
+- Cas d'utilisation et exigences liés : UC03, EF03, ENF02, ENF04
 - Priorité : P0 (Must)
-- Story points : 3
+- Story points : 5
 - Sprint : 1
 - Dépendances : US-01
 - Critères d'acceptation :
-  - **Étant donné** un administrateur connecté, **quand** il saisit un login, un e-mail, un mot de passe conforme et un rôle, **alors** le compte est créé actif et apparaît dans la liste des comptes
-  - **Étant donné** un login déjà utilisé, **quand** il valide le formulaire, **alors** la création est refusée avec un message clair
-  - **Étant donné** un utilisateur qui n'est pas administrateur, **quand** il ouvre la gestion des comptes, **alors** l'accès est refusé
-- Tâches techniques :
-  - Pages (présentation) : liste des comptes et formulaire de création
-  - Service (métier) : création et contrôles dans `ICompteService`
-  - Data en ADO.NET (données) : `GetAll` et `Insert` dans `IUtilisateurRepository`
-  - Base MySQL : unicité du login dans `utilisateur`
-  - Tests : création valide, login en double, accès refusé
-
-### US-05 : Modifier ou désactiver un compte
-**En tant qu**'administrateur, **je veux** modifier un compte, changer son rôle ou le désactiver **afin de** garder les accès à jour quand l'équipe change.
-- Epic : Authentification et comptes
-- Cas d'utilisation et exigences liés : UC03, EF02, ENF02
-- Priorité : P0 (Must)
-- Story points : 2
-- Sprint : 3
-- Dépendances : US-04
-- Critères d'acceptation :
-  - **Étant donné** un compte existant, **quand** l'administrateur change son rôle et enregistre, **alors** le nouveau rôle s'applique à la prochaine connexion
+  - **Étant donné** un administrateur connecté, **quand** il crée un compte avec un e-mail, un mot de passe conforme et un rôle, **alors** le compte apparaît dans la liste et son propriétaire peut se connecter
   - **Étant donné** un compte désactivé, **quand** son propriétaire tente de se connecter, **alors** la connexion est refusée
-  - **Étant donné** un formulaire de modification avec un champ obligatoire vide, **quand** l'administrateur enregistre, **alors** la modification est refusée et le champ en erreur est signalé
-- Tâches techniques :
-  - Pages (présentation) : formulaire de modification, bouton de désactivation avec confirmation
-  - Service (métier) : modification et désactivation dans `ICompteService`, déverrouillage selon Q3
-  - Data en ADO.NET (données) : `Update` dans `IUtilisateurRepository`
-  - Base MySQL : colonnes `role` et `actif`
-  - Tests : changement de rôle, compte désactivé, champ vide
+  - **Étant donné** un e-mail déjà utilisé, **quand** l'administrateur enregistre, **alors** l'enregistrement est refusé avec un message clair
+- Tâches techniques (8 h) :
+  - Pages (présentation) : liste des comptes, formulaires de création et de modification, confirmation avant désactivation (2 h)
+  - Service (métier) : création, modification et désactivation dans `ICompteService` (2,5 h)
+  - Data en ADO.NET (données) : `GetAll`, `Insert` et `Update` dans `IUtilisateurRepository` (1,5 h)
+  - Base MySQL : colonnes `role` et `actif` de `utilisateur` (0,5 h)
+  - Tests : création, changement de rôle, désactivation, e-mail en double (1,5 h)
 
-## Epic : Gestion du stock
+## Epic : Formations et sessions
 
-### US-06 : Consulter les produits disponibles
-**En tant qu**'employé de stock, **je veux** voir la liste paginée des produits avec leur quantité disponible **afin de** connaître l'état du stock en temps réel.
-- Epic : Gestion du stock
-- Cas d'utilisation et exigences liés : UC04, EF03, ENF09
+### US-04 : Gérer les formations
+**En tant que** responsable pédagogique, **je veux** créer et modifier une formation **afin de** proposer une offre à jour.
+- Epic : Formations et sessions
+- Cas d'utilisation et exigences liés : UC04, EF04
 - Priorité : P0 (Must)
 - Story points : 3
 - Sprint : 1
 - Dépendances : US-01
 - Critères d'acceptation :
-  - **Étant donné** des produits en stock, **quand** j'ouvre la liste, **alors** je vois chaque produit avec sa quantité, égale à la somme de ses lots non périmés
-  - **Étant donné** un produit dont tous les lots sont périmés, **quand** j'ouvre la liste, **alors** sa quantité disponible est 0
-  - **Étant donné** aucun produit enregistré, **quand** j'ouvre la liste, **alors** un message indique qu'aucun produit n'est disponible
-  - **Étant donné** une base de données inaccessible, **quand** j'ouvre la liste, **alors** un message d'erreur clair s'affiche, sans détail technique
-- Tâches techniques :
-  - Pages (présentation) : page `Produits/Index` paginée (`ProduitsIndexModel`)
-  - Service (métier) : `IProduitService.GetProduits`
-  - Data en ADO.NET (données) : `IProduitRepository.GetAll` avec somme des lots non périmés
-  - Base MySQL : tables `produit`, `lot`, `categorie`
-  - Tests : calcul de la quantité, liste vide, lots périmés exclus
+  - **Étant donné** un responsable connecté, **quand** il saisit un titre, une description, une durée, des prérequis et un tarif, **alors** la formation est enregistrée et apparaît dans la liste
+  - **Étant donné** un titre vide, une durée nulle ou un tarif négatif, **quand** il enregistre, **alors** l'enregistrement est refusé et le champ en erreur est signalé
+- Tâches techniques (5 h) :
+  - Pages (présentation) : liste et formulaire des formations (1,5 h)
+  - Service (métier) : `IFormationService` : ajout, modification, contrôles (1 h)
+  - Data en ADO.NET (données) : `IFormationRepository` (1 h)
+  - Base MySQL : table `formation` (0,5 h)
+  - Tests : ajout, modification, valeurs invalides (1 h)
 
-### US-07 : Rechercher et filtrer un produit
-**En tant qu**'employé de stock, **je veux** rechercher un produit par nom ou référence et filtrer par catégorie **afin de** le trouver rapidement.
-- Epic : Gestion du stock
-- Cas d'utilisation et exigences liés : UC05, EF03
+### US-05 : Gérer les salles
+**En tant que** responsable pédagogique, **je veux** créer et modifier les salles et leur capacité **afin de** planifier les séances dans des lieux adaptés.
+- Epic : Formations et sessions
+- Cas d'utilisation et exigences liés : UC05, EF05
 - Priorité : P1 (Should)
 - Story points : 2
-- Sprint : 4
-- Dépendances : US-06
+- Sprint : 1
+- Dépendances : US-01
 - Critères d'acceptation :
-  - **Étant donné** la liste des produits, **quand** je saisis une partie du nom ou de la référence, **alors** seuls les produits correspondants s'affichent
-  - **Étant donné** la liste des produits, **quand** je choisis une catégorie, **alors** seuls les produits de cette catégorie s'affichent
-  - **Étant donné** une recherche sans résultat, **quand** je la lance, **alors** un message indique qu'aucun produit ne correspond
-- Tâches techniques :
-  - Pages (présentation) : champ de recherche et liste des catégories sur `Produits/Index`
-  - Service (métier) : critères de recherche dans `IProduitService.GetProduits`
-  - Data en ADO.NET (données) : clause `WHERE` paramétrée dans `IProduitRepository`
-  - Base MySQL : index sur `nom` et `reference`
-  - Tests : recherche par nom, par référence, par catégorie, sans résultat
+  - **Étant donné** un responsable connecté, **quand** il saisit un nom et une capacité, **alors** la salle est enregistrée et peut être choisie pour une session
+  - **Étant donné** une capacité nulle ou négative, **quand** il enregistre, **alors** l'enregistrement est refusé avec un message clair
+- Tâches techniques (3 h) :
+  - Pages (présentation) : liste et formulaire des salles (1 h)
+  - Service (métier) : `ISalleService` : ajout, modification, contrôles (0,5 h)
+  - Data en ADO.NET (données) : `ISalleRepository` (0,5 h)
+  - Base MySQL : table `salle` (0,5 h)
+  - Tests : ajout, modification, capacité invalide (0,5 h)
 
-### US-08 : Consulter les ruptures de stock
-**En tant qu**'employé de stock, **je veux** voir les produits en rupture **afin de** signaler ce qu'il faut réapprovisionner.
-- Epic : Gestion du stock
-- Cas d'utilisation et exigences liés : UC06, EF04, RG01
+### US-06 : Planifier une session sans conflit
+**En tant que** responsable pédagogique, **je veux** planifier une session avec une salle et un formateur disponibles **afin d**'éviter toute double réservation.
+- Epic : Formations et sessions
+- Cas d'utilisation et exigences liés : UC06, UC07, EF06, EF07, RG01, RG02
 - Priorité : P0 (Must)
-- Story points : 1
-- Sprint : 3
+- Story points : 8
+- Sprint : 1
+- Dépendances : US-03, US-04, US-05
+- Critères d'acceptation :
+  - **Étant donné** une salle et un formateur libres, **quand** le responsable saisit la formation, les dates, les séances, le tarif et le nombre de places, **alors** la session est enregistrée au statut « Proposée » et transmise au formateur
+  - **Étant donné** une salle ou un formateur déjà réservé à ces dates, **quand** il enregistre, **alors** l'enregistrement est refusé et le conflit est affiché (RG01)
+  - **Étant donné** une date de fin avant la date de début ou un nombre de places nul, **quand** il enregistre, **alors** l'enregistrement est refusé et le champ en erreur est signalé
+- Tâches techniques (13 h) :
+  - Pages (présentation) : formulaire de session avec ses séances et affichage des conflits (3 h)
+  - Service (métier) : `ISessionService.PlanifierSession` et `GetConflits` (4 h)
+  - Data en ADO.NET (données) : `ISessionRepository` : recherche des conflits, insertion en transaction (3 h)
+  - Base MySQL : tables `session` et `seance` (1 h)
+  - Tests : sans conflit, salle occupée, formateur occupé, dates invalides (2 h)
+
+### US-07 : Répondre à une proposition de session
+**En tant que** formateur, **je veux** accepter ou refuser une session proposée **afin de** n'animer que les sessions pour lesquelles je suis disponible.
+- Epic : Formations et sessions
+- Cas d'utilisation et exigences liés : UC08, EF08, ENF03
+- Priorité : P1 (Should)
+- Story points : 2
+- Sprint : 1
 - Dépendances : US-06
 - Critères d'acceptation :
-  - **Étant donné** un produit dont la quantité disponible est inférieure ou égale au seuil d'alerte, **quand** j'ouvre la liste des ruptures, **alors** ce produit apparaît avec sa quantité et son seuil
-  - **Étant donné** un produit dont la quantité dépasse le seuil, **quand** j'ouvre la liste des ruptures, **alors** ce produit n'apparaît pas
-  - **Étant donné** aucun produit en rupture, **quand** j'ouvre la liste, **alors** un message indique qu'il n'y a aucune rupture
-- Tâches techniques :
-  - Pages (présentation) : page des ruptures
-  - Service (métier) : `IProduitService.GetRuptures` (RG01)
-  - Data en ADO.NET (données) : réutilise le calcul de quantité de `IProduitRepository`
-  - Base MySQL : colonne `seuil_alerte` de `produit`
-  - Tests : quantité inférieure, égale et supérieure au seuil
+  - **Étant donné** une session « Proposée » qui m'est affectée, **quand** je l'accepte, **alors** elle passe à « Acceptée » et le responsable peut la valider
+  - **Étant donné** une session « Proposée » qui m'est affectée, **quand** je la refuse, **alors** elle passe à « Refusée » et le responsable doit la modifier
+  - **Étant donné** une session proposée à un autre formateur, **quand** j'essaie d'y répondre, **alors** l'accès est refusé
+- Tâches techniques (3 h) :
+  - Pages (présentation) : page des sessions proposées, boutons Accepter et Refuser (1 h)
+  - Service (métier) : `ISessionService.RepondreProposition` (0,5 h)
+  - Data en ADO.NET (données) : `ISessionRepository.UpdateStatut` (0,5 h)
+  - Base MySQL : colonne `statut` de `session` (0,5 h)
+  - Tests : acceptation, refus, formateur non affecté (0,5 h)
 
-### US-09 : Consulter les produits périmés
-**En tant qu**'employé de stock, **je veux** voir les lots périmés et ceux qui périment dans les 7 jours **afin d**'éviter de livrer un produit impropre.
-- Epic : Gestion du stock
-- Cas d'utilisation et exigences liés : UC07, EF05, RG02, RG03
+### US-08 : Valider et publier une session
+**En tant que** responsable pédagogique, **je veux** valider une session acceptée et la publier **afin d**'ouvrir les inscriptions.
+- Epic : Formations et sessions
+- Cas d'utilisation et exigences liés : UC09, EF09, RG02
 - Priorité : P0 (Must)
 - Story points : 2
 - Sprint : 1
+- Dépendances : US-07
+- Critères d'acceptation :
+  - **Étant donné** une session « Acceptée », **quand** le responsable la valide, **alors** elle passe à « Publiée » et apparaît au catalogue
+  - **Étant donné** une session que le formateur n'a pas acceptée, **quand** il tente de la publier, **alors** la publication est refusée avec un message clair
+- Tâches techniques (3 h) :
+  - Pages (présentation) : bouton de publication avec confirmation (1 h)
+  - Service (métier) : `ISessionService.PublierSession` (0,5 h)
+  - Data en ADO.NET (données) : `ISessionRepository.UpdateStatut` (0,5 h)
+  - Base MySQL : statut « Publiée » dans `session` (0,5 h)
+  - Tests : publication, session non acceptée (0,5 h)
+
+## Epic : Inscriptions
+
+### US-09 : Consulter le catalogue
+**En tant que** stagiaire, **je veux** consulter les sessions publiées **afin de** choisir une formation qui me convient.
+- Epic : Inscriptions
+- Cas d'utilisation et exigences liés : UC10, EF10, ENF10
+- Priorité : P0 (Must)
+- Story points : 3
+- Sprint : 1
+- Dépendances : US-08
+- Critères d'acceptation :
+  - **Étant donné** des sessions publiées, **quand** j'ouvre le catalogue, **alors** je vois la formation, les dates, le tarif et les places restantes de chaque session
+  - **Étant donné** aucune session publiée, **quand** j'ouvre le catalogue, **alors** un message indique qu'aucune session n'est disponible
+  - **Étant donné** une base de données inaccessible, **quand** j'ouvre le catalogue, **alors** un message d'erreur clair s'affiche, sans détail technique
+- Tâches techniques (5 h) :
+  - Pages (présentation) : catalogue public paginé et détail d'une session (1,5 h)
+  - Service (métier) : `ISessionService.GetCatalogue` (1 h)
+  - Data en ADO.NET (données) : `ISessionRepository.GetPubliees` (1 h)
+  - Base MySQL : index sur le statut et les dates de `session` (0,5 h)
+  - Tests : sessions publiées seulement, catalogue vide (1 h)
+
+### US-10 : Déposer une demande d'inscription
+**En tant que** stagiaire, **je veux** demander mon inscription à une session et joindre mon dossier **afin de** réserver ma place à distance.
+- Epic : Inscriptions
+- Cas d'utilisation et exigences liés : UC11, EF11, RG03, ENF03
+- Priorité : P0 (Must)
+- Story points : 5
+- Sprint : 2
+- Dépendances : US-02, US-09
+- Critères d'acceptation :
+  - **Étant donné** un stagiaire connecté et une session publiée, **quand** il joint ses pièces et envoie sa demande, **alors** la demande est enregistrée au statut « Déposée » et visible dans son espace
+  - **Étant donné** un stagiaire déjà inscrit à cette session ou avec une demande en cours, **quand** il envoie une nouvelle demande, **alors** elle est refusée avec un message clair (RG03)
+  - **Étant donné** un fichier de type ou de taille non autorisé, **quand** il envoie sa demande, **alors** le fichier est refusé et la règle est affichée
+- Tâches techniques (8 h) :
+  - Pages (présentation) : formulaire de demande avec envoi de fichiers, page « Mes demandes » (2 h)
+  - Service (métier) : `IInscriptionService.DeposerDemande`, contrôle RG03 et contrôle des fichiers (2,5 h)
+  - Data en ADO.NET (données) : `IDemandeRepository` : demande et pièces en transaction (1,5 h)
+  - Base MySQL : tables `demande_inscription` et `piece_dossier` (0,5 h)
+  - Tests : demande valide, doublon, fichier refusé (1,5 h)
+
+### US-11 : Vérifier ou refuser une demande
+**En tant qu**'agent administratif, **je veux** vérifier le dossier d'une demande et la refuser avec un motif si besoin **afin de** n'accepter que des stagiaires qui remplissent les prérequis.
+- Epic : Inscriptions
+- Cas d'utilisation et exigences liés : UC12, UC13, EF12, ENF07, RG05
+- Priorité : P0 (Must)
+- Story points : 3
+- Sprint : 2
+- Dépendances : US-10
+- Critères d'acceptation :
+  - **Étant donné** une demande « Déposée », **quand** l'agent l'ouvre, **alors** il voit le stagiaire, les pièces du dossier et les prérequis de la formation
+  - **Étant donné** un dossier non valide, **quand** l'agent refuse la demande avec un motif, **alors** elle passe à « Refusée » et le stagiaire voit le motif dans son espace
+  - **Étant donné** un refus sans motif, **quand** l'agent valide, **alors** le refus est bloqué et le motif est demandé (RG05)
+- Tâches techniques (5 h) :
+  - Pages (présentation) : liste des demandes, détail du dossier, formulaire de refus, avis dans l'espace du stagiaire (1,5 h)
+  - Service (métier) : `IInscriptionService.RefuserDemande`, `INotificationService` (1 h)
+  - Data en ADO.NET (données) : `IDemandeRepository.UpdateStatut`, `INotificationRepository` (1 h)
+  - Base MySQL : colonnes `motif_refus`, `date_decision` et auteur de `demande_inscription`, table `notification` (0,5 h)
+  - Tests : refus motivé, refus sans motif, notification créée (1 h)
+
+### US-12 : Attribuer une place
+**En tant qu**'agent administratif, **je veux** accepter une demande valide pour que la place soit attribuée automatiquement **afin de** respecter la capacité de la session.
+- Epic : Inscriptions
+- Cas d'utilisation et exigences liés : UC14, EF13, RG04, ENF07
+- Priorité : P0 (Must)
+- Story points : 5
+- Sprint : 2
+- Dépendances : US-11
+- Critères d'acceptation :
+  - **Étant donné** un dossier valide et une place libre, **quand** l'agent accepte la demande, **alors** l'inscription est créée, la demande passe à « Confirmée » et le stagiaire est prévenu
+  - **Étant donné** un dossier valide et une session complète, **quand** l'agent accepte la demande, **alors** elle passe à « En attente » et le stagiaire est prévenu
+  - **Étant donné** une seule place et deux acceptations simultanées, **quand** les deux sont traitées, **alors** une seule inscription est créée (RG04)
+- Tâches techniques (8 h) :
+  - Pages (présentation) : bouton d'acceptation et affichage du résultat (2 h)
+  - Service (métier) : `IInscriptionService.AttribuerPlace` et avis au stagiaire (2,5 h)
+  - Data en ADO.NET (données) : `IInscriptionRepository` : comptage et insertion dans une transaction avec verrou (1,5 h)
+  - Base MySQL : table `inscription` (0,5 h)
+  - Tests : place libre, session complète, acceptations simultanées (1,5 h)
+
+## Epic : Facturation
+
+### US-13 : Générer la facture
+**En tant que** stagiaire, **je veux** recevoir ma facture dès que mon inscription est confirmée **afin de** connaître le montant et l'échéance à respecter.
+- Epic : Facturation
+- Cas d'utilisation et exigences liés : UC15, EF14, RG06, ENF13
+- Priorité : P0 (Must)
+- Story points : 5
+- Sprint : 2
 - Dépendances : US-12
 - Critères d'acceptation :
-  - **Étant donné** un lot dont la date de péremption est antérieure à aujourd'hui, **quand** j'ouvre la liste, **alors** il apparaît comme périmé
-  - **Étant donné** un lot qui périme dans les 7 jours, **quand** j'ouvre la liste, **alors** il apparaît comme proche de la péremption
-  - **Étant donné** aucun lot concerné, **quand** j'ouvre la liste, **alors** un message indique qu'aucun lot n'est périmé ou proche de l'être
-- Tâches techniques :
-  - Pages (présentation) : page des lots périmés et proches de la péremption
-  - Service (métier) : `IProduitService.GetLotsPerimes` (RG02, RG03)
-  - Data en ADO.NET (données) : lecture des lots par date dans `IProduitRepository`
-  - Base MySQL : colonne `date_peremption` de `lot`
-  - Tests : dates limites : hier, aujourd'hui, J+7, J+8
+  - **Étant donné** une inscription qui vient d'être confirmée, **quand** le système traite la confirmation, **alors** une facture numérotée est créée avec le tarif de la session et une échéance, et son PDF A4 est disponible
+  - **Étant donné** une demande mise en liste d'attente, **quand** le système traite la demande, **alors** aucune facture n'est créée
+  - **Étant donné** une inscription déjà facturée, **quand** une nouvelle génération est demandée, **alors** aucune seconde facture n'est créée (RG06)
+- Tâches techniques (8 h) :
+  - Pages (présentation) : lien de téléchargement de la facture (2 h)
+  - Service (métier) : `IFactureService.Generer`, numérotation et PDF (2,5 h)
+  - Data en ADO.NET (données) : `IFactureRepository.Insert` (1,5 h)
+  - Base MySQL : table `facture`, unicité de l'inscription et du numéro (0,5 h)
+  - Tests : facture créée, liste d'attente, doublon (1,5 h)
 
-### US-10 : Ajouter un produit
-**En tant que** chef de stock, **je veux** enregistrer un nouveau produit **afin de** pouvoir le suivre en stock.
-- Epic : Gestion du stock
-- Cas d'utilisation et exigences liés : UC09, EF06, RG07, RG11
+### US-14 : Enregistrer un paiement
+**En tant qu**'agent administratif, **je veux** enregistrer un paiement total ou partiel **afin de** suivre ce qu'il reste à payer.
+- Epic : Facturation
+- Cas d'utilisation et exigences liés : UC16, EF15, RG08, RG09, ENF07, ENF08
 - Priorité : P0 (Must)
 - Story points : 3
-- Sprint : 1
-- Dépendances : US-01
+- Sprint : 2
+- Dépendances : US-13
 - Critères d'acceptation :
-  - **Étant donné** un chef de stock connecté, **quand** il saisit la référence, le nom, la catégorie, le prix et le seuil d'alerte, **alors** le produit apparaît dans la liste
-  - **Étant donné** un prix négatif ou un champ obligatoire vide, **quand** il valide, **alors** l'ajout est refusé et le champ en erreur est signalé
-  - **Étant donné** une référence déjà utilisée, **quand** il valide, **alors** l'ajout est refusé avec un message clair
-  - **Étant donné** un employé de stock, **quand** il ouvre le formulaire d'ajout, **alors** l'accès est refusé
-- Tâches techniques :
-  - Pages (présentation) : formulaire d'ajout de produit
-  - Service (métier) : `IProduitService.AjouterProduit` avec contrôles RG07 et RG11
-  - Data en ADO.NET (données) : `IProduitRepository.Insert`
-  - Base MySQL : unicité de `reference`, catégories initiales dans le script SQL
-  - Tests : ajout valide, prix négatif, référence en double
+  - **Étant donné** une facture non soldée, **quand** l'agent saisit un montant et un mode de paiement, **alors** le paiement est enregistré avec sa date et son auteur, et le reste à payer est recalculé
+  - **Étant donné** un paiement égal au reste à payer, **quand** il est enregistré, **alors** la facture passe à « Soldée »
+  - **Étant donné** un montant nul ou supérieur au reste à payer, **quand** l'agent valide, **alors** le paiement est refusé et le reste à payer est affiché (RG08)
+- Tâches techniques (5 h) :
+  - Pages (présentation) : liste des factures et formulaire de paiement (1,5 h)
+  - Service (métier) : `IFactureService.EnregistrerPaiement` et calcul du reste à payer (1 h)
+  - Data en ADO.NET (données) : `IPaiementRepository` en transaction (1 h)
+  - Base MySQL : table `paiement` (0,5 h)
+  - Tests : paiement partiel, solde, montant trop élevé (1 h)
 
-### US-11 : Modifier un produit
-**En tant que** chef de stock, **je veux** modifier les informations d'un produit **afin de** garder des données exactes.
-- Epic : Gestion du stock
-- Cas d'utilisation et exigences liés : UC10, EF06, RG11
-- Priorité : P1 (Should)
-- Story points : 2
-- Sprint : 4
-- Dépendances : US-10
-- Critères d'acceptation :
-  - **Étant donné** un produit existant, **quand** le chef modifie son prix ou son seuil et enregistre, **alors** les nouvelles valeurs s'affichent dans la liste
-  - **Étant donné** un prix négatif, **quand** le chef enregistre, **alors** la modification est refusée et l'ancienne valeur est conservée
-- Tâches techniques :
-  - Pages (présentation) : formulaire de modification
-  - Service (métier) : modification avec contrôle RG11 dans `IProduitService`
-  - Data en ADO.NET (données) : `GetById` et `Update` dans `IProduitRepository`
-  - Base MySQL : table `produit`
-  - Tests : modification valide, prix négatif
-
-### US-12 : Ajouter une quantité par lot
-**En tant que** chef de stock, **je veux** ajouter une quantité à un produit sous forme de lot **afin de** mettre le stock à jour avec la bonne date de péremption.
-- Epic : Gestion du stock
-- Cas d'utilisation et exigences liés : UC11, EF07, ENF11, RG07, RG11
-- Priorité : P0 (Must)
-- Story points : 3
-- Sprint : 1
-- Dépendances : US-10
-- Critères d'acceptation :
-  - **Étant donné** un produit existant, **quand** le chef saisit un numéro de lot, une quantité et une date de péremption, **alors** le lot est créé et la quantité disponible augmente
-  - **Étant donné** un lot créé, **quand** l'enregistrement se termine, **alors** un mouvement « Entrée » est journalisé avec la date et l'utilisateur
-  - **Étant donné** une quantité nulle, négative ou non entière, **quand** le chef valide, **alors** l'ajout est refusé et aucun mouvement n'est créé
-- Tâches techniques :
-  - Pages (présentation) : formulaire d'ajout de lot depuis la fiche produit
-  - Service (métier) : `IProduitService.AjouterQuantite`
-  - Data en ADO.NET (données) : `IProduitRepository.InsertLot` et mouvement dans une même transaction
-  - Base MySQL : tables `lot` et `mouvement_stock`
-  - Tests : ajout valide, quantité invalide, mouvement créé
-
-### US-13 : Supprimer un lot périmé avec archivage
-**En tant que** chef de stock, **je veux** supprimer un lot périmé et l'archiver automatiquement **afin de** retirer du stock les produits impropres tout en gardant une trace.
-- Epic : Gestion du stock
-- Cas d'utilisation et exigences liés : UC12, UC13, EF08, ENF10, ENF11, RG02, RG07
-- Priorité : P0 (Must)
-- Story points : 3
-- Sprint : 1
-- Dépendances : US-09
-- Critères d'acceptation :
-  - **Étant donné** un lot périmé, **quand** le chef saisit un motif et confirme la suppression, **alors** le lot n'apparaît plus dans le stock, une ligne d'archive et un mouvement « Suppression » existent
-  - **Étant donné** la demande de confirmation affichée, **quand** le chef annule, **alors** aucune donnée n'est modifiée
-  - **Étant donné** un lot non périmé, **quand** une suppression est demandée, **alors** elle est refusée (RG02)
-- Tâches techniques :
-  - Pages (présentation) : bouton *Supprimer*, confirmation et motif sur la liste des périmés
-  - Service (métier) : `IProduitService.SupprimerLotPerime`
-  - Data en ADO.NET (données) : `IProduitRepository.ArchiverLot` en transaction
-  - Base MySQL : tables `produit_archive`, `mouvement_stock`, `lot`
-  - Tests : lot périmé, lot non périmé, annulation si une requête échoue
-
-### US-14 : Gérer les catégories
-**En tant que** chef de stock, **je veux** créer, modifier et supprimer des catégories **afin de** classer les produits.
-- Epic : Gestion du stock
-- Cas d'utilisation et exigences liés : UC14, EF19
-- Priorité : P2 (Could)
-- Story points : 2
-- Sprint : 4
-- Dépendances : US-01
-- Critères d'acceptation :
-  - **Étant donné** un libellé valide, **quand** le chef enregistre une catégorie, **alors** elle est proposée dans le formulaire produit
-  - **Étant donné** un libellé vide, **quand** le chef enregistre, **alors** l'enregistrement est refusé
-  - **Étant donné** une catégorie utilisée par un produit, **quand** le chef la supprime, **alors** la suppression est refusée avec un message clair
-- Tâches techniques :
-  - Pages (présentation) : page de gestion des catégories
-  - Service (métier) : `ICategorieService`
-  - Data en ADO.NET (données) : `ICategorieRepository`
-  - Base MySQL : table `categorie`
-  - Tests : création, libellé vide, suppression refusée
-
-### US-15 : Imprimer l'inventaire
-**En tant qu**'employé de stock, **je veux** imprimer l'état du stock à une date donnée **afin de** l'archiver.
-- Epic : Gestion du stock
-- Cas d'utilisation et exigences liés : UC08, EF18, ENF12
-- Priorité : P1 (Should)
-- Story points : 3
-- Sprint : 4
-- Dépendances : US-06, US-12
-- Critères d'acceptation :
-  - **Étant donné** des produits en stock, **quand** je lance l'impression, **alors** un document A4 daté liste les produits et leurs quantités (Q6)
-  - **Étant donné** un stock vide, **quand** je lance l'impression, **alors** un message indique qu'il n'y a rien à imprimer
-- Tâches techniques :
-  - Pages (présentation) : page d'inventaire avec mise en page A4
-  - Service (métier) : `IInventaireService`
-  - Data en ADO.NET (données) : `IInventaireRepository`
-  - Base MySQL : tables `inventaire` et `ligne_inventaire` (sans saisie de comptage)
-  - Tests : contenu de l'inventaire, stock vide
-
-### US-16 : Consulter le tableau de bord
-**En tant que** chef de stock, **je veux** voir le nombre de ruptures, de lots périmés et de factures en attente **afin de** repérer tout de suite ce qui demande une action.
-- Epic : Gestion du stock
-- Cas d'utilisation et exigences liés : UC28, EF21, RG01, RG02
-- Priorité : P2 (Could)
-- Story points : 3
-- Sprint : 4
-- Dépendances : US-08, US-09, US-19
-- Critères d'acceptation :
-  - **Étant donné** des ruptures, des lots périmés et des factures en attente, **quand** le chef ouvre le tableau de bord, **alors** les trois nombres correspondent aux listes de l'application
-  - **Étant donné** aucune alerte, **quand** le chef ouvre le tableau de bord, **alors** les indicateurs affichent 0
-  - **Étant donné** un employé de stock, **quand** il ouvre le tableau de bord du chef, **alors** l'accès est refusé
-- Tâches techniques :
-  - Pages (présentation) : page tableau de bord avec indicateurs
-  - Service (métier) : `ITableauBordService`
-  - Data en ADO.NET (données) : requêtes de comptage dans `ITableauBordRepository`
-  - Base MySQL : lecture de `produit`, `lot` et `facture`
-  - Tests : exactitude des trois nombres, valeurs à 0
-
-### US-17 : Consulter l'historique des mouvements
-**En tant que** chef de stock, **je veux** consulter le journal des mouvements de stock **afin de** savoir qui a fait quoi et quand.
-- Epic : Gestion du stock
-- Cas d'utilisation et exigences liés : UC29, EF20, ENF11
-- Priorité : P2 (Could)
-- Story points : 2
-- Sprint : 4
-- Dépendances : US-12, US-13, US-26
-- Critères d'acceptation :
-  - **Étant donné** des mouvements enregistrés, **quand** le chef ouvre l'historique, **alors** il voit la date, le type, le produit, la quantité et l'utilisateur de chacun
-  - **Étant donné** aucun mouvement, **quand** le chef ouvre l'historique, **alors** un message indique que l'historique est vide
-  - **Étant donné** un employé de stock, **quand** il ouvre l'historique, **alors** l'accès est refusé
-- Tâches techniques :
-  - Pages (présentation) : page d'historique
-  - Service (métier) : `IMouvementService`
-  - Data en ADO.NET (données) : lecture dans `IMouvementRepository`
-  - Base MySQL : table `mouvement_stock`
-  - Tests : contenu des lignes, historique vide
-
-## Epic : Livraison et facturation
-
-### US-18 : Gérer les clients
-**En tant que** service de vente, **je veux** créer, modifier et supprimer des clients **afin de** les choisir lors de la facturation.
-- Epic : Livraison et facturation
-- Cas d'utilisation et exigences liés : UC27, EF19
+### US-15 : Envoyer le reçu
+**En tant que** stagiaire, **je veux** recevoir un reçu quand ma facture est soldée **afin de** prouver mon paiement.
+- Epic : Facturation
+- Cas d'utilisation et exigences liés : UC17, EF17, ENF13
 - Priorité : P1 (Should)
 - Story points : 2
 - Sprint : 2
-- Dépendances : US-01
+- Dépendances : US-14
 - Critères d'acceptation :
-  - **Étant donné** un nom et des coordonnées valides, **quand** j'enregistre un client, **alors** il est proposé lors de la création d'une facture
-  - **Étant donné** un nom vide, **quand** j'enregistre, **alors** l'enregistrement est refusé
-  - **Étant donné** un client lié à une facture, **quand** je le supprime, **alors** la suppression est refusée avec un message clair
-- Tâches techniques :
-  - Pages (présentation) : liste et formulaire des clients
-  - Service (métier) : `IClientService`
-  - Data en ADO.NET (données) : `IClientRepository`
-  - Base MySQL : table `client`
-  - Tests : création, nom vide, suppression refusée
+  - **Étant donné** une facture qui vient d'être soldée, **quand** le paiement est enregistré, **alors** un reçu PDF numéroté est disponible dans mon espace
+  - **Étant donné** une facture partiellement payée, **quand** le paiement est enregistré, **alors** aucun reçu n'est créé
+- Tâches techniques (3 h) :
+  - Pages (présentation) : lien de téléchargement du reçu (1 h)
+  - Service (métier) : génération du reçu dans `IFactureService` (0,5 h)
+  - Data en ADO.NET (données) : `IRecuRepository` (0,5 h)
+  - Base MySQL : table `recu` (0,5 h)
+  - Tests : facture soldée, facture partiellement payée (0,5 h)
 
-### US-19 : Générer une facture client
-**En tant que** service de vente, **je veux** créer une facture avec un client et des lignes de produits **afin d**'enregistrer la vente et permettre sa vérification.
-- Epic : Livraison et facturation
-- Cas d'utilisation et exigences liés : UC15, EF09, RG11, RG12
-- Priorité : P0 (Must)
-- Story points : 8
-- Sprint : 2
-- Dépendances : US-10, US-18
-- Critères d'acceptation :
-  - **Étant donné** un client et des produits existants, **quand** j'ajoute des lignes et j'enregistre, **alors** la facture est créée au statut « En attente » avec un numéro
-  - **Étant donné** plusieurs lignes, **quand** j'enregistre, **alors** le montant total est la somme des quantités × prix unitaires (RG12)
-  - **Étant donné** une facture sans ligne ou avec une quantité nulle ou négative, **quand** j'enregistre, **alors** l'enregistrement est refusé et l'erreur est signalée
-- Tâches techniques :
-  - Pages (présentation) : liste des factures, formulaire avec lignes dynamiques
-  - Service (métier) : `IFactureService`, calcul RG12 et contrôle RG11
-  - Data en ADO.NET (données) : `IFactureRepository`, facture et lignes dans une transaction
-  - Base MySQL : tables `facture` et `ligne_facture`
-  - Tests : calcul du montant, facture vide, quantité invalide
-
-### US-20 : Imprimer la facture
-**En tant que** service de vente, **je veux** imprimer une facture **afin de** la remettre au client.
-- Epic : Livraison et facturation
-- Cas d'utilisation et exigences liés : UC16, EF09, ENF12
-- Priorité : P1 (Should)
+### US-16 : Relancer les factures échues
+**En tant qu**'agent administratif, **je veux** que les factures échues soient relancées automatiquement **afin de** réduire les retards de paiement.
+- Epic : Facturation
+- Cas d'utilisation et exigences liés : UC18, EF16, RG07
+- Priorité : P2 (Could)
 - Story points : 2
-- Sprint : 4
+- Sprint : 3
+- Dépendances : US-13
+- Critères d'acceptation :
+  - **Étant donné** une facture non soldée dont l'échéance est dépassée, **quand** le traitement quotidien s'exécute, **alors** le stagiaire reçoit une relance dans son espace
+  - **Étant donné** une facture soldée, **quand** le traitement s'exécute, **alors** aucune relance n'est envoyée
+  - **Étant donné** une relance déjà envoyée pour cette facture, **quand** le traitement s'exécute à nouveau, **alors** aucune relance en double n'est créée
+- Tâches techniques (3 h) :
+  - Pages (présentation) : affichage de la relance dans l'espace du stagiaire (1 h)
+  - Service (métier) : tâche planifiée et `IFactureService.RelancerEchues` (0,5 h)
+  - Data en ADO.NET (données) : `IFactureRepository.GetEchues` (0,5 h)
+  - Base MySQL : date de relance dans `facture` (0,5 h)
+  - Tests : facture échue, soldée, déjà relancée (0,5 h)
+
+### US-17 : Consulter ses documents
+**En tant que** stagiaire, **je veux** retrouver mes factures, reçus et attestations dans mon espace **afin de** les télécharger quand j'en ai besoin.
+- Epic : Facturation
+- Cas d'utilisation et exigences liés : UC19, EF14, EF17, EF26, ENF03
+- Priorité : P1 (Should)
+- Story points : 3
+- Sprint : 2
+- Dépendances : US-13
+- Critères d'acceptation :
+  - **Étant donné** un stagiaire qui a des documents, **quand** il ouvre « Mes documents », **alors** il voit leur liste et peut télécharger chaque PDF
+  - **Étant donné** un stagiaire connecté, **quand** il ouvre l'adresse du document d'une autre personne, **alors** l'accès est refusé (ENF03)
+  - **Étant donné** un stagiaire sans document, **quand** il ouvre « Mes documents », **alors** un message indique que la liste est vide
+- Tâches techniques (5 h) :
+  - Pages (présentation) : page « Mes documents » et téléchargement (1,5 h)
+  - Service (métier) : `IDocumentService` et contrôle du propriétaire (1 h)
+  - Data en ADO.NET (données) : lecture des documents par stagiaire (1 h)
+  - Base MySQL : aucune nouvelle table (0,5 h)
+  - Tests : liste, document d'une autre personne, liste vide (1 h)
+
+## Epic : Présences
+
+### US-18 : Générer la feuille de présence
+**En tant que** formateur, **je veux** trouver la feuille de présence prête le jour de la séance **afin de** faire l'appel sans préparer de liste.
+- Epic : Présences
+- Cas d'utilisation et exigences liés : UC20, EF18
+- Priorité : P0 (Must)
+- Story points : 3
+- Sprint : 3
+- Dépendances : US-12
+- Critères d'acceptation :
+  - **Étant donné** une séance prévue aujourd'hui, **quand** le traitement quotidien s'exécute, **alors** une feuille est créée avec tous les stagiaires inscrits, au statut « Non saisi »
+  - **Étant donné** une feuille déjà créée, **quand** le traitement s'exécute à nouveau, **alors** aucun doublon n'est créé
+  - **Étant donné** une session sans inscrit, **quand** le traitement s'exécute, **alors** aucune ligne n'est créée et le formateur voit un message
+- Tâches techniques (5 h) :
+  - Pages (présentation) : liste des séances du formateur et feuille de présence (1,5 h)
+  - Service (métier) : tâche planifiée et `IPresenceService.GenererFeuilles` (1 h)
+  - Data en ADO.NET (données) : `IPresenceRepository.InsertFeuille` (1 h)
+  - Base MySQL : table `presence`, unicité séance et inscription (0,5 h)
+  - Tests : génération, second passage, session sans inscrit (1 h)
+
+### US-19 : Saisir les présences
+**En tant que** formateur, **je veux** marquer les présents et les absents **afin de** suivre l'assiduité de chaque stagiaire.
+- Epic : Présences
+- Cas d'utilisation et exigences liés : UC21, EF19, RG10, ENF03
+- Priorité : P0 (Must)
+- Story points : 5
+- Sprint : 3
+- Dépendances : US-18
+- Critères d'acceptation :
+  - **Étant donné** une feuille de présence de ma session, **quand** je marque chaque stagiaire et je valide, **alors** les présences sont enregistrées et le taux d'assiduité est recalculé
+  - **Étant donné** un stagiaire sans statut, **quand** je valide la feuille, **alors** la validation est refusée et la ligne manquante est signalée
+  - **Étant donné** une session d'un autre formateur, **quand** j'ouvre sa feuille, **alors** l'accès est refusé (RG10)
+- Tâches techniques (8 h) :
+  - Pages (présentation) : feuille de présence avec saisie par ligne, utilisable sur tablette (2 h)
+  - Service (métier) : `IPresenceService.Valider` et calcul du taux (2,5 h)
+  - Data en ADO.NET (données) : `IPresenceRepository.UpdateStatuts` en transaction (1,5 h)
+  - Base MySQL : statuts de `presence` (0,5 h)
+  - Tests : validation, ligne manquante, calcul du taux, formateur non affecté (1,5 h)
+
+### US-20 : Notifier une absence
+**En tant que** stagiaire, **je veux** être prévenu quand je suis marqué absent **afin de** pouvoir justifier mon absence.
+- Epic : Présences
+- Cas d'utilisation et exigences liés : UC22, EF20
+- Priorité : P2 (Could)
+- Story points : 2
+- Sprint : 3
 - Dépendances : US-19
 - Critères d'acceptation :
-  - **Étant donné** une facture enregistrée, **quand** je lance l'impression, **alors** un document A4 affiche le numéro, la date, le client, les lignes et le montant
-  - **Étant donné** une facture inexistante, **quand** j'ouvre son adresse d'impression, **alors** un message « facture introuvable » s'affiche
-- Tâches techniques :
-  - Pages (présentation) : page de facture au format A4
-  - Service (métier) : lecture de la facture complète dans `IFactureService`
-  - Data en ADO.NET (données) : `GetById` avec lignes dans `IFactureRepository`
-  - Base MySQL : tables `facture`, `ligne_facture` et `client`
-  - Tests : contenu imprimé, facture introuvable
+  - **Étant donné** une feuille validée où je suis absent, **quand** le système traite la validation, **alors** je reçois un avis d'absence dans mon espace
+  - **Étant donné** une feuille validée où je suis présent, **quand** le système traite la validation, **alors** je ne reçois aucun avis
+- Tâches techniques (3 h) :
+  - Pages (présentation) : affichage de l'avis dans l'espace du stagiaire (1 h)
+  - Service (métier) : appel de `INotificationService` après la validation (0,5 h)
+  - Data en ADO.NET (données) : `INotificationRepository.Insert` (0,5 h)
+  - Base MySQL : table `notification` existante (0,5 h)
+  - Tests : absent notifié, présent non notifié (0,5 h)
 
-### US-21 : Vérifier une facture client
-**En tant que** chef de stock, **je veux** comparer la facture papier à celle du service de vente, puis la valider ou la rejeter **afin de** ne livrer que des factures authentiques.
-- Epic : Livraison et facturation
-- Cas d'utilisation et exigences liés : UC17, EF10, RG04
-- Priorité : P0 (Must)
-- Story points : 3
-- Sprint : 2
-- Dépendances : US-19
-- Critères d'acceptation :
-  - **Étant donné** une facture « En attente » identique à la facture papier (numéro, client, lignes et montant), **quand** le chef la valide, **alors** elle passe au statut « Validée »
-  - **Étant donné** une facture dont les données diffèrent, **quand** le chef la rejette, **alors** elle passe au statut « Rejetée »
-  - **Étant donné** un numéro introuvable, **quand** le chef lance la recherche, **alors** un message « facture introuvable » s'affiche et aucune donnée n'est modifiée
-- Tâches techniques :
-  - Pages (présentation) : recherche par numéro, détail, boutons *Valider* et *Rejeter*
-  - Service (métier) : transitions de statut dans `IFactureService`
-  - Data en ADO.NET (données) : `GetByNumero` et mise à jour du statut dans `IFactureRepository`
-  - Base MySQL : colonne `statut` de `facture`
-  - Tests : validation, rejet, numéro introuvable, facture déjà traitée
-
-### US-22 : Générer le bon de livraison
-**En tant que** chef de stock, **je veux** générer un bon de livraison à partir d'une facture validée **afin d**'assurer la traçabilité de la livraison.
-- Epic : Livraison et facturation
-- Cas d'utilisation et exigences liés : UC18, EF11, RG05
-- Priorité : P0 (Must)
-- Story points : 3
-- Sprint : 2
-- Dépendances : US-21
-- Critères d'acceptation :
-  - **Étant donné** une facture « Validée » sans bon, **quand** le chef génère le bon, **alors** un bon numéroté est créé au statut « Générée »
-  - **Étant donné** une facture qui a déjà un bon, **quand** le chef tente d'en générer un autre, **alors** l'opération est refusée (RG05)
-  - **Étant donné** une facture non validée, **quand** une génération est demandée, **alors** l'opération est refusée
-- Tâches techniques :
-  - Pages (présentation) : bouton *Générer le bon* et page du bon
-  - Service (métier) : `ILivraisonService` avec RG05
-  - Data en ADO.NET (données) : `ILivraisonRepository`
-  - Base MySQL : table `bon_livraison`, `facture_id` unique
-  - Tests : génération valide, doublon, facture non validée
-
-### US-23 : Imprimer le bon de livraison
-**En tant que** chef de stock, **je veux** imprimer le bon de livraison **afin de** le remettre à l'employé qui prépare les produits.
-- Epic : Livraison et facturation
-- Cas d'utilisation et exigences liés : UC19, EF11, ENF12
-- Priorité : P1 (Should)
-- Story points : 1
-- Sprint : 2
-- Dépendances : US-22
-- Critères d'acceptation :
-  - **Étant donné** un bon de livraison généré, **quand** le chef lance l'impression, **alors** un document A4 affiche le numéro du bon, la facture, le client et les produits
-  - **Étant donné** un bon inexistant, **quand** son adresse d'impression est ouverte, **alors** un message « bon introuvable » s'affiche
-- Tâches techniques :
-  - Pages (présentation) : page du bon au format A4
-  - Service (métier) : lecture du bon dans `ILivraisonService`
-  - Data en ADO.NET (données) : `GetById` dans `ILivraisonRepository`
-  - Base MySQL : tables `bon_livraison` et `ligne_facture`
-  - Tests : contenu imprimé, bon introuvable
-
-### US-24 : Envoyer une réclamation
-**En tant que** chef de stock, **je veux** envoyer une réclamation sur une facture rejetée **afin de** prévenir le service de vente du problème.
-- Epic : Livraison et facturation
-- Cas d'utilisation et exigences liés : UC20, EF13, RG08
+### US-21 : Déposer un justificatif d'absence
+**En tant que** stagiaire, **je veux** joindre un justificatif à une absence **afin de** faire reconnaître mon absence comme justifiée.
+- Epic : Présences
+- Cas d'utilisation et exigences liés : UC23, EF21, ENF03
 - Priorité : P1 (Should)
 - Story points : 2
-- Sprint : 2
-- Dépendances : US-21
+- Sprint : 3
+- Dépendances : US-19
 - Critères d'acceptation :
-  - **Étant donné** une facture « Rejetée », **quand** le chef saisit un motif et envoie, **alors** une réclamation « Ouverte » liée à la facture est visible par le service de vente
-  - **Étant donné** un motif vide, **quand** le chef envoie, **alors** l'envoi est refusé
-  - **Étant donné** une facture non rejetée, **quand** une réclamation est demandée, **alors** elle est refusée (RG08)
-- Tâches techniques :
-  - Pages (présentation) : formulaire de réclamation et liste en lecture pour le service de vente
-  - Service (métier) : `IReclamationService` avec RG08
-  - Data en ADO.NET (données) : `IReclamationRepository`
-  - Base MySQL : table `reclamation`
-  - Tests : envoi valide, motif vide, facture non rejetée
+  - **Étant donné** une absence non traitée, **quand** je joins un fichier autorisé, **alors** le justificatif est enregistré et l'agent peut le consulter
+  - **Étant donné** un fichier de type ou de taille non autorisé, **quand** je l'envoie, **alors** il est refusé et la règle est affichée
+- Tâches techniques (3 h) :
+  - Pages (présentation) : page « Mes absences » et envoi de fichier (1 h)
+  - Service (métier) : `IPresenceService.DeposerJustificatif` et contrôle du fichier (0,5 h)
+  - Data en ADO.NET (données) : `IJustificatifRepository.Insert` (0,5 h)
+  - Base MySQL : table `justificatif` (0,5 h)
+  - Tests : dépôt valide, fichier refusé (0,5 h)
 
-### US-25 : Traiter une réclamation
-**En tant que** service de vente, **je veux** consulter une réclamation, y répondre et la clôturer **afin de** résoudre le problème signalé par le chef de stock.
-- Epic : Livraison et facturation
-- Cas d'utilisation et exigences liés : UC21, EF14
+### US-22 : Traiter une absence
+**En tant qu**'agent administratif, **je veux** classer une absence comme justifiée ou non justifiée **afin de** tenir un suivi d'assiduité fiable.
+- Epic : Présences
+- Cas d'utilisation et exigences liés : UC24, EF22, RG11
 - Priorité : P1 (Should)
+- Story points : 2
+- Sprint : 3
+- Dépendances : US-19, US-21
+- Critères d'acceptation :
+  - **Étant donné** une absence avec un justificatif, **quand** l'agent l'accepte, **alors** elle passe à « Absent justifié »
+  - **Étant donné** une absence sans justificatif, **quand** l'agent tente de la classer comme justifiée, **alors** l'action est refusée : elle ne peut être que « Absent non justifié » (RG11)
+- Tâches techniques (3 h) :
+  - Pages (présentation) : liste des absences à traiter et consultation du justificatif (1 h)
+  - Service (métier) : `IPresenceService.TraiterAbsence` (0,5 h)
+  - Data en ADO.NET (données) : `IPresenceRepository.UpdateStatut` (0,5 h)
+  - Base MySQL : statuts de `presence` (0,5 h)
+  - Tests : absence justifiée, absence sans justificatif (0,5 h)
+
+## Epic : Évaluation et attestation
+
+### US-23 : Saisir les résultats
+**En tant que** formateur, **je veux** saisir la note et l'appréciation de chaque stagiaire **afin de** rendre compte du niveau atteint.
+- Epic : Évaluation et attestation
+- Cas d'utilisation et exigences liés : UC25, EF23, ENF03
+- Priorité : P0 (Must)
 - Story points : 3
-- Sprint : 4
+- Sprint : 3
+- Dépendances : US-12
+- Critères d'acceptation :
+  - **Étant donné** une session terminée qui m'est affectée, **quand** je saisis une note entre 0 et 20 et une appréciation, **alors** le résultat est enregistré
+  - **Étant donné** une note hors de 0 à 20, **quand** j'enregistre, **alors** la saisie est refusée avec un message clair
+  - **Étant donné** une session d'un autre formateur, **quand** j'ouvre la page des résultats, **alors** l'accès est refusé
+- Tâches techniques (5 h) :
+  - Pages (présentation) : tableau de saisie des résultats (1,5 h)
+  - Service (métier) : `IEvaluationService.Enregistrer` et contrôles (1 h)
+  - Data en ADO.NET (données) : `IEvaluationRepository` (1 h)
+  - Base MySQL : table `evaluation` (0,5 h)
+  - Tests : note valide, note hors limites, formateur non affecté (1 h)
+
+### US-24 : Vérifier les conditions de délivrance
+**En tant que** responsable pédagogique, **je veux** que l'assiduité et la note soient vérifiées automatiquement **afin de** ne traiter que les attestations justifiées.
+- Epic : Évaluation et attestation
+- Cas d'utilisation et exigences liés : UC26, EF24, RG12
+- Priorité : P0 (Must)
+- Story points : 3
+- Sprint : 3
+- Dépendances : US-19, US-23
+- Critères d'acceptation :
+  - **Étant donné** un stagiaire avec au moins 80 % d'assiduité et 10 sur 20, **quand** son résultat est enregistré, **alors** son attestation apparaît dans la liste à valider
+  - **Étant donné** un stagiaire sous l'un des deux seuils, **quand** son résultat est enregistré, **alors** il n'apparaît pas dans la liste et reçoit un avis de non-délivrance avec la raison
+  - **Étant donné** une feuille de présence non validée, **quand** le résultat est enregistré, **alors** la vérification est bloquée et la feuille manquante est signalée
+- Tâches techniques (5 h) :
+  - Pages (présentation) : liste des attestations à valider (1,5 h)
+  - Service (métier) : `IAttestationService.VerifierConditions`, seuils dans la configuration (1 h)
+  - Data en ADO.NET (données) : lecture du taux et de la note (1 h)
+  - Base MySQL : aucune nouvelle table (0,5 h)
+  - Tests : valeurs aux seuils exacts, sous les seuils, feuille manquante (1 h)
+
+### US-25 : Valider une attestation
+**En tant que** responsable pédagogique, **je veux** valider l'attestation d'un stagiaire qui remplit les conditions **afin de** garantir sa valeur.
+- Epic : Évaluation et attestation
+- Cas d'utilisation et exigences liés : UC27, EF25, ENF07, ENF08, RG12
+- Priorité : P0 (Must)
+- Story points : 2
+- Sprint : 3
 - Dépendances : US-24
 - Critères d'acceptation :
-  - **Étant donné** une réclamation « Ouverte », **quand** je commence à la traiter, **alors** elle passe au statut « En cours »
-  - **Étant donné** une réclamation « En cours », **quand** je saisis une réponse et je clôture, **alors** elle passe au statut « Traitée » et la réponse est enregistrée
-  - **Étant donné** une réponse vide, **quand** je clôture, **alors** la clôture est refusée
-- Tâches techniques :
-  - Pages (présentation) : détail et formulaire de réponse
-  - Service (métier) : transitions de statut dans `IReclamationService`
-  - Data en ADO.NET (données) : mise à jour dans `IReclamationRepository`
-  - Base MySQL : colonnes `reponse` et `statut`
-  - Tests : passage par chaque statut, réponse vide
+  - **Étant donné** une attestation à valider, **quand** le responsable la valide, **alors** la validation est enregistrée avec sa date et son auteur
+  - **Étant donné** un stagiaire qui ne remplit pas les conditions, **quand** une validation est tentée, **alors** elle est refusée (RG12)
+- Tâches techniques (3 h) :
+  - Pages (présentation) : bouton de validation avec confirmation (1 h)
+  - Service (métier) : `IAttestationService.Valider` (0,5 h)
+  - Data en ADO.NET (données) : `IAttestationRepository.Insert` (0,5 h)
+  - Base MySQL : table `attestation` (0,5 h)
+  - Tests : validation, conditions non remplies (0,5 h)
 
-### US-26 : Confirmer la livraison
-**En tant qu**'employé de stock, **je veux** confirmer la livraison d'un bon **afin de** sortir automatiquement les quantités du stock.
-- Epic : Livraison et facturation
-- Cas d'utilisation et exigences liés : UC22, EF12, ENF11, RG06
+### US-26 : Générer l'attestation en PDF
+**En tant que** stagiaire, **je veux** recevoir mon attestation en PDF **afin de** prouver que j'ai suivi la formation.
+- Epic : Évaluation et attestation
+- Cas d'utilisation et exigences liés : UC28, EF26, RG13, ENF13
 - Priorité : P0 (Must)
 - Story points : 5
-- Sprint : 2
-- Dépendances : US-12, US-22
-- Critères d'acceptation :
-  - **Étant donné** un bon « Générée » et un stock suffisant, **quand** je confirme, **alors** le bon passe à « Livrée », les quantités sortent du stock et des mouvements « Sortie » sont journalisés
-  - **Étant donné** plusieurs lots non périmés d'un produit, **quand** je confirme, **alors** le lot qui expire le plus tôt est consommé en premier et les lots périmés sont ignorés (RG06)
-  - **Étant donné** un stock non périmé insuffisant, **quand** je confirme, **alors** la livraison est refusée et aucune quantité n'est modifiée (Q5)
-- Tâches techniques :
-  - Pages (présentation) : liste des bons à livrer et bouton *Confirmer*
-  - Service (métier) : algorithme FEFO dans `ILivraisonService`
-  - Data en ADO.NET (données) : sorties, mouvements et statut dans une même transaction
-  - Base MySQL : tables `lot`, `mouvement_stock` et `bon_livraison`
-  - Tests : FEFO sur plusieurs lots, lot périmé ignoré, stock insuffisant, bon déjà livré
-
-## Epic : Réapprovisionnement
-
-### US-27 : Gérer les fournisseurs
-**En tant que** chef de stock, **je veux** créer, modifier et supprimer des fournisseurs **afin de** pouvoir leur adresser des demandes.
-- Epic : Réapprovisionnement
-- Cas d'utilisation et exigences liés : UC26, EF19
-- Priorité : P1 (Should)
-- Story points : 2
 - Sprint : 3
-- Dépendances : US-01
+- Dépendances : US-17, US-25
 - Critères d'acceptation :
-  - **Étant donné** une raison sociale et des coordonnées valides, **quand** le chef enregistre un fournisseur, **alors** il est proposé dans les demandes d'approvisionnement
-  - **Étant donné** une raison sociale vide, **quand** le chef enregistre, **alors** l'enregistrement est refusé
-  - **Étant donné** un fournisseur lié à une demande, **quand** le chef le supprime, **alors** la suppression est refusée avec un message clair
-- Tâches techniques :
-  - Pages (présentation) : liste et formulaire des fournisseurs
-  - Service (métier) : `IFournisseurService`
-  - Data en ADO.NET (données) : `IFournisseurRepository`
-  - Base MySQL : table `fournisseur`
-  - Tests : création, champ vide, suppression refusée
-
-### US-28 : Générer une demande d'approvisionnement
-**En tant que** chef de stock, **je veux** préparer une demande à partir des produits en rupture **afin de** commander à temps auprès d'un fournisseur.
-- Epic : Réapprovisionnement
-- Cas d'utilisation et exigences liés : UC23, EF15, RG01, RG07, RG09
-- Priorité : P0 (Must)
-- Story points : 8
-- Sprint : 3
-- Dépendances : US-08, US-27
-- Critères d'acceptation :
-  - **Étant donné** des produits en rupture, **quand** le chef crée une demande, **alors** ces produits sont proposés avec une quantité suggérée modifiable (Q4)
-  - **Étant donné** un fournisseur choisi et au moins une quantité supérieure à 0, **quand** le chef enregistre, **alors** la demande est au statut « Envoyée » et le document à envoyer est produit
-  - **Étant donné** aucune ligne avec une quantité supérieure à 0, **quand** le chef enregistre, **alors** l'enregistrement est refusé (RG09)
-- Tâches techniques :
-  - Pages (présentation) : formulaire prérempli et document de demande
-  - Service (métier) : `IApprovisionnementService` avec RG09
-  - Data en ADO.NET (données) : `IDemandeRepository`, demande et lignes dans une transaction
-  - Base MySQL : tables `demande_approvisionnement` et `ligne_demande`
-  - Tests : proposition des ruptures, demande vide, demande valide
-
-### US-29 : Enregistrer un devis fournisseur
-**En tant que** chef de stock, **je veux** enregistrer le devis reçu pour une demande **afin de** pouvoir l'analyser.
-- Epic : Réapprovisionnement
-- Cas d'utilisation et exigences liés : UC24, EF16, RG11
-- Priorité : P1 (Should)
-- Story points : 3
-- Sprint : 3
-- Dépendances : US-28
-- Critères d'acceptation :
-  - **Étant donné** une demande « Envoyée », **quand** le chef saisit le numéro, la date, le montant et la date de livraison prévue, **alors** le devis est au statut « Reçu » et la demande passe à « Devis reçu »
-  - **Étant donné** un montant négatif ou un champ obligatoire vide, **quand** le chef enregistre, **alors** l'enregistrement est refusé
-- Tâches techniques :
-  - Pages (présentation) : formulaire de devis depuis la demande
-  - Service (métier) : enregistrement dans `IApprovisionnementService`
-  - Data en ADO.NET (données) : `IDevisRepository`
-  - Base MySQL : table `devis`
-  - Tests : devis valide, montant négatif
-
-### US-30 : Accepter ou refuser un devis
-**En tant que** chef de stock, **je veux** accepter ou refuser un devis **afin d**'engager ou clôturer la commande.
-- Epic : Réapprovisionnement
-- Cas d'utilisation et exigences liés : UC24, EF16
-- Priorité : P1 (Should)
-- Story points : 2
-- Sprint : 3
-- Dépendances : US-29
-- Critères d'acceptation :
-  - **Étant donné** un devis « Reçu », **quand** le chef l'accepte, **alors** le devis passe à « Accepté » et la demande à « Acceptée »
-  - **Étant donné** un devis « Reçu », **quand** le chef le refuse, **alors** le devis passe à « Refusé » et la demande est clôturée au statut « Refusée »
-  - **Étant donné** un devis déjà accepté ou refusé, **quand** une nouvelle décision est envoyée, **alors** elle est refusée
-- Tâches techniques :
-  - Pages (présentation) : boutons *Accepter* et *Refuser* avec confirmation
-  - Service (métier) : transitions de statut dans `IApprovisionnementService`
-  - Data en ADO.NET (données) : mise à jour du devis et de la demande dans une transaction
-  - Base MySQL : colonnes `statut` de `devis` et `demande_approvisionnement`
-  - Tests : acceptation, refus, double décision
-
-### US-31 : Réceptionner une livraison fournisseur
-**En tant que** chef de stock, **je veux** contrôler et enregistrer une livraison reçue **afin de** mettre les produits en stock avec leurs lots.
-- Epic : Réapprovisionnement
-- Cas d'utilisation et exigences liés : UC25, EF17, ENF11, RG10, RG11
-- Priorité : P1 (Should)
-- Story points : 5
-- Sprint : 3
-- Dépendances : US-12, US-30
-- Critères d'acceptation :
-  - **Étant donné** une demande « Acceptée », **quand** le chef saisit pour chaque produit la quantité reçue, le numéro de lot et la date de péremption, **alors** un lot est créé par produit, le stock augmente et la demande passe à « Livrée »
-  - **Étant donné** une demande qui n'est pas « Acceptée », **quand** une réception est demandée, **alors** elle est refusée
-  - **Étant donné** une quantité invalide sur une ligne, **quand** le chef valide, **alors** la réception est refusée et aucun lot n'est créé
-- Tâches techniques :
-  - Pages (présentation) : formulaire de réception par ligne de demande
-  - Service (métier) : `IApprovisionnementService`, réutilise l'ajout de lot de US-12
-  - Data en ADO.NET (données) : lots, mouvements et statut dans une même transaction
-  - Base MySQL : `demande_id` de `lot`, `mouvement_stock`
-  - Tests : un lot par produit, demande non acceptée, annulation si une ligne est invalide
+  - **Étant donné** une attestation validée, **quand** le système la génère, **alors** un PDF A4 avec un numéro unique est disponible dans « Mes documents »
+  - **Étant donné** une attestation déjà générée, **quand** une nouvelle génération est demandée, **alors** le document existant est renvoyé, sans nouveau numéro (RG13)
+  - **Étant donné** une erreur pendant la création du PDF, **quand** le système la détecte, **alors** un message clair s'affiche et la génération peut être relancée
+- Tâches techniques (8 h) :
+  - Pages (présentation) : téléchargement depuis « Mes documents » (2 h)
+  - Service (métier) : `IAttestationService.Generer`, numérotation et PDF (2,5 h)
+  - Data en ADO.NET (données) : `IAttestationRepository` : lecture et mise à jour (1,5 h)
+  - Base MySQL : unicité du numéro dans `attestation` (0,5 h)
+  - Tests : génération, second appel, erreur PDF (1,5 h)
 
 ## 5. Tâches techniques transverses
 
-Ce ne sont pas des user stories : elles n'ont pas de story points et sont comptées en heures dans les sprints.
+Ce ne sont pas des user stories : elles n'ont pas de story points et sont comptées en heures.
 
-| ID | Tâche | Exigences | Sprint |
-|----|-------|-----------|--------|
-| T-01 | Installer l'environnement (.NET 10, MySQL 8, IDE, Git) sur chaque poste | EI01, EI03, EI05, EI06 | 0 |
-| T-02 | Créer la solution : Web, Business, Data, Models, Tests, avec injection de dépendances | EA01 à EA06, EI02 | 0 |
-| T-03 | Créer le script SQL, complété à chaque sprint avec les tables nécessaires | EA05 | 1, 2, 3, 4 |
-| T-04 | Créer les données initiales : un compte par rôle et des catégories | EF02, EF19 | 1 |
-| T-05 | Créer la mise en page commune Bootstrap 5, en français, et forcer HTTPS | ENF08, ENF14, ENF15, EI04 | 1 |
-| T-06 | Automatiser la sauvegarde quotidienne avec mysqldump | ENF13 | 4 |
-| T-07 | Mesurer l'affichage de la page d'accueil avec 1 000 produits (moins de 2 s) | ENF09 | 4 |
-| T-08 | Écrire les tests Selenium des deux processus métiers | EI07 | 4 |
+| ID | Tâche | Exigences | Sprint | Heures |
+|----|-------|-----------|--------|--------|
+| T-01 | Installer .NET 10, MySQL 8, Git et l'IDE sur les 6 postes : 3 avec Visual Studio 2026, 3 avec VS Code et C# Dev Kit. Ajouter `.gitignore`, `.gitattributes` et `global.json` | EI01, EI03, EI05, EI06 | 0 | 6 |
+| T-02 | Créer Web, Business, Data, Models et Tests, avec l'injection de dépendances | EA01 à EA06, EI02 | 0 | 3 |
+| T-03 | Créer le script SQL versionné, complété à chaque sprint avec les tables nécessaires | EA05 | 1, 2, 3 | 7 |
+| T-04 | Insérer un compte par rôle, des formations et des salles de test | EF03, EF04, EF05 | 1 | 1 |
+| T-05 | Créer la mise en page Bootstrap 5 en français, le menu par rôle et la redirection HTTPS | ENF06, ENF11, ENF12, EI04 | 1 | 2 |
+| T-06 | Planifier une sauvegarde quotidienne avec mysqldump et tester une restauration | ENF09 | 3 | 2 |
+| T-07 | Mesurer l'affichage du catalogue avec 500 sessions (moins de 2 s) | ENF10 | 3 | 2 |
+| T-08 | Automatiser les scénarios principaux des 5 processus métiers | EI07 | 3 | 8 |
 
-ENF07 (requêtes paramétrées) s'applique à toutes les US et figure dans la Definition of Done.
+ENF05 (requêtes paramétrées) s'applique à toutes les US et figure dans la Definition of Done.
 
 ## 6. Definition of Ready
 
@@ -682,10 +617,10 @@ Une US peut entrer dans un sprint si :
 
 - [ ] elle suit le format « En tant que, je veux, afin de » et cite ses UC et exigences ;
 - [ ] ses critères d'acceptation sont écrits, dont au moins un cas d'erreur ;
-- [ ] elle est estimée par l'équipe et vaut 8 points au maximum ;
+- [ ] elle est estimée par l'équipe au Planning Poker et vaut 8 points au maximum ;
 - [ ] ses dépendances sont terminées ou planifiées plus tôt dans le même sprint ;
-- [ ] les questions ouvertes qui la concernent (section 8) ont une réponse ;
-- [ ] ses tâches techniques sont identifiées.
+- [ ] les hypothèses qui la concernent (section 8) sont validées ;
+- [ ] ses tâches techniques sont identifiées et estimées en heures.
 
 ## 7. Definition of Done
 
@@ -693,75 +628,66 @@ Une US est terminée si :
 
 - [ ] tous ses critères d'acceptation sont vérifiés ;
 - [ ] le code respecte les 3 couches : la page appelle un service, le service appelle un repository ;
-- [ ] toutes les requêtes SQL sont paramétrées (ENF07) ;
-- [ ] les pages exigent une connexion et le bon rôle (ENF01, ENF02) ;
+- [ ] toutes les requêtes SQL sont paramétrées (ENF05) ;
+- [ ] les pages exigent une connexion et le bon rôle, sauf les pages publiques (ENF01, ENF02) ;
 - [ ] les tests unitaires MSTest du service passent ;
-- [ ] l'interface est en français, avec des messages d'erreur clairs, et utilisable sur PC et tablette (ENF08, ENF14) ;
+- [ ] l'interface est en français, avec des erreurs claires, et utilisable sur PC et tablette (ENF11, ENF12) ;
 - [ ] le script SQL versionné est à jour ;
 - [ ] la pull request est relue par un autre membre et fusionnée ;
 - [ ] la fonction est démontrable en Sprint Review.
 
-## 8. Décisions et questions ouvertes
+## 8. Hypothèses à valider
 
-### Décisions prises
+| N° | Hypothèse retenue | US | À valider avant |
+|----|-------------------|----|-----------------|
+| H1 | Les 5 processus couvrent le périmètre attendu | toutes | Sprint 1 |
+| H2 | .NET Razor Pages, ADO.NET et MySQL sont autorisés | toutes | Sprint 1 |
+| H3 | Le stagiaire crée son compte et s'inscrit lui-même en ligne | US-02, US-10 | Sprint 1 |
+| H4 | Les paiements sont enregistrés par l'agent, sans paiement en ligne | US-14 | Sprint 2 |
+| H5 | Les avis et documents sont dans l'espace du stagiaire, sans e-mail | US-11, US-13, US-15, US-16, US-20 | Sprint 2 |
+| H6 | Le délai d'échéance d'une facture est configurable : l'équipe doit fixer sa valeur | US-13, US-16 | Sprint 2 |
+| H7 | L'attestation exige 80 % d'assiduité et 10 sur 20 | US-24 | Sprint 3 |
 
-| Sujet | Décision |
-|-------|----------|
-| UC17 et RG08 : numéro de facture introuvable | Message d'erreur seul. Le rejet et la réclamation concernent uniquement une facture existante mais différente. L'alternatif 2a de UC17 est à corriger dans le README. |
-| Inventaire | Impression seule (UC08). Le comptage physique (`quantiteComptee`, `Ecart()`, mouvement « Ajustement ») est hors périmètre. |
+**Question ouverte pour US-24 :** une absence justifiée compte-t-elle dans le taux d'assiduité ? À trancher avant le Sprint 3.
 
-### Hypothèses retenues
+### Hors périmètre
 
-Le README ne tranche pas ces points. Les hypothèses ci-dessous sont retenues pour avancer et peuvent être revues avant le sprint concerné. Seule Q4 reste ouverte.
-
-| N° | Manque ou contradiction dans le README | Hypothèse retenue | US | À revoir avant |
-|----|----------------------------------------|----------------------|----|-------|
-| Q1 | UC01 redirige chaque rôle vers son tableau de bord, mais UC28 le réserve au chef de stock et arrive au Sprint 4 | Page d'accueil simple par rôle au Sprint 1, tableau de bord du chef au Sprint 4 | US-01, US-16 | Sprint 1 |
-| Q2 | ENF05 impose le changement tous les 30 jours au chef de stock seulement, UC01 semble viser tout le monde | Chef de stock seulement | US-03 | Sprint 1 |
-| Q3 | Rien ne dit comment un compte verrouillé est déverrouillé | L'administrateur le déverrouille en modifiant le compte | US-02, US-05 | Sprint 3 |
-| Q4 | La formule de la quantité suggérée n'est pas définie | Aucune : une formule est à fournir | US-28 | Sprint 3 |
-| Q5 | Rien n'est prévu si le stock est insuffisant à la livraison | Livraison refusée en entier, sans sortie partielle | US-26 | Sprint 2 |
-| Q6 | EF18 parle d'un inventaire « à une date donnée » | État du stock au moment de l'impression, avec la date affichée | US-15 | Sprint 4 |
-
-### Hors périmètre, car absent des cas d'utilisation
-
-- Déconnexion : le README n'en parle pas. À ajouter à UC01 si l'équipe la veut.
-- Archivage d'un produit entier (`estArchive`) : seul l'archivage d'un lot est décrit.
-- Annulation d'un bon de livraison et demande en « Brouillon » : ces statuts existent dans le modèle, mais aucun UC ne les utilise.
-- Envoi automatique des demandes par e-mail, codes-barres, export Excel : évolutions futures d'après le README.
+- Annulation d'une inscription ou d'une session.
+- Passage automatique de la liste d'attente à l'inscription.
+- Paiement en ligne et envoi d'e-mails.
+- Déconnexion : absente des cas d'utilisation. À ajouter à UC01 si l'équipe la veut.
 
 ## 9. Matrice de couverture UC -> US
 
 | UC | Cas d'utilisation | US | Couvert |
 |----|-------------------|----|---------|
-| UC01 | S'authentifier | US-01, US-02 | Oui |
-| UC02 | Changer son mot de passe | US-03 | Oui |
-| UC03 | Gérer les comptes utilisateurs | US-04, US-05 | Oui |
-| UC04 | Consulter les produits disponibles | US-06 | Oui |
-| UC05 | Rechercher / filtrer un produit | US-07 | Oui |
-| UC06 | Consulter les ruptures de stock | US-08 | Oui |
-| UC07 | Consulter les produits périmés | US-09 | Oui |
-| UC08 | Imprimer l'inventaire | US-15 | Oui |
-| UC09 | Ajouter un produit | US-10 | Oui |
-| UC10 | Modifier un produit | US-11 | Oui |
-| UC11 | Ajouter une quantité (lot) | US-12 | Oui |
-| UC12 | Supprimer un produit périmé | US-13 | Oui |
-| UC13 | Archiver le produit supprimé | US-13 | Oui |
-| UC14 | Gérer les catégories | US-14 | Oui |
-| UC15 | Générer la facture client | US-19 | Oui |
-| UC16 | Imprimer la facture | US-20 | Oui |
-| UC17 | Vérifier une facture client | US-21 | Oui |
-| UC18 | Générer le bon de livraison | US-22 | Oui |
-| UC19 | Imprimer le bon de livraison | US-23 | Oui |
-| UC20 | Envoyer une réclamation | US-24 | Oui |
-| UC21 | Traiter une réclamation | US-25 | Oui |
-| UC22 | Confirmer la livraison | US-26 | Oui |
-| UC23 | Générer une demande d'approvisionnement | US-28 | Oui |
-| UC24 | Enregistrer et valider un devis | US-29, US-30 | Oui |
-| UC25 | Réceptionner une livraison fournisseur | US-31 | Oui |
-| UC26 | Gérer les fournisseurs | US-27 | Oui |
-| UC27 | Gérer les clients | US-18 | Oui |
-| UC28 | Consulter le tableau de bord | US-16 | Oui |
-| UC29 | Consulter l'historique des mouvements | US-17 | Oui |
+| UC01 | S'authentifier | US-01 | Oui |
+| UC02 | Créer son compte stagiaire | US-02 | Oui |
+| UC03 | Gérer les comptes utilisateurs | US-03 | Oui |
+| UC04 | Gérer les formations | US-04 | Oui |
+| UC05 | Gérer les salles | US-05 | Oui |
+| UC06 | Planifier une session | US-06 | Oui |
+| UC07 | Vérifier les disponibilités | US-06 | Oui |
+| UC08 | Répondre à une proposition de session | US-07 | Oui |
+| UC09 | Valider et publier une session | US-08 | Oui |
+| UC10 | Consulter le catalogue | US-09 | Oui |
+| UC11 | Déposer une demande d'inscription | US-10 | Oui |
+| UC12 | Vérifier une demande d'inscription | US-11 | Oui |
+| UC13 | Refuser la demande | US-11 | Oui |
+| UC14 | Attribuer une place | US-12 | Oui |
+| UC15 | Générer la facture | US-13 | Oui |
+| UC16 | Enregistrer un paiement | US-14 | Oui |
+| UC17 | Envoyer le reçu | US-15 | Oui |
+| UC18 | Relancer les factures échues | US-16 | Oui |
+| UC19 | Consulter ses documents | US-17 | Oui |
+| UC20 | Générer la feuille de présence | US-18 | Oui |
+| UC21 | Saisir les présences | US-19 | Oui |
+| UC22 | Notifier une absence | US-20 | Oui |
+| UC23 | Déposer un justificatif d'absence | US-21 | Oui |
+| UC24 | Traiter une absence | US-22 | Oui |
+| UC25 | Saisir les résultats | US-23 | Oui |
+| UC26 | Vérifier les conditions de délivrance | US-24 | Oui |
+| UC27 | Valider une attestation | US-25 | Oui |
+| UC28 | Générer l'attestation | US-26 | Oui |
 
-**Résultat : 29 UC couverts sur 29, 0 non couvert.**
+**Résultat : 28 UC couverts sur 28, 0 non couvert.**
