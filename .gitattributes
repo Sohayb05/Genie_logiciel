@@ -1,0 +1,15 @@
+# Fins de ligne identiques sur Windows, macOS et Linux
+* text=auto
+
+*.cs      text diff=csharp
+*.cshtml  text
+*.sql     text eol=lf
+*.sh      text eol=lf
+*.sln     text eol=crlf
+
+# Fichiers binaires
+*.eap  binary
+*.png  binary
+*.jpg  binary
+*.ico  binary
+*.pdf  binary
