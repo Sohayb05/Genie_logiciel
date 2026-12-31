@@ -7,6 +7,9 @@ public interface ISessionRepository
     /// <summary>Renvoie toutes les sessions, sans leurs séances.</summary>
     List<Session> GetAll();
 
+    /// <summary>Renvoie les sessions d'un formateur dans ce statut, avec leurs séances.</summary>
+    List<Session> GetByFormateur(int formateurId, StatutSession statut);
+
     /// <summary>Renvoie la session avec ses séances, ou null si elle n'existe pas.</summary>
     Session? GetById(int id);
 
@@ -19,4 +22,16 @@ public interface ISessionRepository
     /// <summary>Ajoute la session et ses séances dans une transaction, et renvoie son identifiant.</summary>
     /// <exception cref="ConflitReservationException">Une autre session vient de réserver la salle ou le formateur.</exception>
     int Insert(Session session);
+
+    /// <summary>
+    /// Remplace les valeurs et les séances d'une session refusée, et la repasse au statut « Proposée ».
+    /// Renvoie false si la session n'est plus au statut « Refusée ».
+    /// </summary>
+    /// <exception cref="ConflitReservationException">Une autre session vient de réserver la salle ou le formateur.</exception>
+    bool UpdateRefusee(Session session);
+
+    /// <summary>
+    /// Fait passer la session d'un statut à un autre. Renvoie false si elle n'est plus au statut attendu.
+    /// </summary>
+    bool UpdateStatut(int id, StatutSession attendu, StatutSession nouveau);
 }

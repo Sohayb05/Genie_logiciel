@@ -24,9 +24,52 @@ public class SessionService : ISessionService
 
     public List<Session> GetSessions() => repository.GetAll();
 
+    public Session? GetSession(int id) => repository.GetById(id);
+
+    public List<Session> GetPropositions(int formateurId) =>
+        repository.GetByFormateur(formateurId, StatutSession.Proposee);
+
     public List<Seance> GetConflits(Session session) => repository.GetSeancesEnConflit(session);
 
     public int PlanifierSession(Session session)
+    {
+        int id = 0;
+        Proposer(session, () => id = repository.Insert(session));
+        return id;
+    }
+
+    public void ModifierSession(Session session)
+    {
+        const string message = "Seule une session refusée peut être modifiée.";
+        if (repository.GetById(session.Id) is not { Statut: StatutSession.Refusee })
+        {
+            throw new MetierException(message);
+        }
+
+        bool modifiee = false;
+        Proposer(session, () => modifiee = repository.UpdateRefusee(session));
+        if (!modifiee)
+        {
+            throw new MetierException(message);
+        }
+    }
+
+    public void RepondreProposition(int sessionId, int formateurId, bool accepte)
+    {
+        if (repository.GetById(sessionId) is not Session session || session.Formateur.Id != formateurId)
+        {
+            throw new AccesInterditException();
+        }
+
+        StatutSession reponse = accepte ? StatutSession.Acceptee : StatutSession.Refusee;
+        if (!repository.UpdateStatut(sessionId, StatutSession.Proposee, reponse))
+        {
+            throw new MetierException("Cette session n'est plus en attente de réponse.");
+        }
+    }
+
+    /// <summary>Contrôle la session et ses conflits, puis l'enregistre au statut « Proposée ».</summary>
+    private void Proposer(Session session, Action enregistrer)
     {
         Controler(session);
         session.Statut = StatutSession.Proposee;
@@ -39,7 +82,7 @@ public class SessionService : ISessionService
 
         try
         {
-            return repository.Insert(session);
+            enregistrer();
         }
         catch (ConflitReservationException exception)
         {

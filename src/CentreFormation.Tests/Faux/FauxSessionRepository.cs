@@ -13,6 +13,9 @@ internal sealed class FauxSessionRepository : ISessionRepository
 
     public List<Session> GetAll() => Sessions;
 
+    public List<Session> GetByFormateur(int formateurId, StatutSession statut) =>
+        Sessions.FindAll(session => session.Formateur.Id == formateurId && session.Statut == statut);
+
     public Session? GetById(int id) => Sessions.Find(session => session.Id == id);
 
     public List<Seance> GetSeancesEnConflit(Session session) =>
@@ -35,5 +38,28 @@ internal sealed class FauxSessionRepository : ISessionRepository
         session.Id = Sessions.Count + 1;
         Sessions.Add(session);
         return session.Id;
+    }
+
+    public bool UpdateRefusee(Session session)
+    {
+        int index = Sessions.FindIndex(s => s.Id == session.Id && s.Statut == StatutSession.Refusee);
+        if (index < 0)
+        {
+            return false;
+        }
+
+        Sessions[index] = session;
+        return true;
+    }
+
+    public bool UpdateStatut(int id, StatutSession attendu, StatutSession nouveau)
+    {
+        if (GetById(id) is not Session session || session.Statut != attendu)
+        {
+            return false;
+        }
+
+        session.Statut = nouveau;
+        return true;
     }
 }

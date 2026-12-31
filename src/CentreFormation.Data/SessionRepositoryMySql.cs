@@ -31,6 +31,25 @@ public class SessionRepositoryMySql : ISessionRepository
         return LireSessions(command);
     }
 
+    public List<Session> GetByFormateur(int formateurId, StatutSession statut)
+    {
+        using var connection = new MySqlConnection(connectionString);
+        using var command = new MySqlCommand(
+            $"{Selection} WHERE se.utilisateur_id = @formateur AND se.statut = @statut ORDER BY se.date_debut, se.id",
+            connection);
+        command.Parameters.AddWithValue("@formateur", formateurId);
+        command.Parameters.AddWithValue("@statut", statut.ToString());
+
+        connection.Open();
+        List<Session> sessions = LireSessions(command);
+        foreach (Session session in sessions)
+        {
+            session.Seances = LireSeances(connection, session.Id);
+        }
+
+        return sessions;
+    }
+
     public Session? GetById(int id)
     {
         using var connection = new MySqlConnection(connectionString);
@@ -74,6 +93,50 @@ public class SessionRepositoryMySql : ISessionRepository
         InsererSeances(connection, transaction, id, session.Seances);
         transaction.Commit();
         return id;
+    }
+
+    public bool UpdateRefusee(Session session)
+    {
+        const string sql = """
+            UPDATE session
+            SET formation_id = @formation, utilisateur_id = @formateur, date_debut = @debut, date_fin = @fin,
+                tarif = @tarif, nb_places = @places, statut = @statut
+            WHERE id = @id AND statut = 'Refusee'
+            """;
+
+        using var connection = new MySqlConnection(connectionString);
+        connection.Open();
+        using var transaction = connection.BeginTransaction();
+        ReserverOuRefuser(connection, transaction, session);
+
+        using var command = new MySqlCommand(sql, connection, transaction);
+        AjouterParametres(command, session);
+        command.Parameters.AddWithValue("@id", session.Id);
+        if (command.ExecuteNonQuery() == 0)
+        {
+            return false;
+        }
+
+        using var suppression = new MySqlCommand("DELETE FROM seance WHERE session_id = @id", connection, transaction);
+        suppression.Parameters.AddWithValue("@id", session.Id);
+        suppression.ExecuteNonQuery();
+
+        InsererSeances(connection, transaction, session.Id, session.Seances);
+        transaction.Commit();
+        return true;
+    }
+
+    public bool UpdateStatut(int id, StatutSession attendu, StatutSession nouveau)
+    {
+        using var connection = new MySqlConnection(connectionString);
+        using var command = new MySqlCommand(
+            "UPDATE session SET statut = @nouveau WHERE id = @id AND statut = @attendu", connection);
+        command.Parameters.AddWithValue("@nouveau", nouveau.ToString());
+        command.Parameters.AddWithValue("@id", id);
+        command.Parameters.AddWithValue("@attendu", attendu.ToString());
+
+        connection.Open();
+        return command.ExecuteNonQuery() == 1;
     }
 
     /// <summary>

@@ -23,6 +23,7 @@ else
                     <th scope="col" class="text-end">Tarif</th>
                     <th scope="col" class="text-end">Places</th>
                     <th scope="col">Statut</th>
+                    <th scope="col">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -35,6 +36,12 @@ else
                         <td class="text-end text-nowrap">@session.Tarif.ToString("N2")</td>
                         <td class="text-end">@session.NbPlaces</td>
                         <td>@session.Statut.Libelle()</td>
+                        <td>
+                            @if (session.Statut == StatutSession.Refusee)
+                            {
+                                <a class="btn btn-sm btn-outline-primary" asp-page="Modifier" asp-route-id="@session.Id">Modifier</a>
+                            }
+                        </td>
                     </tr>
                 }
             </tbody>

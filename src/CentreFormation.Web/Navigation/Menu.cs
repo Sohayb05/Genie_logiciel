@@ -27,7 +27,11 @@ public static class Menu
             new("Salles", "/ResponsablePedagogique/Salles/Index"),
             new("Sessions", "/ResponsablePedagogique/Sessions/Index")
         ],
-        [Role.Formateur] = [new("Espace formateur", PageAccueil(Role.Formateur))],
+        [Role.Formateur] =
+        [
+            new("Espace formateur", PageAccueil(Role.Formateur)),
+            new("Sessions proposées", "/Formateur/Propositions/Index")
+        ],
         [Role.Administrateur] =
         [
             new("Espace administrateur", PageAccueil(Role.Administrateur)),

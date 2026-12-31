@@ -176,6 +176,77 @@ public class SessionServiceTests
         VerifierErreur("Seances[1].Debut", Nouvelle(Sara, Seance(SalleA, 9, 12), Seance(SalleB, 10, 11)));
 
     [TestMethod]
+    [DataRow(true, StatutSession.Acceptee)]
+    [DataRow(false, StatutSession.Refusee)]
+    public void RepondreProposition_FormateurAffecte_ChangeLeStatut(bool accepte, StatutSession attendu)
+    {
+        int id = service.PlanifierSession(Nouvelle());
+
+        service.RepondreProposition(id, Sara, accepte);
+
+        Assert.AreEqual(attendu, service.GetSession(id)?.Statut);
+        Assert.IsEmpty(service.GetPropositions(Sara));
+    }
+
+    [TestMethod]
+    public void RepondreProposition_FormateurNonAffecte_EstInterdit()
+    {
+        int id = service.PlanifierSession(Nouvelle());
+
+        Assert.ThrowsExactly<AccesInterditException>(() => service.RepondreProposition(id, Ali, true));
+        Assert.AreEqual(StatutSession.Proposee, service.GetSession(id)?.Statut);
+        Assert.IsEmpty(service.GetPropositions(Ali));
+    }
+
+    [TestMethod]
+    public void RepondreProposition_SessionInconnue_EstInterdit() =>
+        Assert.ThrowsExactly<AccesInterditException>(() => service.RepondreProposition(99, Sara, true));
+
+    [TestMethod]
+    public void RepondreProposition_DejaTraitee_EstRefusee()
+    {
+        int id = service.PlanifierSession(Nouvelle());
+        service.RepondreProposition(id, Sara, true);
+
+        Assert.ThrowsExactly<MetierException>(() => service.RepondreProposition(id, Sara, false));
+        Assert.AreEqual(StatutSession.Acceptee, service.GetSession(id)?.Statut);
+    }
+
+    [TestMethod]
+    public void SessionRefusee_NeReserveRien()
+    {
+        int id = service.PlanifierSession(Nouvelle());
+        service.RepondreProposition(id, Sara, false);
+
+        service.PlanifierSession(Nouvelle());
+
+        Assert.HasCount(2, repository.Sessions);
+    }
+
+    [TestMethod]
+    public void ModifierSession_Refusee_EstProposeeANouveau()
+    {
+        int id = service.PlanifierSession(Nouvelle());
+        service.RepondreProposition(id, Sara, false);
+        Session modifiee = Nouvelle(Ali);
+        modifiee.Id = id;
+
+        service.ModifierSession(modifiee);
+
+        Assert.AreEqual(id, service.GetPropositions(Ali).Single().Id);
+    }
+
+    [TestMethod]
+    public void ModifierSession_NonRefusee_EstBloquee()
+    {
+        Session modifiee = Nouvelle(Ali);
+        modifiee.Id = service.PlanifierSession(Nouvelle());
+
+        Assert.ThrowsExactly<MetierException>(() => service.ModifierSession(modifiee));
+        Assert.IsEmpty(service.GetPropositions(Ali));
+    }
+
+    [TestMethod]
     public void PlanifierSession_DerniereJournee_EstAcceptee() =>
         Assert.AreEqual(1, service.PlanifierSession(Nouvelle(Sara, Seance(SalleA, 9, 12, jour: 4))));
 }

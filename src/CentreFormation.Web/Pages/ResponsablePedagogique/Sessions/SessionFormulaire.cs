@@ -33,6 +33,25 @@ public class SessionFormulaire
 
     public List<SeanceFormulaire> Seances { get; set; } = [];
 
+    public static SessionFormulaire Depuis(Session session) => new()
+    {
+        FormationId = session.Formation.Id,
+        FormateurId = session.Formateur.Id,
+        DateDebut = session.DateDebut,
+        DateFin = session.DateFin,
+        Tarif = session.Tarif,
+        NbPlaces = session.NbPlaces,
+        Seances =
+        [
+            .. session.Seances.Select(seance => new SeanceFormulaire
+            {
+                Debut = seance.Debut,
+                Fin = seance.Fin,
+                SalleId = seance.Salle.Id
+            })
+        ]
+    };
+
     public Session VersSession(int id = 0) => new()
     {
         Id = id,
