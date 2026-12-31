@@ -23,11 +23,13 @@ builder.Services.AddSecurite();
 builder.Services.AddScoped<IUtilisateurRepository>(_ => new UtilisateurRepositoryMySql(connectionString));
 builder.Services.AddScoped<IFormationRepository>(_ => new FormationRepositoryMySql(connectionString));
 builder.Services.AddScoped<ISalleRepository>(_ => new SalleRepositoryMySql(connectionString));
+builder.Services.AddScoped<ISessionRepository>(_ => new SessionRepositoryMySql(connectionString));
 
 // Métier
 builder.Services.AddScoped<ICompteService, CompteService>();
 builder.Services.AddScoped<IFormationService, FormationService>();
 builder.Services.AddScoped<ISalleService, SalleService>();
+builder.Services.AddScoped<ISessionService, SessionService>();
 
 var app = builder.Build();
 

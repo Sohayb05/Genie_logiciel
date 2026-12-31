@@ -1,0 +1,181 @@
+using CentreFormation.Business;
+using CentreFormation.Models;
+using CentreFormation.Tests.Faux;
+
+namespace CentreFormation.Tests;
+
+[TestClass]
+public class SessionServiceTests
+{
+    private const int Sara = 1;
+    private const int Ali = 2;
+    private const int FormateurInactif = 3;
+    private const int Agent = 4;
+    private const int SalleA = 1;
+    private const int SalleB = 2;
+
+    private static readonly DateTime Lundi = new(2027, 2, 1);
+
+    private readonly FauxSessionRepository repository = new();
+    private readonly SessionService service;
+
+    public SessionServiceTests()
+    {
+        service = new SessionService(
+            repository,
+            new FauxFormationRepository(new Formation { Id = 1, Titre = "C#" }),
+            new FauxSalleRepository(new Salle { Id = SalleA, Capacite = 20 }, new Salle { Id = SalleB, Capacite = 12 }),
+            new FauxUtilisateurRepository(
+                new Utilisateur { Id = Sara, Role = Role.Formateur, Actif = true },
+                new Utilisateur { Id = Ali, Role = Role.Formateur, Actif = true },
+                new Utilisateur { Id = FormateurInactif, Role = Role.Formateur, Actif = false },
+                new Utilisateur { Id = Agent, Role = Role.AgentAdministratif, Actif = true }));
+    }
+
+    private static Seance Seance(int salle, int heureDebut, int heureFin, int jour = 0) => new()
+    {
+        Salle = new Salle { Id = salle },
+        Debut = Lundi.AddDays(jour).AddHours(heureDebut),
+        Fin = Lundi.AddDays(jour).AddHours(heureFin)
+    };
+
+    private static Session Nouvelle(int formateur = Sara, params Seance[] seances) => new()
+    {
+        Formation = new Formation { Id = 1 },
+        Formateur = new Utilisateur { Id = formateur },
+        DateDebut = Lundi,
+        DateFin = Lundi.AddDays(4),
+        Tarif = 450,
+        NbPlaces = 10,
+        Seances = seances.Length > 0 ? [.. seances] : [Seance(SalleA, 9, 12)]
+    };
+
+    private void VerifierErreur(string? champ, Session session)
+    {
+        var exception = Assert.ThrowsExactly<MetierException>(() => service.PlanifierSession(session));
+        Assert.AreEqual(champ, exception.Erreurs.Single().Champ);
+        Assert.IsEmpty(repository.Sessions);
+    }
+
+    [TestMethod]
+    public void PlanifierSession_SansConflit_EstProposee()
+    {
+        Session session = Nouvelle();
+        session.Statut = StatutSession.Publiee;
+
+        int id = service.PlanifierSession(session);
+
+        Assert.AreEqual(id, service.GetSessions().Single().Id);
+        Assert.AreEqual(StatutSession.Proposee, service.GetSessions().Single().Statut);
+    }
+
+    [TestMethod]
+    [DataRow(Ali, SalleA, DisplayName = "Salle occupée")]
+    [DataRow(Sara, SalleB, DisplayName = "Formateur occupé")]
+    public void PlanifierSession_SalleOuFormateurOccupe_EstRefusee(int formateur, int salle)
+    {
+        service.PlanifierSession(Nouvelle());
+
+        var exception = Assert.ThrowsExactly<ConflitException>(
+            () => service.PlanifierSession(Nouvelle(formateur, Seance(salle, 11, 14))));
+
+        Assert.HasCount(1, exception.Conflits);
+        Assert.HasCount(1, repository.Sessions);
+    }
+
+    [TestMethod]
+    [DataRow(Ali, SalleB, 9, 12, DisplayName = "Autre salle et autre formateur")]
+    [DataRow(Sara, SalleA, 12, 14, DisplayName = "Séance juste après")]
+    [DataRow(Sara, SalleA, 7, 9, DisplayName = "Séance juste avant")]
+    public void PlanifierSession_RessourcesLibres_EstAcceptee(int formateur, int salle, int debut, int fin)
+    {
+        service.PlanifierSession(Nouvelle());
+        service.PlanifierSession(Nouvelle(formateur, Seance(salle, debut, fin)));
+
+        Assert.HasCount(2, repository.Sessions);
+    }
+
+    [TestMethod]
+    public void PlanifierSession_SalleReserveeEntreTemps_EstRefusee()
+    {
+        repository.ReserveeEntreTemps = Seance(SalleA, 9, 12);
+
+        var exception = Assert.ThrowsExactly<ConflitException>(() => service.PlanifierSession(Nouvelle()));
+
+        Assert.HasCount(1, exception.Conflits);
+    }
+
+    [TestMethod]
+    public void PlanifierSession_DateDeFinAvantLeDebut_SignaleLeChamp()
+    {
+        Session session = Nouvelle();
+        session.DateFin = Lundi.AddDays(-1);
+
+        var exception = Assert.ThrowsExactly<MetierException>(() => service.PlanifierSession(session));
+
+        Assert.Contains("DateFin", exception.Erreurs.Select(erreur => erreur.Champ));
+    }
+
+    [TestMethod]
+    [DataRow(0)]
+    [DataRow(-1)]
+    public void PlanifierSession_SansPlace_SignaleLeChamp(int places)
+    {
+        Session session = Nouvelle();
+        session.NbPlaces = places;
+        VerifierErreur("NbPlaces", session);
+    }
+
+    [TestMethod]
+    [DataRow(FormateurInactif)]
+    [DataRow(Agent)]
+    [DataRow(99)]
+    public void PlanifierSession_FormateurNonValide_EstRefusee(int formateur) =>
+        VerifierErreur("FormateurId", Nouvelle(formateur));
+
+    [TestMethod]
+    public void PlanifierSession_FormationInconnue_EstRefusee()
+    {
+        Session session = Nouvelle();
+        session.Formation.Id = 99;
+        VerifierErreur("FormationId", session);
+    }
+
+    [TestMethod]
+    public void PlanifierSession_TarifNegatif_EstRefusee()
+    {
+        Session session = Nouvelle();
+        session.Tarif = -1;
+        VerifierErreur("Tarif", session);
+    }
+
+    [TestMethod]
+    public void PlanifierSession_SansSeance_EstRefusee()
+    {
+        Session session = Nouvelle();
+        session.Seances.Clear();
+        VerifierErreur(null, session);
+    }
+
+    [TestMethod]
+    public void PlanifierSession_SalleInconnue_EstRefusee() =>
+        VerifierErreur("Seances[0].SalleId", Nouvelle(Sara, Seance(99, 9, 12)));
+
+    [TestMethod]
+    public void PlanifierSession_SeanceQuiFinitAvantSonDebut_EstRefusee() =>
+        VerifierErreur("Seances[0].Fin", Nouvelle(Sara, Seance(SalleA, 12, 9)));
+
+    [TestMethod]
+    [DataRow(-1)]
+    [DataRow(5)]
+    public void PlanifierSession_SeanceHorsDesDates_EstRefusee(int jour) =>
+        VerifierErreur("Seances[0].Debut", Nouvelle(Sara, Seance(SalleA, 9, 12, jour)));
+
+    [TestMethod]
+    public void PlanifierSession_SeancesSimultanees_EstRefusee() =>
+        VerifierErreur("Seances[1].Debut", Nouvelle(Sara, Seance(SalleA, 9, 12), Seance(SalleB, 10, 11)));
+
+    [TestMethod]
+    public void PlanifierSession_DerniereJournee_EstAcceptee() =>
+        Assert.AreEqual(1, service.PlanifierSession(Nouvelle(Sara, Seance(SalleA, 9, 12, jour: 4))));
+}

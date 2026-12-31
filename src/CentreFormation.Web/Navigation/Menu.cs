@@ -24,7 +24,8 @@ public static class Menu
         [
             new("Espace responsable pédagogique", PageAccueil(Role.ResponsablePedagogique)),
             new("Formations", "/ResponsablePedagogique/Formations/Index"),
-            new("Salles", "/ResponsablePedagogique/Salles/Index")
+            new("Salles", "/ResponsablePedagogique/Salles/Index"),
+            new("Sessions", "/ResponsablePedagogique/Sessions/Index")
         ],
         [Role.Formateur] = [new("Espace formateur", PageAccueil(Role.Formateur))],
         [Role.Administrateur] =

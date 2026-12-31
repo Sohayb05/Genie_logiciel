@@ -42,6 +42,9 @@ public class CompteService : ICompteService
 
     public List<Utilisateur> GetComptes() => repository.GetAll();
 
+    public List<Utilisateur> GetFormateurs() =>
+        [.. repository.GetAll().Where(compte => compte is { Role: Role.Formateur, Actif: true })];
+
     public Utilisateur? GetCompte(int id) => repository.GetById(id);
 
     public int CreerCompte(Utilisateur utilisateur, string motDePasse)

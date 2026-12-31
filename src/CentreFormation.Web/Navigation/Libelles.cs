@@ -14,4 +14,14 @@ public static class Libelles
         Role.Administrateur => "Administrateur",
         _ => throw new ArgumentOutOfRangeException(nameof(role))
     };
+
+    public static string Libelle(this StatutSession statut) => statut switch
+    {
+        StatutSession.Proposee => "Proposée",
+        StatutSession.Acceptee => "Acceptée",
+        StatutSession.Refusee => "Refusée",
+        StatutSession.Publiee => "Publiée",
+        StatutSession.Terminee => "Terminée",
+        _ => throw new ArgumentOutOfRangeException(nameof(statut))
+    };
 }

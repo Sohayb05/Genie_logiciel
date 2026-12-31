@@ -12,6 +12,9 @@ public interface ICompteService
 
     List<Utilisateur> GetComptes();
 
+    /// <summary>Renvoie les formateurs dont le compte est actif.</summary>
+    List<Utilisateur> GetFormateurs();
+
     /// <summary>Renvoie le compte, ou null s'il n'existe pas.</summary>
     Utilisateur? GetCompte(int id);
 
