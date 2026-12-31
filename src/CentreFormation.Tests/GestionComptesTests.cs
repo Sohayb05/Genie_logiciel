@@ -1,0 +1,117 @@
+using CentreFormation.Business;
+using CentreFormation.Models;
+using CentreFormation.Tests.Faux;
+
+namespace CentreFormation.Tests;
+
+[TestClass]
+public class GestionComptesTests
+{
+    private const string MotDePasse = "motdepasse-de-test";
+
+    private readonly FauxUtilisateurRepository repository = new();
+    private readonly CompteService service;
+
+    public GestionComptesTests()
+    {
+        service = new CompteService(repository);
+    }
+
+    private static Utilisateur Nouveau(string email = "sara@exemple.test", Role role = Role.Formateur) =>
+        new() { Nom = "Test", Prenom = "Sara", Email = email, Role = role };
+
+    private static void VerifierErreur(string champ, Action operation)
+    {
+        var exception = Assert.ThrowsExactly<MetierException>(operation);
+        Assert.AreEqual(champ, exception.Erreurs.Single().Champ);
+    }
+
+    [TestMethod]
+    public void CreerCompte_Valide_PermetLaConnexion()
+    {
+        int id = service.CreerCompte(Nouveau(), MotDePasse);
+
+        Assert.AreEqual(id, service.GetComptes().Single().Id);
+        Assert.AreEqual(Role.Formateur, service.Authentifier("sara@exemple.test", MotDePasse)?.Role);
+        Assert.AreNotEqual(MotDePasse, repository.Comptes.Single().MotDePasseHash);
+    }
+
+    [TestMethod]
+    [DataRow("sara@exemple.test")]
+    [DataRow(" SARA@exemple.test ")]
+    public void CreerCompte_EmailEnDouble_EstRefuse(string email)
+    {
+        service.CreerCompte(Nouveau(), MotDePasse);
+
+        VerifierErreur("Email", () => service.CreerCompte(Nouveau(email), MotDePasse));
+        Assert.HasCount(1, repository.Comptes);
+    }
+
+    [TestMethod]
+    public void CreerCompte_EmailPrisEntreTemps_EstRefuse()
+    {
+        repository.EmailPrisEntreTemps = true;
+        VerifierErreur("Email", () => service.CreerCompte(Nouveau(), MotDePasse));
+    }
+
+    [TestMethod]
+    [DataRow("")]
+    [DataRow("sept777")]
+    [DataRow("          ")]
+    public void CreerCompte_MotDePasseNonConforme_EstRefuse(string motDePasse) =>
+        VerifierErreur("MotDePasse", () => service.CreerCompte(Nouveau(), motDePasse));
+
+    [TestMethod]
+    public void CreerCompte_MotDePasseDeHuitCaracteres_EstAccepte() =>
+        Assert.AreEqual(1, service.CreerCompte(Nouveau(), "huit8888"));
+
+    [TestMethod]
+    [DataRow("")]
+    [DataRow("sans-arobase")]
+    [DataRow("Sara <sara@exemple.test>")]
+    public void CreerCompte_EmailInvalide_EstRefuse(string email) =>
+        VerifierErreur("Email", () => service.CreerCompte(Nouveau(email), MotDePasse));
+
+    [TestMethod]
+    public void CreerCompte_RoleInconnu_EstRefuse() =>
+        VerifierErreur("Role", () => service.CreerCompte(Nouveau(role: (Role)99), MotDePasse));
+
+    [TestMethod]
+    public void ModifierCompte_ChangeLeRole_SansToucherAuMotDePasse()
+    {
+        int id = service.CreerCompte(Nouveau(), MotDePasse);
+        Utilisateur modifie = Nouveau(role: Role.AgentAdministratif);
+        modifie.Id = id;
+
+        service.ModifierCompte(modifie);
+
+        Assert.AreEqual(Role.AgentAdministratif, service.Authentifier("sara@exemple.test", MotDePasse)?.Role);
+    }
+
+    [TestMethod]
+    public void ModifierCompte_EmailDUnAutreCompte_EstRefuse()
+    {
+        service.CreerCompte(Nouveau(), MotDePasse);
+        int id = service.CreerCompte(Nouveau("ali@exemple.test"), MotDePasse);
+        Utilisateur modifie = Nouveau();
+        modifie.Id = id;
+
+        VerifierErreur("Email", () => service.ModifierCompte(modifie));
+        Assert.AreEqual("ali@exemple.test", service.GetCompte(id)?.Email);
+    }
+
+    [TestMethod]
+    public void ModifierCompte_Inconnu_EstRefuse() =>
+        Assert.ThrowsExactly<MetierException>(() => service.ModifierCompte(Nouveau()));
+
+    [TestMethod]
+    public void DesactiverCompte_EmpecheLaConnexion()
+    {
+        int id = service.CreerCompte(Nouveau(), MotDePasse);
+
+        service.DesactiverCompte(id);
+
+        Assert.IsNull(service.Authentifier("sara@exemple.test", MotDePasse));
+        Assert.IsFalse(service.GetCompte(id)?.Actif);
+    }
+}

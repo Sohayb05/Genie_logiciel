@@ -1,0 +1,35 @@
+using CentreFormation.Models;
+
+namespace CentreFormation.Web.Navigation;
+
+public record EntreeMenu(string Libelle, string Page);
+
+/// <summary>
+/// Menu affiché selon le rôle connecté.
+/// Chaque user story ajoute ici le lien vers ses pages.
+/// </summary>
+public static class Menu
+{
+    private static readonly EntreeMenu[] Visiteur =
+    [
+        new("Se connecter", "/Connexion")
+    ];
+
+    private static readonly Dictionary<Role, EntreeMenu[]> ParRole = new()
+    {
+        [Role.Stagiaire] = [new("Espace stagiaire", PageAccueil(Role.Stagiaire))],
+        [Role.AgentAdministratif] = [new("Espace agent administratif", PageAccueil(Role.AgentAdministratif))],
+        [Role.ResponsablePedagogique] = [new("Espace responsable pédagogique", PageAccueil(Role.ResponsablePedagogique))],
+        [Role.Formateur] = [new("Espace formateur", PageAccueil(Role.Formateur))],
+        [Role.Administrateur] =
+        [
+            new("Espace administrateur", PageAccueil(Role.Administrateur)),
+            new("Comptes", "/Administrateur/Comptes/Index")
+        ]
+    };
+
+    public static string PageAccueil(Role role) => $"/{role}/Index";
+
+    public static IReadOnlyList<EntreeMenu> GetEntrees(Role? role) =>
+        role is null ? Visiteur : ParRole[role.Value];
+}

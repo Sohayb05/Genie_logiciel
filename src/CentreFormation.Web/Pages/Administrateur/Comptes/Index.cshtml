@@ -1,0 +1,42 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Comptes utilisateurs";
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Comptes utilisateurs</h1>
+    <a class="btn btn-primary" asp-page="Creer">Créer un compte</a>
+</div>
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th scope="col">Nom</th>
+                <th scope="col">Prénom</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Rôle</th>
+                <th scope="col">État</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var compte in Model.Comptes)
+            {
+                <tr>
+                    <td>@compte.Nom</td>
+                    <td>@compte.Prenom</td>
+                    <td>@compte.Email</td>
+                    <td>@compte.Role.Libelle()</td>
+                    <td>@(compte.Actif ? "Actif" : "Désactivé")</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-primary" asp-page="Modifier" asp-route-id="@compte.Id">Modifier</a>
+                        @if (compte.Actif)
+                        {
+                            <a class="btn btn-sm btn-outline-danger" asp-page="Desactiver" asp-route-id="@compte.Id">Désactiver</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,28 @@
+@model CompteFormulaire
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+<div class="mb-3">
+    <label asp-for="Nom" class="form-label"></label>
+    <input asp-for="Nom" class="form-control" maxlength="100" />
+    <span asp-validation-for="Nom" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Prenom" class="form-label"></label>
+    <input asp-for="Prenom" class="form-control" maxlength="100" />
+    <span asp-validation-for="Prenom" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" type="email" class="form-control" maxlength="255" autocomplete="off" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Role" class="form-label"></label>
+    <select asp-for="Role" class="form-select">
+        <option value="">Choisir un rôle</option>
+        @foreach (Role role in Enum.GetValues<Role>())
+        {
+            <option value="@role">@role.Libelle()</option>
+        }
+    </select>
+    <span asp-validation-for="Role" class="text-danger"></span>
+</div>

@@ -1,0 +1,22 @@
+@page
+@model ConnexionModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+<div class="formulaire-etroit mx-auto">
+    <h1 class="h3 mb-4">Connexion</h1>
+    <form method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" autocomplete="username" autofocus />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MotDePasse" class="form-label"></label>
+            <input asp-for="MotDePasse" class="form-control" autocomplete="current-password" />
+            <span asp-validation-for="MotDePasse" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+    </form>
+</div>
