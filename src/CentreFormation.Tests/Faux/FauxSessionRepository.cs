@@ -16,6 +16,13 @@ internal sealed class FauxSessionRepository : ISessionRepository
     public List<Session> GetByFormateur(int formateurId, StatutSession statut) =>
         Sessions.FindAll(session => session.Formateur.Id == formateurId && session.Statut == statut);
 
+    private IEnumerable<Session> Publiees =>
+        Sessions.Where(session => session.Statut == StatutSession.Publiee).OrderBy(session => session.DateDebut);
+
+    public List<Session> GetPubliees(int decalage, int nombre) => [.. Publiees.Skip(decalage).Take(nombre)];
+
+    public int CompterPubliees() => Publiees.Count();
+
     public Session? GetById(int id) => Sessions.Find(session => session.Id == id);
 
     public List<Seance> GetSeancesEnConflit(Session session) =>

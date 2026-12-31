@@ -1,0 +1,56 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Catalogue des sessions";
+}
+<h1 class="h3 mb-3">Catalogue des sessions</h1>
+@if (Model.Catalogue is null)
+{
+    <partial name="_Indisponible" />
+}
+else if (Model.Catalogue.Sessions.Count == 0)
+{
+    <p>Aucune session n'est disponible pour le moment.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Formation</th>
+                    <th scope="col">Dates</th>
+                    <th scope="col" class="text-end">Tarif</th>
+                    <th scope="col" class="text-end">Places restantes</th>
+                    <th scope="col">Détail</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var session in Model.Catalogue.Sessions)
+                {
+                    <tr>
+                        <td>@session.Formation.Titre</td>
+                        <td>du @session.DateDebut.ToString("dd/MM/yyyy") au @session.DateFin.ToString("dd/MM/yyyy")</td>
+                        <td class="text-end text-nowrap">@session.Tarif.ToString("N2")</td>
+                        <td class="text-end">@session.PlacesRestantes()</td>
+                        <td><a class="btn btn-sm btn-outline-primary" asp-page="Detail" asp-route-id="@session.Id">Voir</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.Catalogue.NombrePages > 1)
+    {
+        <nav class="d-flex justify-content-center align-items-center gap-3" aria-label="Pages du catalogue">
+            @if (Model.Catalogue.Numero > 1)
+            {
+                <a class="btn btn-outline-primary" asp-page="Index" asp-route-numero="@(Model.Catalogue.Numero - 1)">Précédente</a>
+            }
+            <span>Page @Model.Catalogue.Numero sur @Model.Catalogue.NombrePages</span>
+            @if (Model.Catalogue.Numero < Model.Catalogue.NombrePages)
+            {
+                <a class="btn btn-outline-primary" asp-page="Index" asp-route-numero="@(Model.Catalogue.Numero + 1)">Suivante</a>
+            }
+        </nav>
+    }
+}

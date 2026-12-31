@@ -5,6 +5,8 @@ namespace CentreFormation.Business;
 
 public class SessionService : ISessionService
 {
+    public const int SessionsParPage = 10;
+
     private readonly ISessionRepository repository;
     private readonly IFormationRepository formationRepository;
     private readonly ISalleRepository salleRepository;
@@ -25,6 +27,17 @@ public class SessionService : ISessionService
     public List<Session> GetSessions() => repository.GetAll();
 
     public Session? GetSession(int id) => repository.GetById(id);
+
+    public PageCatalogue GetCatalogue(int page)
+    {
+        int nombrePages = Math.Max(1, (int)Math.Ceiling(repository.CompterPubliees() / (double)SessionsParPage));
+        int numero = Math.Clamp(page, 1, nombrePages);
+        return new PageCatalogue(
+            repository.GetPubliees((numero - 1) * SessionsParPage, SessionsParPage), numero, nombrePages);
+    }
+
+    public Session? GetSessionPubliee(int id) =>
+        repository.GetById(id) is { Statut: StatutSession.Publiee } session ? session : null;
 
     public List<Session> GetPropositions(int formateurId) =>
         repository.GetByFormateur(formateurId, StatutSession.Proposee);

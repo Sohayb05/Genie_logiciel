@@ -50,6 +50,28 @@ public class SessionRepositoryMySql : ISessionRepository
         return sessions;
     }
 
+    public List<Session> GetPubliees(int decalage, int nombre)
+    {
+        using var connection = new MySqlConnection(connectionString);
+        using var command = new MySqlCommand(
+            $"{Selection} WHERE se.statut = 'Publiee' ORDER BY se.date_debut, se.id LIMIT @nombre OFFSET @decalage",
+            connection);
+        command.Parameters.AddWithValue("@nombre", nombre);
+        command.Parameters.AddWithValue("@decalage", decalage);
+
+        connection.Open();
+        return LireSessions(command);
+    }
+
+    public int CompterPubliees()
+    {
+        using var connection = new MySqlConnection(connectionString);
+        using var command = new MySqlCommand("SELECT COUNT(*) FROM session WHERE statut = 'Publiee'", connection);
+
+        connection.Open();
+        return Convert.ToInt32(command.ExecuteScalar());
+    }
+
     public Session? GetById(int id)
     {
         using var connection = new MySqlConnection(connectionString);

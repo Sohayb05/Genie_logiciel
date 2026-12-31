@@ -10,15 +10,22 @@ public record EntreeMenu(string Libelle, string Page);
 /// </summary>
 public static class Menu
 {
+    private const string PageCatalogue = "/Catalogue/Index";
+
     private static readonly EntreeMenu[] Visiteur =
     [
+        new("Catalogue", PageCatalogue),
         new("Se connecter", "/Connexion"),
         new("Créer un compte", "/CreerCompte")
     ];
 
     private static readonly Dictionary<Role, EntreeMenu[]> ParRole = new()
     {
-        [Role.Stagiaire] = [new("Espace stagiaire", PageAccueil(Role.Stagiaire))],
+        [Role.Stagiaire] =
+        [
+            new("Espace stagiaire", PageAccueil(Role.Stagiaire)),
+            new("Catalogue", PageCatalogue)
+        ],
         [Role.AgentAdministratif] = [new("Espace agent administratif", PageAccueil(Role.AgentAdministratif))],
         [Role.ResponsablePedagogique] =
         [

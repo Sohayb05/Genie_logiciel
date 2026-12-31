@@ -54,6 +54,6 @@ public class AccesParRoleTests
         }
 
         var pagesVisiteur = Menu.GetEntrees(null).Select(entree => entree.Page).ToList();
-        CollectionAssert.AreEqual(new[] { "/Connexion", "/CreerCompte" }, pagesVisiteur);
+        CollectionAssert.AreEqual(new[] { "/Catalogue/Index", "/Connexion", "/CreerCompte" }, pagesVisiteur);
     }
 }

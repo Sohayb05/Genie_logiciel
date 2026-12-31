@@ -9,6 +9,14 @@ public interface ISessionService
     /// <summary>Renvoie la session avec ses séances, ou null si elle n'existe pas.</summary>
     Session? GetSession(int id);
 
+    /// <summary>
+    /// Renvoie une page des sessions publiées. Un numéro de page hors limites est ramené à la page la plus proche.
+    /// </summary>
+    PageCatalogue GetCatalogue(int page);
+
+    /// <summary>Renvoie une session du catalogue avec ses séances, ou null si elle n'est pas publiée.</summary>
+    Session? GetSessionPubliee(int id);
+
     /// <summary>Renvoie les sessions proposées à ce formateur, en attente de sa réponse.</summary>
     List<Session> GetPropositions(int formateurId);
 

@@ -11,3 +11,8 @@
 .formulaire-large {
   max-width: 48rem;
 }
+
+/* Garde les retours à la ligne des textes saisis */
+.texte-saisi {
+  white-space: pre-line;
+}

@@ -272,6 +272,50 @@ public class SessionServiceTests
     }
 
     [TestMethod]
+    public void GetCatalogue_NeRenvoieQueLesSessionsPubliees()
+    {
+        foreach (StatutSession statut in Enum.GetValues<StatutSession>())
+        {
+            repository.Sessions.Add(new Session { Id = (int)statut + 1, Statut = statut, NbPlaces = 10 });
+        }
+
+        Session publiee = service.GetCatalogue(1).Sessions.Single();
+
+        Assert.AreEqual(StatutSession.Publiee, publiee.Statut);
+        Assert.AreEqual(10, publiee.PlacesRestantes());
+        Assert.IsNotNull(service.GetSessionPubliee(publiee.Id));
+        Assert.IsNull(service.GetSessionPubliee((int)StatutSession.Acceptee + 1));
+    }
+
+    [TestMethod]
+    public void GetCatalogue_Vide_RenvoieUnePageVide()
+    {
+        PageCatalogue catalogue = service.GetCatalogue(1);
+
+        Assert.IsEmpty(catalogue.Sessions);
+        Assert.AreEqual(1, catalogue.NombrePages);
+    }
+
+    [TestMethod]
+    [DataRow(1, 1, 10)]
+    [DataRow(3, 3, 1)]
+    [DataRow(-5, 1, 10)]
+    [DataRow(int.MaxValue, 3, 1)]
+    public void GetCatalogue_EstDecoupeEnPages(int demandee, int obtenue, int nombreSessions)
+    {
+        for (int i = 1; i <= 21; i++)
+        {
+            repository.Sessions.Add(new Session { Id = i, Statut = StatutSession.Publiee });
+        }
+
+        PageCatalogue catalogue = service.GetCatalogue(demandee);
+
+        Assert.AreEqual(obtenue, catalogue.Numero);
+        Assert.AreEqual(3, catalogue.NombrePages);
+        Assert.HasCount(nombreSessions, catalogue.Sessions);
+    }
+
+    [TestMethod]
     public void PlanifierSession_DerniereJournee_EstAcceptee() =>
         Assert.AreEqual(1, service.PlanifierSession(Nouvelle(Sara, Seance(SalleA, 9, 12, jour: 4))));
 }

@@ -10,6 +10,11 @@ public interface ISessionRepository
     /// <summary>Renvoie les sessions d'un formateur dans ce statut, avec leurs séances.</summary>
     List<Session> GetByFormateur(int formateurId, StatutSession statut);
 
+    /// <summary>Renvoie une partie des sessions publiées, par date de début, sans leurs séances.</summary>
+    List<Session> GetPubliees(int decalage, int nombre);
+
+    int CompterPubliees();
+
     /// <summary>Renvoie la session avec ses séances, ou null si elle n'existe pas.</summary>
     Session? GetById(int id);
 

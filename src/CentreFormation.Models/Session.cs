@@ -12,4 +12,10 @@ public class Session
     public int NbPlaces { get; set; }
     public StatutSession Statut { get; set; }
     public List<Seance> Seances { get; set; } = [];
+
+    /// <summary>
+    /// Toutes les places sont libres au sprint 1. Les inscriptions confirmées seront déduites
+    /// avec l'attribution des places (US-12).
+    /// </summary>
+    public int PlacesRestantes() => NbPlaces;
 }

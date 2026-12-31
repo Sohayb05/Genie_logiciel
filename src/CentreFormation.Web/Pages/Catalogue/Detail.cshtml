@@ -1,0 +1,34 @@
+@page "{id:int}"
+@model DetailModel
+@{
+    ViewData["Title"] = Model.Session?.Formation.Titre ?? "Session";
+}
+@if (Model.Session is null)
+{
+    <partial name="_Indisponible" />
+}
+else
+{
+    <h1 class="h3">@Model.Session.Formation.Titre</h1>
+    <p class="texte-saisi">@Model.Session.Formation.Description</p>
+    <dl class="row">
+        <dt class="col-sm-3">Dates</dt>
+        <dd class="col-sm-9">du @Model.Session.DateDebut.ToString("dd/MM/yyyy") au @Model.Session.DateFin.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-3">Durée de la formation</dt>
+        <dd class="col-sm-9">@Model.Session.Formation.DureeHeures h</dd>
+        <dt class="col-sm-3">Prérequis</dt>
+        <dd class="col-sm-9 texte-saisi">@Model.Session.Formation.Prerequis</dd>
+        <dt class="col-sm-3">Tarif</dt>
+        <dd class="col-sm-9">@Model.Session.Tarif.ToString("N2")</dd>
+        <dt class="col-sm-3">Places restantes</dt>
+        <dd class="col-sm-9">@Model.Session.PlacesRestantes()</dd>
+    </dl>
+    <h2 class="h5">Séances</h2>
+    <ul>
+        @foreach (var seance in Model.Session.Seances)
+        {
+            <li>@seance.Debut.ToString("dd/MM/yyyy HH:mm") – @seance.Fin.ToString("dd/MM/yyyy HH:mm"), @seance.Salle.Nom</li>
+        }
+    </ul>
+}
+<a class="btn btn-outline-secondary" asp-page="Index">Retour au catalogue</a>
