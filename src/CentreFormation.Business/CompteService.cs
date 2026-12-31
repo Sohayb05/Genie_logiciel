@@ -53,7 +53,7 @@ public class CompteService : ICompteService
                 $"Le mot de passe doit contenir au moins {LongueurMinimaleMotDePasse} caractères."));
         }
 
-        Refuser(erreurs);
+        Controles.Refuser(erreurs);
 
         utilisateur.MotDePasseHash = HachageMotDePasse.Hacher(motDePasse);
         utilisateur.Actif = true;
@@ -68,7 +68,7 @@ public class CompteService : ICompteService
     public void ModifierCompte(Utilisateur utilisateur)
     {
         Utilisateur existant = GetExistant(utilisateur.Id);
-        Refuser(Controler(utilisateur));
+        Controles.Refuser(Controler(utilisateur));
 
         existant.Nom = utilisateur.Nom;
         existant.Prenom = utilisateur.Prenom;
@@ -137,14 +137,6 @@ public class CompteService : ICompteService
 
     private static ErreurMetier ErreurEmailDejaUtilise() =>
         new(nameof(Utilisateur.Email), "Cette adresse e-mail est déjà utilisée par un autre compte.");
-
-    private static void Refuser(List<ErreurMetier> erreurs)
-    {
-        if (erreurs.Count > 0)
-        {
-            throw new MetierException(erreurs);
-        }
-    }
 
     // Le contrôle précédent ne suffit pas si deux personnes utilisent le même e-mail au même moment :
     // la contrainte d'unicité de la base tranche.

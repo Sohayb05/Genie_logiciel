@@ -21,9 +21,11 @@ builder.Services.AddSecurite();
 
 // Données
 builder.Services.AddScoped<IUtilisateurRepository>(_ => new UtilisateurRepositoryMySql(connectionString));
+builder.Services.AddScoped<IFormationRepository>(_ => new FormationRepositoryMySql(connectionString));
 
 // Métier
 builder.Services.AddScoped<ICompteService, CompteService>();
+builder.Services.AddScoped<IFormationService, FormationService>();
 
 var app = builder.Build();
 

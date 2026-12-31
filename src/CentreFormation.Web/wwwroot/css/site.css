@@ -7,3 +7,7 @@
 .validation-summary-valid {
   display: none;
 }
+
+.formulaire-large {
+  max-width: 48rem;
+}

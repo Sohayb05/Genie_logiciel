@@ -20,7 +20,11 @@ public static class Menu
     {
         [Role.Stagiaire] = [new("Espace stagiaire", PageAccueil(Role.Stagiaire))],
         [Role.AgentAdministratif] = [new("Espace agent administratif", PageAccueil(Role.AgentAdministratif))],
-        [Role.ResponsablePedagogique] = [new("Espace responsable pédagogique", PageAccueil(Role.ResponsablePedagogique))],
+        [Role.ResponsablePedagogique] =
+        [
+            new("Espace responsable pédagogique", PageAccueil(Role.ResponsablePedagogique)),
+            new("Formations", "/ResponsablePedagogique/Formations/Index")
+        ],
         [Role.Formateur] = [new("Espace formateur", PageAccueil(Role.Formateur))],
         [Role.Administrateur] =
         [
