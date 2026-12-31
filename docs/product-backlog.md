@@ -194,6 +194,9 @@ Les story points sont une **proposition de départ**. L'équipe doit les confirm
   - Tests : ajout, modification, capacité invalide (0,5 h)
 
 ### US-06 : Planifier une session sans conflit
+
+  - **Étant donné** une salle de 12 places, **quand** le responsable saisit une session de plus de 12 places, **alors** l'enregistrement est refusé avec un message clair
+  - **Étant donné** une date de début déjà passée, **quand** il enregistre, **alors** l'enregistrement est refusé avec un message clair
 **En tant que** responsable pédagogique, **je veux** planifier une session avec une salle et un formateur disponibles **afin d**'éviter toute double réservation.
 - Epic : Formations et sessions
 - Cas d'utilisation et exigences liés : UC06, UC07, EF06, EF07, RG01, RG02
