@@ -1,0 +1,14 @@
+using CentreFormation.Business;
+using CentreFormation.Models;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace CentreFormation.Web.Pages.ResponsablePedagogique.Formations;
+
+public class IndexModel : PageModel
+{
+    private readonly FormationService formationService = new FormationService();
+
+    public List<Formation> Formations { get; private set; } = [];
+
+    public void OnGet() => Formations = formationService.GetFormations();
+}

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="4.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CentreFormation.Business\CentreFormation.Business.csproj" />
+    <ProjectReference Include="..\CentreFormation.Web\CentreFormation.Web.csproj" />
+  </ItemGroup>
+
+  <!-- Chaîne de connexion de la base de test : ce fichier n'est jamais versionné. -->
+  <ItemGroup>
+    <None Update="appsettings.Tests.Local.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

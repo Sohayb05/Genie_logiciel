@@ -1,0 +1,10 @@
+@page "{id:int}"
+@model ModifierModel
+@{
+    ViewData["Title"] = "Modifier une session refusée";
+}
+<h1 class="h3 mb-4">Modifier une session refusée</h1>
+@* L'adresse est fixée : sinon, après l'ajout d'une séance, le bouton d'envoi ajouterait encore une séance. *@
+<form method="post" asp-page="Modifier" asp-route-id="@RouteData.Values["id"]" novalidate>
+    <partial name="_Formulaire" model="Model" />
+</form>
