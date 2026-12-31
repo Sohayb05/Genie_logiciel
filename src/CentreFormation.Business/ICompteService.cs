@@ -9,4 +9,20 @@ public interface ICompteService
     /// Renvoie null dans tous les autres cas, sans en préciser la raison.
     /// </summary>
     Utilisateur? Authentifier(string email, string motDePasse);
+
+    List<Utilisateur> GetComptes();
+
+    /// <summary>Renvoie le compte, ou null s'il n'existe pas.</summary>
+    Utilisateur? GetCompte(int id);
+
+    /// <summary>Crée un compte actif avec le rôle choisi et renvoie son identifiant.</summary>
+    /// <exception cref="MetierException">Une valeur est invalide ou l'e-mail est déjà utilisé.</exception>
+    int CreerCompte(Utilisateur utilisateur, string motDePasse);
+
+    /// <summary>Modifie le nom, le prénom, l'e-mail et le rôle d'un compte.</summary>
+    /// <exception cref="MetierException">Une valeur est invalide ou l'e-mail est déjà utilisé.</exception>
+    void ModifierCompte(Utilisateur utilisateur);
+
+    /// <summary>Désactive un compte : son propriétaire ne peut plus se connecter.</summary>
+    void DesactiverCompte(int id);
 }

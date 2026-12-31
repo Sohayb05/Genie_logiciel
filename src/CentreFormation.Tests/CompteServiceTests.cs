@@ -1,6 +1,6 @@
 using CentreFormation.Business;
-using CentreFormation.Data;
 using CentreFormation.Models;
+using CentreFormation.Tests.Faux;
 
 namespace CentreFormation.Tests;
 
@@ -52,10 +52,4 @@ public class CompteServiceTests
     [DataRow(Email, "")]
     public void Authentifier_ChampVide_RenvoieNull(string email, string motDePasse) =>
         Assert.IsNull(CreerService().Authentifier(email, motDePasse));
-
-    private sealed class FauxUtilisateurRepository(Utilisateur utilisateur) : IUtilisateurRepository
-    {
-        public Utilisateur? GetByEmail(string email) =>
-            email == utilisateur.Email ? utilisateur : null;
-    }
 }

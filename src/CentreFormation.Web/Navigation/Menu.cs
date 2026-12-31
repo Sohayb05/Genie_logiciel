@@ -21,7 +21,11 @@ public static class Menu
         [Role.AgentAdministratif] = [new("Espace agent administratif", PageAccueil(Role.AgentAdministratif))],
         [Role.ResponsablePedagogique] = [new("Espace responsable pédagogique", PageAccueil(Role.ResponsablePedagogique))],
         [Role.Formateur] = [new("Espace formateur", PageAccueil(Role.Formateur))],
-        [Role.Administrateur] = [new("Espace administrateur", PageAccueil(Role.Administrateur))]
+        [Role.Administrateur] =
+        [
+            new("Espace administrateur", PageAccueil(Role.Administrateur)),
+            new("Comptes", "/Administrateur/Comptes/Index")
+        ]
     };
 
     public static string PageAccueil(Role role) => $"/{role}/Index";

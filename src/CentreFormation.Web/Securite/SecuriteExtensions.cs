@@ -1,5 +1,8 @@
+using System.Data.Common;
 using System.Security.Claims;
+using CentreFormation.Business;
 using CentreFormation.Models;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -25,6 +28,7 @@ public static class SecuriteExtensions
                 options.Cookie.HttpOnly = true;
                 options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
                 options.Cookie.SameSite = SameSiteMode.Lax;
+                options.Events.OnValidatePrincipal = VerifierCompteAsync;
             });
 
         services.AddAuthorization(options =>
@@ -50,6 +54,30 @@ public static class SecuriteExtensions
         return services;
     }
 
+    /// <summary>
+    /// Ferme la session si le compte a été désactivé ou a changé de rôle depuis la connexion.
+    /// </summary>
+    private static async Task VerifierCompteAsync(CookieValidatePrincipalContext context)
+    {
+        try
+        {
+            var compteService = context.HttpContext.RequestServices.GetRequiredService<ICompteService>();
+            Utilisateur? compte = context.Principal?.GetId() is int id ? compteService.GetCompte(id) : null;
+            if (compte is { Actif: true } && compte.Role == context.Principal?.GetRole())
+            {
+                return;
+            }
+        }
+        catch (DbException)
+        {
+            // Base inaccessible : la page demandée affichera elle-même l'erreur.
+            return;
+        }
+
+        context.RejectPrincipal();
+        await context.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+    }
+
     public static ClaimsPrincipal CreerPrincipal(Utilisateur utilisateur)
     {
         var identite = new ClaimsIdentity(
@@ -61,6 +89,10 @@ public static class SecuriteExtensions
 
         return new ClaimsPrincipal(identite);
     }
+
+    /// <summary>Identifiant de l'utilisateur connecté, ou null pour un visiteur.</summary>
+    public static int? GetId(this ClaimsPrincipal utilisateur) =>
+        int.TryParse(utilisateur.FindFirstValue(ClaimTypes.NameIdentifier), out int id) ? id : null;
 
     /// <summary>Rôle de l'utilisateur connecté, ou null pour un visiteur.</summary>
     public static Role? GetRole(this ClaimsPrincipal utilisateur) =>
