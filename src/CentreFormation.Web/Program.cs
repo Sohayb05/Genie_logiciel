@@ -8,22 +8,25 @@ var builder = WebApplication.CreateBuilder(args);
 // Réglages propres à chaque poste, dont la chaîne de connexion : ce fichier n'est jamais versionné.
 builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
 
-string connectionString = builder.Configuration.GetConnectionString("CentreFormation") ?? "";
-if (string.IsNullOrWhiteSpace(connectionString))
+// Connexion MySQL
+var connectionString = builder.Configuration.GetConnectionString("MySqlConnection");
+if (string.IsNullOrEmpty(connectionString))
 {
     throw new InvalidOperationException(
-        "Chaîne de connexion « CentreFormation » absente : créer appsettings.Local.json (voir src/README.md).");
+        "Chaîne de connexion « MySqlConnection » absente : créer appsettings.Local.json (voir src/README.md).");
 }
+
+BaseDonnees.ConnectionString = connectionString;
 
 builder.Services.AddRazorPages();
 builder.Services.AddInterfaceEnFrancais();
 builder.Services.AddSecurite();
 
 // Données
-builder.Services.AddScoped<IUtilisateurRepository>(_ => new UtilisateurRepositoryMySql(connectionString));
-builder.Services.AddScoped<IFormationRepository>(_ => new FormationRepositoryMySql(connectionString));
-builder.Services.AddScoped<ISalleRepository>(_ => new SalleRepositoryMySql(connectionString));
-builder.Services.AddScoped<ISessionRepository>(_ => new SessionRepositoryMySql(connectionString));
+builder.Services.AddScoped<IUtilisateurRepository, UtilisateurRepositoryMySql>();
+builder.Services.AddScoped<IFormationRepository, FormationRepositoryMySql>();
+builder.Services.AddScoped<ISalleRepository, SalleRepositoryMySql>();
+builder.Services.AddScoped<ISessionRepository, SessionRepositoryMySql>();
 
 // Métier
 builder.Services.AddScoped<ICompteService, CompteService>();

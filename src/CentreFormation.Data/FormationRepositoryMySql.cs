@@ -10,19 +10,11 @@ public class FormationRepositoryMySql : IFormationRepository
         FROM formation
         """;
 
-    private readonly string connectionString;
-
-    public FormationRepositoryMySql(string connectionString)
-    {
-        this.connectionString = connectionString;
-    }
-
     public List<Formation> GetAll()
     {
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand($"{Selection} ORDER BY titre, id", connection);
 
-        connection.Open();
         using var reader = command.ExecuteReader();
         var formations = new List<Formation>();
         while (reader.Read())
@@ -35,11 +27,10 @@ public class FormationRepositoryMySql : IFormationRepository
 
     public Formation? GetById(int id)
     {
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand($"{Selection} WHERE id = @id", connection);
         command.Parameters.AddWithValue("@id", id);
 
-        connection.Open();
         using var reader = command.ExecuteReader();
         return reader.Read() ? Mapper(reader) : null;
     }
@@ -51,11 +42,10 @@ public class FormationRepositoryMySql : IFormationRepository
             VALUES (@titre, @description, @duree, @prerequis, @tarif)
             """;
 
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand(sql, connection);
         AjouterParametres(command, formation);
 
-        connection.Open();
         command.ExecuteNonQuery();
         return (int)command.LastInsertedId;
     }
@@ -69,12 +59,11 @@ public class FormationRepositoryMySql : IFormationRepository
             WHERE id = @id
             """;
 
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand(sql, connection);
         AjouterParametres(command, formation);
         command.Parameters.AddWithValue("@id", formation.Id);
 
-        connection.Open();
         command.ExecuteNonQuery();
     }
 

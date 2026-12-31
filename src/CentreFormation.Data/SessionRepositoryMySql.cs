@@ -15,32 +15,23 @@ public class SessionRepositoryMySql : ISessionRepository
         JOIN utilisateur u ON u.id = se.utilisateur_id
         """;
 
-    private readonly string connectionString;
-
-    public SessionRepositoryMySql(string connectionString)
-    {
-        this.connectionString = connectionString;
-    }
-
     public List<Session> GetAll()
     {
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand($"{Selection} ORDER BY se.date_debut DESC, se.id DESC", connection);
 
-        connection.Open();
         return LireSessions(command);
     }
 
     public List<Session> GetByFormateur(int formateurId, StatutSession statut)
     {
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand(
             $"{Selection} WHERE se.utilisateur_id = @formateur AND se.statut = @statut ORDER BY se.date_debut, se.id",
             connection);
         command.Parameters.AddWithValue("@formateur", formateurId);
         command.Parameters.AddWithValue("@statut", statut.ToString());
 
-        connection.Open();
         List<Session> sessions = LireSessions(command);
         foreach (Session session in sessions)
         {
@@ -52,33 +43,30 @@ public class SessionRepositoryMySql : ISessionRepository
 
     public List<Session> GetPubliees(int decalage, int nombre)
     {
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand(
             $"{Selection} WHERE se.statut = 'Publiee' ORDER BY se.date_debut, se.id LIMIT @nombre OFFSET @decalage",
             connection);
         command.Parameters.AddWithValue("@nombre", nombre);
         command.Parameters.AddWithValue("@decalage", decalage);
 
-        connection.Open();
         return LireSessions(command);
     }
 
     public int CompterPubliees()
     {
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand("SELECT COUNT(*) FROM session WHERE statut = 'Publiee'", connection);
 
-        connection.Open();
         return Convert.ToInt32(command.ExecuteScalar());
     }
 
     public Session? GetById(int id)
     {
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand($"{Selection} WHERE se.id = @id", connection);
         command.Parameters.AddWithValue("@id", id);
 
-        connection.Open();
         Session? session = LireSessions(command).SingleOrDefault();
         if (session is not null)
         {
@@ -90,8 +78,7 @@ public class SessionRepositoryMySql : ISessionRepository
 
     public List<Seance> GetSeancesEnConflit(Session session)
     {
-        using var connection = new MySqlConnection(connectionString);
-        connection.Open();
+        using var connection = BaseDonnees.GetConnection();
         return ChercherConflits(connection, null, session);
     }
 
@@ -102,8 +89,7 @@ public class SessionRepositoryMySql : ISessionRepository
             VALUES (@formation, @formateur, @debut, @fin, @tarif, @places, @statut)
             """;
 
-        using var connection = new MySqlConnection(connectionString);
-        connection.Open();
+        using var connection = BaseDonnees.GetConnection();
         using var transaction = connection.BeginTransaction();
         ReserverOuRefuser(connection, transaction, session);
 
@@ -126,8 +112,7 @@ public class SessionRepositoryMySql : ISessionRepository
             WHERE id = @id AND statut = 'Refusee'
             """;
 
-        using var connection = new MySqlConnection(connectionString);
-        connection.Open();
+        using var connection = BaseDonnees.GetConnection();
         using var transaction = connection.BeginTransaction();
         ReserverOuRefuser(connection, transaction, session);
 
@@ -150,14 +135,13 @@ public class SessionRepositoryMySql : ISessionRepository
 
     public bool UpdateStatut(int id, StatutSession attendu, StatutSession nouveau)
     {
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand(
             "UPDATE session SET statut = @nouveau WHERE id = @id AND statut = @attendu", connection);
         command.Parameters.AddWithValue("@nouveau", nouveau.ToString());
         command.Parameters.AddWithValue("@id", id);
         command.Parameters.AddWithValue("@attendu", attendu.ToString());
 
-        connection.Open();
         return command.ExecuteNonQuery() == 1;
     }
 

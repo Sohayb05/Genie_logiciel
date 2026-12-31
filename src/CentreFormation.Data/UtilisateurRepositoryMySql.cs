@@ -10,19 +10,11 @@ public class UtilisateurRepositoryMySql : IUtilisateurRepository
         FROM utilisateur
         """;
 
-    private readonly string connectionString;
-
-    public UtilisateurRepositoryMySql(string connectionString)
-    {
-        this.connectionString = connectionString;
-    }
-
     public List<Utilisateur> GetAll()
     {
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand($"{Selection} ORDER BY nom, prenom, id", connection);
 
-        connection.Open();
         using var reader = command.ExecuteReader();
         var utilisateurs = new List<Utilisateur>();
         while (reader.Read())
@@ -35,22 +27,20 @@ public class UtilisateurRepositoryMySql : IUtilisateurRepository
 
     public Utilisateur? GetById(int id)
     {
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand($"{Selection} WHERE id = @id", connection);
         command.Parameters.AddWithValue("@id", id);
 
-        connection.Open();
         using var reader = command.ExecuteReader();
         return reader.Read() ? Mapper(reader) : null;
     }
 
     public Utilisateur? GetByEmail(string email)
     {
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand($"{Selection} WHERE email = @email", connection);
         command.Parameters.AddWithValue("@email", email);
 
-        connection.Open();
         using var reader = command.ExecuteReader();
         return reader.Read() ? Mapper(reader) : null;
     }
@@ -62,12 +52,11 @@ public class UtilisateurRepositoryMySql : IUtilisateurRepository
             VALUES (@nom, @prenom, @email, @hash, @role, @actif)
             """;
 
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand(sql, connection);
         AjouterParametres(command, utilisateur);
         command.Parameters.AddWithValue("@hash", utilisateur.MotDePasseHash);
 
-        connection.Open();
         Executer(command);
         return (int)command.LastInsertedId;
     }
@@ -80,12 +69,11 @@ public class UtilisateurRepositoryMySql : IUtilisateurRepository
             WHERE id = @id
             """;
 
-        using var connection = new MySqlConnection(connectionString);
+        using var connection = BaseDonnees.GetConnection();
         using var command = new MySqlCommand(sql, connection);
         AjouterParametres(command, utilisateur);
         command.Parameters.AddWithValue("@id", utilisateur.Id);
 
-        connection.Open();
         Executer(command);
     }
 

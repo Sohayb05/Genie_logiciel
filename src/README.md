@@ -17,7 +17,7 @@
    ```json
    {
      "ConnectionStrings": {
-       "CentreFormation": "Server=localhost;Port=3306;Database=centre_formation;User ID=VOTRE_UTILISATEUR;Password=VOTRE_MOT_DE_PASSE"
+       "MySqlConnection": "Server=localhost;Port=3306;Database=centre_formation;User ID=VOTRE_UTILISATEUR;Password=VOTRE_MOT_DE_PASSE"
      }
    }
    ```
