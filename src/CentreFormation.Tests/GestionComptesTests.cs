@@ -1,21 +1,14 @@
 using CentreFormation.Business;
 using CentreFormation.Models;
-using CentreFormation.Tests.Faux;
 
 namespace CentreFormation.Tests;
 
 [TestClass]
-public class GestionComptesTests
+public class GestionComptesTests : BaseDeTest
 {
     private const string MotDePasse = "motdepasse-de-test";
 
-    private readonly FauxUtilisateurRepository repository = new();
-    private readonly CompteService service;
-
-    public GestionComptesTests()
-    {
-        service = new CompteService(repository);
-    }
+    private readonly CompteService service = new CompteService();
 
     private static Utilisateur Nouveau(string email = "sara@exemple.test", Role role = Role.Formateur) =>
         new() { Nom = "Test", Prenom = "Sara", Email = email, Role = role };
@@ -33,7 +26,7 @@ public class GestionComptesTests
 
         Assert.AreEqual(id, service.GetComptes().Single().Id);
         Assert.AreEqual(Role.Formateur, service.Authentifier("sara@exemple.test", MotDePasse)?.Role);
-        Assert.AreNotEqual(MotDePasse, repository.Comptes.Single().MotDePasseHash);
+        Assert.AreNotEqual(MotDePasse, service.GetComptes().Single().MotDePasseHash);
     }
 
     [TestMethod]
@@ -44,14 +37,28 @@ public class GestionComptesTests
         service.CreerCompte(Nouveau(), MotDePasse);
 
         VerifierErreur("Email", () => service.CreerCompte(Nouveau(email), MotDePasse));
-        Assert.HasCount(1, repository.Comptes);
+        Assert.HasCount(1, service.GetComptes());
     }
 
     [TestMethod]
-    public void CreerCompte_EmailPrisEntreTemps_EstRefuse()
+    public void CreerCompte_MemeEmailEnMemeTemps_UnSeulEstCree()
     {
-        repository.EmailPrisEntreTemps = true;
-        VerifierErreur("Email", () => service.CreerCompte(Nouveau(), MotDePasse));
+        int refus = 0;
+        Parallel.For(0, 8, _ =>
+        {
+            try
+            {
+                new CompteService().CreerCompte(Nouveau(), MotDePasse);
+            }
+            catch (MetierException exception)
+            {
+                Assert.AreEqual("Email", exception.Erreurs.Single().Champ);
+                Interlocked.Increment(ref refus);
+            }
+        });
+
+        Assert.AreEqual(7, refus);
+        Assert.HasCount(1, service.GetComptes());
     }
 
     [TestMethod]
@@ -63,7 +70,7 @@ public class GestionComptesTests
 
     [TestMethod]
     public void CreerCompte_MotDePasseDeHuitCaracteres_EstAccepte() =>
-        Assert.AreEqual(1, service.CreerCompte(Nouveau(), "huit8888"));
+        Assert.IsGreaterThan(0, service.CreerCompte(Nouveau(), "huit8888"));
 
     [TestMethod]
     [DataRow("")]

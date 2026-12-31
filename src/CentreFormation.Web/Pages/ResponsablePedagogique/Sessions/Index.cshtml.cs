@@ -6,12 +6,7 @@ namespace CentreFormation.Web.Pages.ResponsablePedagogique.Sessions;
 
 public class IndexModel : PageModel
 {
-    private readonly ISessionService sessionService;
-
-    public IndexModel(ISessionService sessionService)
-    {
-        this.sessionService = sessionService;
-    }
+    private readonly SessionService sessionService = new SessionService();
 
     public List<Session> Sessions { get; private set; } = [];
 

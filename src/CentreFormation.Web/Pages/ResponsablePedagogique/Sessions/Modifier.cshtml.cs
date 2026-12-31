@@ -7,15 +7,6 @@ namespace CentreFormation.Web.Pages.ResponsablePedagogique.Sessions;
 /// <summary>Le responsable modifie une session refusée par le formateur, puis la propose à nouveau.</summary>
 public class ModifierModel : SessionPageModel
 {
-    public ModifierModel(
-        ISessionService sessionService,
-        IFormationService formationService,
-        ISalleService salleService,
-        ICompteService compteService)
-        : base(sessionService, formationService, salleService, compteService)
-    {
-    }
-
     public IActionResult OnGet(int id)
     {
         if (SessionService.GetSession(id) is not { Statut: StatutSession.Refusee } session)

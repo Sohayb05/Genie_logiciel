@@ -1,8 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\CentreFormation.Data\CentreFormation.Data.csproj" />
     <ProjectReference Include="..\CentreFormation.Models\CentreFormation.Models.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
 
   <PropertyGroup>

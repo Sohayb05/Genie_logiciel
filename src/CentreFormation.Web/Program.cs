@@ -1,5 +1,4 @@
 using CentreFormation.Business;
-using CentreFormation.Data;
 using CentreFormation.Web.Configuration;
 using CentreFormation.Web.Securite;
 
@@ -16,23 +15,14 @@ if (string.IsNullOrEmpty(connectionString))
         "Chaîne de connexion « MySqlConnection » absente : créer appsettings.Local.json (voir src/README.md).");
 }
 
-BaseDonnees.ConnectionString = connectionString;
+CompteService.ConnectionString = connectionString;
+FormationService.ConnectionString = connectionString;
+SalleService.ConnectionString = connectionString;
+SessionService.ConnectionString = connectionString;
 
 builder.Services.AddRazorPages();
 builder.Services.AddInterfaceEnFrancais();
 builder.Services.AddSecurite();
-
-// Données
-builder.Services.AddScoped<IUtilisateurRepository, UtilisateurRepositoryMySql>();
-builder.Services.AddScoped<IFormationRepository, FormationRepositoryMySql>();
-builder.Services.AddScoped<ISalleRepository, SalleRepositoryMySql>();
-builder.Services.AddScoped<ISessionRepository, SessionRepositoryMySql>();
-
-// Métier
-builder.Services.AddScoped<ICompteService, CompteService>();
-builder.Services.AddScoped<IFormationService, FormationService>();
-builder.Services.AddScoped<ISalleService, SalleService>();
-builder.Services.AddScoped<ISessionService, SessionService>();
 
 var app = builder.Build();
 

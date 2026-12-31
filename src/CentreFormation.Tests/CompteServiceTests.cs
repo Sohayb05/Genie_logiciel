@@ -1,26 +1,26 @@
 using CentreFormation.Business;
 using CentreFormation.Models;
-using CentreFormation.Tests.Faux;
 
 namespace CentreFormation.Tests;
 
 [TestClass]
-public class CompteServiceTests
+public class CompteServiceTests : BaseDeTest
 {
     private const string Email = "sara@exemple.test";
     private const string MotDePasse = "motdepasse-de-test";
 
-    private static readonly string Hash = HachageMotDePasse.Hacher(MotDePasse);
-
-    private static CompteService CreerService(bool actif = true) =>
-        new(new FauxUtilisateurRepository(new Utilisateur
+    private static CompteService CreerService(bool actif = true)
+    {
+        var service = new CompteService();
+        int id = service.CreerCompte(
+            new Utilisateur { Nom = "Test", Prenom = "Sara", Email = Email, Role = Role.Formateur }, MotDePasse);
+        if (!actif)
         {
-            Id = 1,
-            Email = Email,
-            MotDePasseHash = Hash,
-            Role = Role.Formateur,
-            Actif = actif
-        }));
+            service.DesactiverCompte(id);
+        }
+
+        return service;
+    }
 
     [TestMethod]
     public void Authentifier_IdentifiantsCorrects_RenvoieUtilisateur()

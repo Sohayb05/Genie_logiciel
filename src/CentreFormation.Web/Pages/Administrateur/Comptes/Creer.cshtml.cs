@@ -7,12 +7,7 @@ namespace CentreFormation.Web.Pages.Administrateur.Comptes;
 
 public class CreerModel : PageModel
 {
-    private readonly ICompteService compteService;
-
-    public CreerModel(ICompteService compteService)
-    {
-        this.compteService = compteService;
-    }
+    private readonly CompteService compteService = new CompteService();
 
     [BindProperty]
     public CreationCompteFormulaire Formulaire { get; set; } = new();

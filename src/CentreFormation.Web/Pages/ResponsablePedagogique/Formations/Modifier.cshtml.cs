@@ -7,12 +7,7 @@ namespace CentreFormation.Web.Pages.ResponsablePedagogique.Formations;
 
 public class ModifierModel : PageModel
 {
-    private readonly IFormationService formationService;
-
-    public ModifierModel(IFormationService formationService)
-    {
-        this.formationService = formationService;
-    }
+    private readonly FormationService formationService = new FormationService();
 
     [BindProperty(SupportsGet = true)]
     public int Id { get; set; }

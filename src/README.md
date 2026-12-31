@@ -3,10 +3,11 @@
 | Projet | Dépend de |
 |--------|-----------|
 | `CentreFormation.Web` | Business, Models |
-| `CentreFormation.Business` | Data, Models |
-| `CentreFormation.Data` | Models, MySql.Data |
+| `CentreFormation.Business` | Models, MySql.Data |
 | `CentreFormation.Models` | |
 | `CentreFormation.Tests` | Business, Web |
+
+Le code suit l'exemple du cours : la page crée le service avec `new`, et le service contient `ConnectionString`, `GetConnection()` et les requêtes SQL.
 
 ## Lancer l'application
 
@@ -29,4 +30,11 @@ Dans Visual Studio 2026 ou VS Code, ouvrir `src/CentreFormation.sln`.
 
 ## Tests
 
-Depuis `src/` : `dotnet test`.
+Les tests des services utilisent une base séparée, `centre_formation_test`, **vidée avant chaque test**.
+
+1. Créer la base : lancer `database/01-creation-tables.sql` après avoir remplacé `centre_formation` par `centre_formation_test` dans une copie du script.
+2. Donner au compte MySQL de l'application les droits `SELECT, INSERT, UPDATE, DELETE` sur `centre_formation_test.*`.
+3. Créer `src/CentreFormation.Tests/appsettings.Local.json`, comme celui de l'application, avec `Database=centre_formation_test`.
+4. Depuis `src/`, lancer `dotnet test`.
+
+Sans cette base, les tests des services sont ignorés et non réussis.

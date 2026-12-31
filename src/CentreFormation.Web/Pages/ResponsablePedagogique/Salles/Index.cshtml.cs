@@ -6,12 +6,7 @@ namespace CentreFormation.Web.Pages.ResponsablePedagogique.Salles;
 
 public class IndexModel : PageModel
 {
-    private readonly ISalleService salleService;
-
-    public IndexModel(ISalleService salleService)
-    {
-        this.salleService = salleService;
-    }
+    private readonly SalleService salleService = new SalleService();
 
     public List<Salle> Salles { get; private set; } = [];
 

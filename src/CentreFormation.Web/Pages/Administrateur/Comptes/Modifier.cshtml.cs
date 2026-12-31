@@ -7,12 +7,7 @@ namespace CentreFormation.Web.Pages.Administrateur.Comptes;
 
 public class ModifierModel : PageModel
 {
-    private readonly ICompteService compteService;
-
-    public ModifierModel(ICompteService compteService)
-    {
-        this.compteService = compteService;
-    }
+    private readonly CompteService compteService = new CompteService();
 
     [BindProperty(SupportsGet = true)]
     public int Id { get; set; }

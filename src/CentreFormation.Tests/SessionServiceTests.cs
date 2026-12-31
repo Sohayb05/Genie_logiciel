@@ -1,11 +1,10 @@
 using CentreFormation.Business;
 using CentreFormation.Models;
-using CentreFormation.Tests.Faux;
 
 namespace CentreFormation.Tests;
 
 [TestClass]
-public class SessionServiceTests
+public class SessionServiceTests : BaseDeTest
 {
     private const int Sara = 1;
     private const int Ali = 2;
@@ -16,21 +15,27 @@ public class SessionServiceTests
 
     private static readonly DateTime Lundi = new(2027, 2, 1);
 
-    private readonly FauxSessionRepository repository = new();
-    private readonly SessionService service;
+    private readonly SessionService service = new SessionService();
 
-    public SessionServiceTests()
+    [TestInitialize]
+    public void Preparer()
     {
-        service = new SessionService(
-            repository,
-            new FauxFormationRepository(new Formation { Id = 1, Titre = "C#" }),
-            new FauxSalleRepository(new Salle { Id = SalleA, Capacite = 20 }, new Salle { Id = SalleB, Capacite = 12 }),
-            new FauxUtilisateurRepository(
-                new Utilisateur { Id = Sara, Role = Role.Formateur, Actif = true },
-                new Utilisateur { Id = Ali, Role = Role.Formateur, Actif = true },
-                new Utilisateur { Id = FormateurInactif, Role = Role.Formateur, Actif = false },
-                new Utilisateur { Id = Agent, Role = Role.AgentAdministratif, Actif = true }));
+        Executer("INSERT INTO formation (id, titre, description, duree_heures, prerequis, tarif) VALUES (1, 'C#', '', 35, '', 450)");
+        Executer("INSERT INTO salle (id, nom, capacite) VALUES (1, 'Salle A', 20), (2, 'Salle B', 12)");
+        Executer("""
+            INSERT INTO utilisateur (id, nom, prenom, email, mot_de_passe_hash, role, actif) VALUES
+            (1, 'Test', 'Sara', 'sara@exemple.test', '', 'Formateur', TRUE),
+            (2, 'Test', 'Ali', 'ali@exemple.test', '', 'Formateur', TRUE),
+            (3, 'Test', 'Inactif', 'inactif@exemple.test', '', 'Formateur', FALSE),
+            (4, 'Test', 'Agent', 'agent@exemple.test', '', 'AgentAdministratif', TRUE)
+            """);
     }
+
+    private static void AjouterSession(int id, StatutSession statut) =>
+        Executer("""
+            INSERT INTO session (id, formation_id, utilisateur_id, date_debut, date_fin, tarif, nb_places, statut)
+            VALUES (@id, 1, 1, '2027-02-01', '2027-02-05', 450, 10, @statut)
+            """, ("@id", id), ("@statut", statut.ToString()));
 
     private static Seance Seance(int salle, int heureDebut, int heureFin, int jour = 0) => new()
     {
@@ -54,7 +59,7 @@ public class SessionServiceTests
     {
         var exception = Assert.ThrowsExactly<MetierException>(() => service.PlanifierSession(session));
         Assert.AreEqual(champ, exception.Erreurs.Single().Champ);
-        Assert.IsEmpty(repository.Sessions);
+        Assert.IsEmpty(service.GetSessions());
     }
 
     [TestMethod]
@@ -80,7 +85,7 @@ public class SessionServiceTests
             () => service.PlanifierSession(Nouvelle(formateur, Seance(salle, 11, 14))));
 
         Assert.HasCount(1, exception.Conflits);
-        Assert.HasCount(1, repository.Sessions);
+        Assert.HasCount(1, service.GetSessions());
     }
 
     [TestMethod]
@@ -92,17 +97,27 @@ public class SessionServiceTests
         service.PlanifierSession(Nouvelle());
         service.PlanifierSession(Nouvelle(formateur, Seance(salle, debut, fin)));
 
-        Assert.HasCount(2, repository.Sessions);
+        Assert.HasCount(2, service.GetSessions());
     }
 
     [TestMethod]
-    public void PlanifierSession_SalleReserveeEntreTemps_EstRefusee()
+    public void PlanifierSession_EnMemeTemps_UneSeuleEstEnregistree()
     {
-        repository.ReserveeEntreTemps = Seance(SalleA, 9, 12);
+        int refus = 0;
+        Parallel.For(0, 8, _ =>
+        {
+            try
+            {
+                new SessionService().PlanifierSession(Nouvelle());
+            }
+            catch (ConflitException)
+            {
+                Interlocked.Increment(ref refus);
+            }
+        });
 
-        var exception = Assert.ThrowsExactly<ConflitException>(() => service.PlanifierSession(Nouvelle()));
-
-        Assert.HasCount(1, exception.Conflits);
+        Assert.AreEqual(7, refus);
+        Assert.HasCount(1, service.GetSessions());
     }
 
     [TestMethod]
@@ -220,7 +235,7 @@ public class SessionServiceTests
 
         service.PlanifierSession(Nouvelle());
 
-        Assert.HasCount(2, repository.Sessions);
+        Assert.HasCount(2, service.GetSessions());
     }
 
     [TestMethod]
@@ -265,7 +280,7 @@ public class SessionServiceTests
     public void PublierSession_NonAcceptee_EstBloquee(StatutSession statut)
     {
         int id = service.PlanifierSession(Nouvelle());
-        repository.Sessions.Single().Statut = statut;
+        Executer("UPDATE session SET statut = @statut", ("@statut", statut.ToString()));
 
         Assert.ThrowsExactly<MetierException>(() => service.PublierSession(id));
         Assert.AreEqual(statut, service.GetSession(id)?.Statut);
@@ -276,7 +291,7 @@ public class SessionServiceTests
     {
         foreach (StatutSession statut in Enum.GetValues<StatutSession>())
         {
-            repository.Sessions.Add(new Session { Id = (int)statut + 1, Statut = statut, NbPlaces = 10 });
+            AjouterSession((int)statut + 1, statut);
         }
 
         Session publiee = service.GetCatalogue(1).Sessions.Single();
@@ -305,7 +320,7 @@ public class SessionServiceTests
     {
         for (int i = 1; i <= 21; i++)
         {
-            repository.Sessions.Add(new Session { Id = i, Statut = StatutSession.Publiee });
+            AjouterSession(i, StatutSession.Publiee);
         }
 
         PageCatalogue catalogue = service.GetCatalogue(demandee);
@@ -317,5 +332,5 @@ public class SessionServiceTests
 
     [TestMethod]
     public void PlanifierSession_DerniereJournee_EstAcceptee() =>
-        Assert.AreEqual(1, service.PlanifierSession(Nouvelle(Sara, Seance(SalleA, 9, 12, jour: 4))));
+        Assert.IsGreaterThan(0, service.PlanifierSession(Nouvelle(Sara, Seance(SalleA, 9, 12, jour: 4))));
 }

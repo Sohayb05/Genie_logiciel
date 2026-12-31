@@ -8,12 +8,7 @@ namespace CentreFormation.Web.Pages.Formateur.Propositions;
 
 public class IndexModel : PageModel
 {
-    private readonly ISessionService sessionService;
-
-    public IndexModel(ISessionService sessionService)
-    {
-        this.sessionService = sessionService;
-    }
+    private readonly SessionService sessionService = new SessionService();
 
     public List<Session> Propositions { get; private set; } = [];
 

@@ -61,7 +61,7 @@ public static class SecuriteExtensions
     {
         try
         {
-            var compteService = context.HttpContext.RequestServices.GetRequiredService<ICompteService>();
+            var compteService = new CompteService();
             Utilisateur? compte = context.Principal?.GetId() is int id ? compteService.GetCompte(id) : null;
             if (compte is { Actif: true } && compte.Role == context.Principal?.GetRole())
             {

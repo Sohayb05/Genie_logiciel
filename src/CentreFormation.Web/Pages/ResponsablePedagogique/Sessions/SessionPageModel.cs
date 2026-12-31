@@ -10,23 +10,11 @@ namespace CentreFormation.Web.Pages.ResponsablePedagogique.Sessions;
 /// <summary>Formulaire d'une session : listes de choix, ajout et retrait de séances, affichage des conflits.</summary>
 public abstract class SessionPageModel : PageModel
 {
-    private readonly IFormationService formationService;
-    private readonly ISalleService salleService;
-    private readonly ICompteService compteService;
+    private readonly FormationService formationService = new FormationService();
+    private readonly SalleService salleService = new SalleService();
+    private readonly CompteService compteService = new CompteService();
 
-    protected SessionPageModel(
-        ISessionService sessionService,
-        IFormationService formationService,
-        ISalleService salleService,
-        ICompteService compteService)
-    {
-        SessionService = sessionService;
-        this.formationService = formationService;
-        this.salleService = salleService;
-        this.compteService = compteService;
-    }
-
-    protected ISessionService SessionService { get; }
+    protected SessionService SessionService { get; } = new SessionService();
 
     [BindProperty]
     public SessionFormulaire Formulaire { get; set; } = new();

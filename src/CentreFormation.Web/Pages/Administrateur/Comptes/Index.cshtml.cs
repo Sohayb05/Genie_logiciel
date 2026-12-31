@@ -6,12 +6,7 @@ namespace CentreFormation.Web.Pages.Administrateur.Comptes;
 
 public class IndexModel : PageModel
 {
-    private readonly ICompteService compteService;
-
-    public IndexModel(ICompteService compteService)
-    {
-        this.compteService = compteService;
-    }
+    private readonly CompteService compteService = new CompteService();
 
     public List<Utilisateur> Comptes { get; private set; } = [];
 

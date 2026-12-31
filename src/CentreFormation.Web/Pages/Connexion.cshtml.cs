@@ -12,12 +12,7 @@ namespace CentreFormation.Web.Pages;
 [AllowAnonymous]
 public class ConnexionModel : PageModel
 {
-    private readonly ICompteService compteService;
-
-    public ConnexionModel(ICompteService compteService)
-    {
-        this.compteService = compteService;
-    }
+    private readonly CompteService compteService = new CompteService();
 
     [BindProperty]
     [Display(Name = "Adresse e-mail")]

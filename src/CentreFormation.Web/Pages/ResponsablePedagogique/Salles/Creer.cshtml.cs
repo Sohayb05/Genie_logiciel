@@ -7,12 +7,7 @@ namespace CentreFormation.Web.Pages.ResponsablePedagogique.Salles;
 
 public class CreerModel : PageModel
 {
-    private readonly ISalleService salleService;
-
-    public CreerModel(ISalleService salleService)
-    {
-        this.salleService = salleService;
-    }
+    private readonly SalleService salleService = new SalleService();
 
     [BindProperty]
     public SalleFormulaire Formulaire { get; set; } = new();

@@ -20,4 +20,9 @@
     <ProjectReference Include="..\CentreFormation.Web\CentreFormation.Web.csproj" />
   </ItemGroup>
 
+  <!-- Chaîne de connexion de la base de test : ce fichier n'est jamais versionné. -->
+  <ItemGroup>
+    <None Update="appsettings.Local.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

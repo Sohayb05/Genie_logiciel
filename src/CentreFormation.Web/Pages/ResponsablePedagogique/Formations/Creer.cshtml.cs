@@ -7,12 +7,7 @@ namespace CentreFormation.Web.Pages.ResponsablePedagogique.Formations;
 
 public class CreerModel : PageModel
 {
-    private readonly IFormationService formationService;
-
-    public CreerModel(IFormationService formationService)
-    {
-        this.formationService = formationService;
-    }
+    private readonly FormationService formationService = new FormationService();
 
     [BindProperty]
     public FormationFormulaire Formulaire { get; set; } = new();

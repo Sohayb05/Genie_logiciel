@@ -7,12 +7,7 @@ namespace CentreFormation.Web.Pages.ResponsablePedagogique.Salles;
 
 public class ModifierModel : PageModel
 {
-    private readonly ISalleService salleService;
-
-    public ModifierModel(ISalleService salleService)
-    {
-        this.salleService = salleService;
-    }
+    private readonly SalleService salleService = new SalleService();
 
     [BindProperty(SupportsGet = true)]
     public int Id { get; set; }

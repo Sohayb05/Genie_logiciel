@@ -8,14 +8,7 @@ namespace CentreFormation.Web.Pages.Catalogue;
 [AllowAnonymous]
 public class IndexModel : PageModel
 {
-    private readonly ISessionService sessionService;
-    private readonly ILogger<IndexModel> logger;
-
-    public IndexModel(ISessionService sessionService, ILogger<IndexModel> logger)
-    {
-        this.sessionService = sessionService;
-        this.logger = logger;
-    }
+    private readonly SessionService sessionService = new SessionService();
 
     /// <summary>Vaut null si la base de données est inaccessible.</summary>
     public PageCatalogue? Catalogue { get; private set; }
@@ -28,7 +21,7 @@ public class IndexModel : PageModel
         }
         catch (DbException exception)
         {
-            logger.LogError(exception, "Lecture du catalogue impossible.");
+            Console.WriteLine($"Lecture du catalogue impossible : {exception.Message}");
             Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
         }
     }

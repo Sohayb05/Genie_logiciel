@@ -5,15 +5,6 @@ namespace CentreFormation.Web.Pages.ResponsablePedagogique.Sessions;
 
 public class PlanifierModel : SessionPageModel
 {
-    public PlanifierModel(
-        ISessionService sessionService,
-        IFormationService formationService,
-        ISalleService salleService,
-        ICompteService compteService)
-        : base(sessionService, formationService, salleService, compteService)
-    {
-    }
-
     public IActionResult OnGet() => Afficher();
 
     public IActionResult OnPost()

@@ -6,12 +6,7 @@ namespace CentreFormation.Web.Pages.ResponsablePedagogique.Formations;
 
 public class IndexModel : PageModel
 {
-    private readonly IFormationService formationService;
-
-    public IndexModel(IFormationService formationService)
-    {
-        this.formationService = formationService;
-    }
+    private readonly FormationService formationService = new FormationService();
 
     public List<Formation> Formations { get; private set; } = [];
 

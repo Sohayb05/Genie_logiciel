@@ -8,12 +8,7 @@ namespace CentreFormation.Web.Pages.Administrateur.Comptes;
 /// <summary>Demande une confirmation avant de désactiver un compte (ENF12).</summary>
 public class DesactiverModel : PageModel
 {
-    private readonly ICompteService compteService;
-
-    public DesactiverModel(ICompteService compteService)
-    {
-        this.compteService = compteService;
-    }
+    private readonly CompteService compteService = new CompteService();
 
     public Utilisateur Compte { get; private set; } = new();
 

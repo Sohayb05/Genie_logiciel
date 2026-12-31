@@ -1,19 +1,12 @@
 using CentreFormation.Business;
 using CentreFormation.Models;
-using CentreFormation.Tests.Faux;
 
 namespace CentreFormation.Tests;
 
 [TestClass]
-public class FormationServiceTests
+public class FormationServiceTests : BaseDeTest
 {
-    private readonly FauxFormationRepository repository = new();
-    private readonly FormationService service;
-
-    public FormationServiceTests()
-    {
-        service = new FormationService(repository);
-    }
+    private readonly FormationService service = new FormationService();
 
     private static Formation Nouvelle(string titre = "C#", int duree = 35, string tarif = "450") => new()
     {
@@ -48,7 +41,7 @@ public class FormationServiceTests
             () => service.AjouterFormation(Nouvelle(titre, duree, tarif)));
 
         Assert.AreEqual(champ, exception.Erreurs.Single().Champ);
-        Assert.IsEmpty(repository.Formations);
+        Assert.IsEmpty(service.GetFormations());
     }
 
     [TestMethod]

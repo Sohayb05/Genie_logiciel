@@ -1,19 +1,12 @@
 using CentreFormation.Business;
 using CentreFormation.Models;
-using CentreFormation.Tests.Faux;
 
 namespace CentreFormation.Tests;
 
 [TestClass]
-public class SalleServiceTests
+public class SalleServiceTests : BaseDeTest
 {
-    private readonly FauxSalleRepository repository = new();
-    private readonly SalleService service;
-
-    public SalleServiceTests()
-    {
-        service = new SalleService(repository);
-    }
+    private readonly SalleService service = new SalleService();
 
     [TestMethod]
     public void AjouterSalle_Valide_ApparaitDansLaListe()
@@ -35,7 +28,7 @@ public class SalleServiceTests
             () => service.AjouterSalle(new Salle { Nom = nom, Capacite = capacite }));
 
         Assert.AreEqual(champ, exception.Erreurs.Single().Champ);
-        Assert.IsEmpty(repository.Salles);
+        Assert.IsEmpty(service.GetSalles());
     }
 
     [TestMethod]

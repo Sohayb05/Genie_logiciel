@@ -10,14 +10,7 @@ namespace CentreFormation.Web.Pages.Catalogue;
 [AllowAnonymous]
 public class DetailModel : PageModel
 {
-    private readonly ISessionService sessionService;
-    private readonly ILogger<DetailModel> logger;
-
-    public DetailModel(ISessionService sessionService, ILogger<DetailModel> logger)
-    {
-        this.sessionService = sessionService;
-        this.logger = logger;
-    }
+    private readonly SessionService sessionService = new SessionService();
 
     /// <summary>Vaut null si la base de données est inaccessible.</summary>
     public Session? Session { get; private set; }
@@ -31,7 +24,7 @@ public class DetailModel : PageModel
         }
         catch (DbException exception)
         {
-            logger.LogError(exception, "Lecture d'une session du catalogue impossible.");
+            Console.WriteLine($"Lecture d'une session du catalogue impossible : {exception.Message}");
             Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             return Page();
         }

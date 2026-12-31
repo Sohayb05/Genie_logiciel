@@ -8,12 +8,7 @@ namespace CentreFormation.Web.Pages.ResponsablePedagogique.Sessions;
 /// <summary>Demande une confirmation avant de publier une session (ENF12).</summary>
 public class PublierModel : PageModel
 {
-    private readonly ISessionService sessionService;
-
-    public PublierModel(ISessionService sessionService)
-    {
-        this.sessionService = sessionService;
-    }
+    private readonly SessionService sessionService = new SessionService();
 
     public Session Session { get; private set; } = new();
 
