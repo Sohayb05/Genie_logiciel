@@ -1,0 +1,10 @@
+@page
+@model PlanifierModel
+@{
+    ViewData["Title"] = "Planifier une session";
+}
+<h1 class="h3 mb-4">Planifier une session</h1>
+@* L'adresse est fixée : sinon, après l'ajout d'une séance, le bouton d'envoi ajouterait encore une séance. *@
+<form method="post" asp-page="Planifier" novalidate>
+    <partial name="_Formulaire" model="Model" />
+</form>

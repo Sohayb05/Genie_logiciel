@@ -1,0 +1,33 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Sessions proposées";
+}
+<h1 class="h3 mb-3">Sessions proposées</h1>
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+@if (Model.Propositions.Count == 0)
+{
+    <p>Aucune session n'attend votre réponse.</p>
+}
+@foreach (var session in Model.Propositions)
+{
+    <section class="card mb-3">
+        <div class="card-body">
+            <h2 class="h5 card-title">@session.Formation.Titre</h2>
+            <p class="mb-2">
+                Du @session.DateDebut.ToString("dd/MM/yyyy") au @session.DateFin.ToString("dd/MM/yyyy"),
+                @session.NbPlaces places au maximum
+            </p>
+            <ul>
+                @foreach (var seance in session.Seances)
+                {
+                    <li>@seance.Debut.ToString("dd/MM/yyyy HH:mm") – @seance.Fin.ToString("dd/MM/yyyy HH:mm"), @seance.Salle.Nom</li>
+                }
+            </ul>
+            <form method="post" asp-page-handler="Repondre" asp-route-id="@session.Id" class="d-flex gap-2">
+                <button type="submit" name="accepte" value="true" class="btn btn-success">Accepter</button>
+                <button type="submit" name="accepte" value="false" class="btn btn-outline-danger">Refuser</button>
+            </form>
+        </div>
+    </section>
+}
