@@ -68,6 +68,15 @@ public class SessionService : ISessionService
         }
     }
 
+    // La session est déjà complète (RG02) : ses valeurs sont contrôlées avant d'être proposée au formateur.
+    public void PublierSession(int sessionId)
+    {
+        if (!repository.UpdateStatut(sessionId, StatutSession.Acceptee, StatutSession.Publiee))
+        {
+            throw new MetierException("Seule une session acceptée par le formateur peut être publiée.");
+        }
+    }
+
     /// <summary>Contrôle la session et ses conflits, puis l'enregistre au statut « Proposée ».</summary>
     private void Proposer(Session session, Action enregistrer)
     {

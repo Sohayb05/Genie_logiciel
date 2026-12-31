@@ -41,6 +41,10 @@ else
                             {
                                 <a class="btn btn-sm btn-outline-primary" asp-page="Modifier" asp-route-id="@session.Id">Modifier</a>
                             }
+                            @if (session.Statut == StatutSession.Acceptee)
+                            {
+                                <a class="btn btn-sm btn-success" asp-page="Publier" asp-route-id="@session.Id">Publier</a>
+                            }
                         </td>
                     </tr>
                 }

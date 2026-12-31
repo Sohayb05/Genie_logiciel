@@ -27,6 +27,10 @@ public interface ISessionService
     /// <exception cref="MetierException">La session n'est plus en attente de réponse.</exception>
     void RepondreProposition(int sessionId, int formateurId, bool accepte);
 
+    /// <summary>Valide une session acceptée par le formateur et la publie au catalogue.</summary>
+    /// <exception cref="MetierException">La session n'est pas au statut « Acceptée ».</exception>
+    void PublierSession(int sessionId);
+
     /// <summary>Renvoie les séances qui occupent déjà la salle ou le formateur aux mêmes horaires.</summary>
     List<Seance> GetConflits(Session session);
 }

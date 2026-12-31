@@ -1,0 +1,34 @@
+@page "{id:int}"
+@model PublierModel
+@{
+    ViewData["Title"] = "Publier une session";
+}
+<h1 class="h3">Publier une session</h1>
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+<dl class="row">
+    <dt class="col-sm-3">Formation</dt>
+    <dd class="col-sm-9">@Model.Session.Formation.Titre</dd>
+    <dt class="col-sm-3">Dates</dt>
+    <dd class="col-sm-9">du @Model.Session.DateDebut.ToString("dd/MM/yyyy") au @Model.Session.DateFin.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Formateur</dt>
+    <dd class="col-sm-9">@Model.Session.Formateur.Prenom @Model.Session.Formateur.Nom</dd>
+    <dt class="col-sm-3">Tarif</dt>
+    <dd class="col-sm-9">@Model.Session.Tarif.ToString("N2")</dd>
+    <dt class="col-sm-3">Nombre de places</dt>
+    <dd class="col-sm-9">@Model.Session.NbPlaces</dd>
+    <dt class="col-sm-3">Statut</dt>
+    <dd class="col-sm-9">@Model.Session.Statut.Libelle()</dd>
+</dl>
+@if (Model.Session.Statut == StatutSession.Acceptee)
+{
+    <p>Voulez-vous publier cette session ? Elle sera visible par tous au catalogue.</p>
+    <form method="post">
+        <button type="submit" class="btn btn-success">Publier</button>
+        <a class="btn btn-outline-secondary" asp-page="Index">Annuler</a>
+    </form>
+}
+else
+{
+    <p>Seule une session acceptée par le formateur peut être publiée.</p>
+    <a class="btn btn-outline-secondary" asp-page="Index">Retour aux sessions</a>
+}

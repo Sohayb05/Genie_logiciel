@@ -247,6 +247,31 @@ public class SessionServiceTests
     }
 
     [TestMethod]
+    public void PublierSession_Acceptee_EstPubliee()
+    {
+        int id = service.PlanifierSession(Nouvelle());
+        service.RepondreProposition(id, Sara, true);
+
+        service.PublierSession(id);
+
+        Assert.AreEqual(StatutSession.Publiee, service.GetSession(id)?.Statut);
+    }
+
+    [TestMethod]
+    [DataRow(StatutSession.Proposee)]
+    [DataRow(StatutSession.Refusee)]
+    [DataRow(StatutSession.Publiee)]
+    [DataRow(StatutSession.Terminee)]
+    public void PublierSession_NonAcceptee_EstBloquee(StatutSession statut)
+    {
+        int id = service.PlanifierSession(Nouvelle());
+        repository.Sessions.Single().Statut = statut;
+
+        Assert.ThrowsExactly<MetierException>(() => service.PublierSession(id));
+        Assert.AreEqual(statut, service.GetSession(id)?.Statut);
+    }
+
+    [TestMethod]
     public void PlanifierSession_DerniereJournee_EstAcceptee() =>
         Assert.AreEqual(1, service.PlanifierSession(Nouvelle(Sara, Seance(SalleA, 9, 12, jour: 4))));
 }
