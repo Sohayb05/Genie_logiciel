@@ -1,0 +1,14 @@
+@page "{id:int}"
+@model DesactiverModel
+@{
+    ViewData["Title"] = "Désactiver un compte";
+}
+<h1 class="h3">Désactiver un compte</h1>
+<p>
+    Voulez-vous désactiver le compte de <strong>@Model.Compte.Prenom @Model.Compte.Nom</strong> (@Model.Compte.Email) ?
+    Cette personne ne pourra plus se connecter.
+</p>
+<form method="post">
+    <button type="submit" class="btn btn-danger">Désactiver</button>
+    <a class="btn btn-outline-secondary" asp-page="Index">Annuler</a>
+</form>
