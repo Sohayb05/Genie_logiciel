@@ -13,7 +13,8 @@ public class SessionServiceTests : BaseDeTest
     private const int SalleA = 1;
     private const int SalleB = 2;
 
-    private static readonly DateTime Lundi = new(2027, 2, 1);
+    // Toujours un lundi à venir : une session ne peut pas commencer à une date passée.
+    private static readonly DateTime Lundi = DateTime.Today.AddDays(8 - (int)DateTime.Today.DayOfWeek);
 
     private readonly SessionService service = new SessionService();
 
@@ -139,6 +140,48 @@ public class SessionServiceTests : BaseDeTest
         Session session = Nouvelle();
         session.NbPlaces = places;
         VerifierErreur("NbPlaces", session);
+    }
+
+    [TestMethod]
+    public void PlanifierSession_PlusDePlacesQueLaSalle_SignaleLeChamp()
+    {
+        Session session = Nouvelle(Sara, Seance(SalleB, 9, 12));
+        session.NbPlaces = 13;
+        VerifierErreur("NbPlaces", session);
+    }
+
+    [TestMethod]
+    public void PlanifierSession_PlusieursSalles_LaPlusPetiteLimiteLesPlaces()
+    {
+        Session session = Nouvelle(Sara, Seance(SalleA, 9, 12), Seance(SalleB, 13, 16));
+        session.NbPlaces = 13;
+        VerifierErreur("NbPlaces", session);
+    }
+
+    [TestMethod]
+    public void PlanifierSession_AutantDePlacesQueLaSalle_EstAcceptee()
+    {
+        Session session = Nouvelle(Sara, Seance(SalleB, 9, 12));
+        session.NbPlaces = 12;
+
+        Assert.IsGreaterThan(0, service.PlanifierSession(session));
+    }
+
+    [TestMethod]
+    public void PlanifierSession_DateDeDebutPassee_SignaleLeChamp()
+    {
+        Session session = Nouvelle();
+        session.DateDebut = DateTime.Today.AddDays(-1);
+        VerifierErreur("DateDebut", session);
+    }
+
+    [TestMethod]
+    public void PlanifierSession_DateDeDebutAujourdhui_EstAcceptee()
+    {
+        Session session = Nouvelle();
+        session.DateDebut = DateTime.Today;
+
+        Assert.IsGreaterThan(0, service.PlanifierSession(session));
     }
 
     [TestMethod]

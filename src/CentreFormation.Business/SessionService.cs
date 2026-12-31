@@ -149,6 +149,11 @@ public class SessionService
             erreurs.Add(new ErreurMetier("FormateurId", "Choisissez un formateur de la liste."));
         }
 
+        if (session.DateDebut.Date < DateTime.Today)
+        {
+            erreurs.Add(new ErreurMetier("DateDebut", "La date de début ne peut pas être déjà passée."));
+        }
+
         if (session.DateFin.Date < session.DateDebut.Date)
         {
             erreurs.Add(new ErreurMetier("DateFin", "La date de fin ne peut pas être avant la date de début."));
@@ -171,11 +176,13 @@ public class SessionService
             erreurs.Add(new ErreurMetier(null, "La session doit avoir au moins une séance."));
         }
 
-        HashSet<int> salles = [.. new SalleService().GetSalles().Select(salle => salle.Id)];
+        Dictionary<int, Salle> salles = new SalleService().GetSalles().ToDictionary(salle => salle.Id);
+        ControlerCapacite(erreurs, session, salles);
+
         for (int i = 0; i < session.Seances.Count; i++)
         {
             Seance seance = session.Seances[i];
-            if (!salles.Contains(seance.Salle.Id))
+            if (!salles.ContainsKey(seance.Salle.Id))
             {
                 erreurs.Add(new ErreurMetier($"Seances[{i}].SalleId", "Choisissez une salle de la liste."));
             }
@@ -195,6 +202,21 @@ public class SessionService
                 erreurs.Add(new ErreurMetier($"Seances[{i}].Debut",
                     "Cette séance a lieu en même temps qu'une autre séance de la session."));
             }
+        }
+    }
+
+    /// <summary>Le nombre de places ne dépasse pas la capacité de la plus petite salle utilisée.</summary>
+    private static void ControlerCapacite(List<ErreurMetier> erreurs, Session session, Dictionary<int, Salle> salles)
+    {
+        Salle? plusPetite = session.Seances
+            .Where(seance => salles.ContainsKey(seance.Salle.Id))
+            .Select(seance => salles[seance.Salle.Id])
+            .MinBy(salle => salle.Capacite);
+
+        if (plusPetite is not null && session.NbPlaces > plusPetite.Capacite)
+        {
+            erreurs.Add(new ErreurMetier("NbPlaces",
+                $"Le nombre de places ne peut pas dépasser la capacité de la salle « {plusPetite.Nom} » ({plusPetite.Capacite} places)."));
         }
     }
 
