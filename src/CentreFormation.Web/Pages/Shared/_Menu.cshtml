@@ -21,7 +21,10 @@
             </ul>
             @if (User.Identity?.IsAuthenticated == true)
             {
-                <span class="navbar-text">@User.Identity.Name</span>
+                <span class="navbar-text me-3">@User.Identity.Name</span>
+                <form method="post" asp-page="/Deconnexion">
+                    <button type="submit" class="btn btn-outline-light btn-sm">Se déconnecter</button>
+                </form>
             }
         </div>
     </div>
