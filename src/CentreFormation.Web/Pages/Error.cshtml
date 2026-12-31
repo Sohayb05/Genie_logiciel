@@ -1,7 +1,8 @@
 @page
 @model ErrorModel
 @{
-    ViewData["Title"] = "Erreur";
+    ViewData["Title"] = Model.Titre;
 }
-<h1 class="h3">Une erreur est survenue</h1>
-<p>Votre demande n'a pas pu être traitée. Réessayez dans quelques instants.</p>
+<h1 class="h3">@Model.Titre</h1>
+<p>@Model.Message</p>
+<a class="btn btn-primary" asp-page="/Index">Retour à l'accueil</a>
