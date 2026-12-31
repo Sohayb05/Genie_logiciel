@@ -19,6 +19,10 @@ public interface ICompteService
     /// <exception cref="MetierException">Une valeur est invalide ou l'e-mail est déjà utilisé.</exception>
     int CreerCompte(Utilisateur utilisateur, string motDePasse);
 
+    /// <summary>Crée le compte d'un visiteur, actif et toujours au rôle stagiaire.</summary>
+    /// <exception cref="MetierException">Une valeur est invalide ou l'e-mail est déjà utilisé.</exception>
+    int CreerCompteStagiaire(string nom, string prenom, string email, string motDePasse);
+
     /// <summary>Modifie le nom, le prénom, l'e-mail et le rôle d'un compte.</summary>
     /// <exception cref="MetierException">Une valeur est invalide ou l'e-mail est déjà utilisé.</exception>
     void ModifierCompte(Utilisateur utilisateur);

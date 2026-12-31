@@ -53,6 +53,7 @@ public class AccesParRoleTests
             CollectionAssert.DoesNotContain(pages, "/Connexion");
         }
 
-        Assert.AreEqual("/Connexion", Menu.GetEntrees(null).Single().Page);
+        var pagesVisiteur = Menu.GetEntrees(null).Select(entree => entree.Page).ToList();
+        CollectionAssert.AreEqual(new[] { "/Connexion", "/CreerCompte" }, pagesVisiteur);
     }
 }

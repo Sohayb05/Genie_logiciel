@@ -12,7 +12,8 @@ public static class Menu
 {
     private static readonly EntreeMenu[] Visiteur =
     [
-        new("Se connecter", "/Connexion")
+        new("Se connecter", "/Connexion"),
+        new("Créer un compte", "/CreerCompte")
     ];
 
     private static readonly Dictionary<Role, EntreeMenu[]> ParRole = new()

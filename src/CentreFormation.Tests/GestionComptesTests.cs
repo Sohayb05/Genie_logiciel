@@ -77,6 +77,29 @@ public class GestionComptesTests
         VerifierErreur("Role", () => service.CreerCompte(Nouveau(role: (Role)99), MotDePasse));
 
     [TestMethod]
+    public void CreerCompteStagiaire_Valide_CreeUnStagiaireActif()
+    {
+        service.CreerCompteStagiaire("Test", "Sara", "sara@exemple.test", MotDePasse);
+
+        Utilisateur? compte = service.Authentifier("sara@exemple.test", MotDePasse);
+        Assert.AreEqual(Role.Stagiaire, compte?.Role);
+        Assert.IsTrue(compte?.Actif);
+    }
+
+    [TestMethod]
+    public void CreerCompteStagiaire_EmailEnDouble_EstRefuse()
+    {
+        service.CreerCompte(Nouveau(), MotDePasse);
+        VerifierErreur("Email",
+            () => service.CreerCompteStagiaire("Test", "Sara", "sara@exemple.test", MotDePasse));
+    }
+
+    [TestMethod]
+    public void CreerCompteStagiaire_MotDePasseTropCourt_EstRefuse() =>
+        VerifierErreur("MotDePasse",
+            () => service.CreerCompteStagiaire("Test", "Sara", "sara@exemple.test", "sept777"));
+
+    [TestMethod]
     public void ModifierCompte_ChangeLeRole_SansToucherAuMotDePasse()
     {
         int id = service.CreerCompte(Nouveau(), MotDePasse);

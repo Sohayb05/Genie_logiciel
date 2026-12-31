@@ -60,6 +60,11 @@ public class CompteService : ICompteService
         return Enregistrer(() => repository.Insert(utilisateur));
     }
 
+    public int CreerCompteStagiaire(string nom, string prenom, string email, string motDePasse) =>
+        CreerCompte(
+            new Utilisateur { Nom = nom, Prenom = prenom, Email = email, Role = Role.Stagiaire },
+            motDePasse);
+
     public void ModifierCompte(Utilisateur utilisateur)
     {
         Utilisateur existant = GetExistant(utilisateur.Id);

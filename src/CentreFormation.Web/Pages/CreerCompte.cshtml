@@ -1,0 +1,34 @@
+@page
+@model CreerCompteModel
+@{
+    ViewData["Title"] = "Créer un compte stagiaire";
+}
+<div class="formulaire-etroit mx-auto">
+    <h1 class="h3 mb-4">Créer un compte stagiaire</h1>
+    <form method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <div class="mb-3">
+            <label asp-for="Formulaire.Nom" class="form-label"></label>
+            <input asp-for="Formulaire.Nom" class="form-control" maxlength="100" autocomplete="family-name" />
+            <span asp-validation-for="Formulaire.Nom" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Formulaire.Prenom" class="form-label"></label>
+            <input asp-for="Formulaire.Prenom" class="form-control" maxlength="100" autocomplete="given-name" />
+            <span asp-validation-for="Formulaire.Prenom" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Formulaire.Email" class="form-label"></label>
+            <input asp-for="Formulaire.Email" type="email" class="form-control" maxlength="255" autocomplete="username" />
+            <span asp-validation-for="Formulaire.Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Formulaire.MotDePasse" class="form-label"></label>
+            <input asp-for="Formulaire.MotDePasse" class="form-control" autocomplete="new-password"
+                   aria-describedby="aide-mot-de-passe" />
+            <div id="aide-mot-de-passe" class="form-text">Au moins 8 caractères.</div>
+            <span asp-validation-for="Formulaire.MotDePasse" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Créer mon compte</button>
+    </form>
+</div>
