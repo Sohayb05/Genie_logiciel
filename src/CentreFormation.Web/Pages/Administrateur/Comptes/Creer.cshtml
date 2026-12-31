@@ -1,0 +1,19 @@
+@page
+@model CreerModel
+@{
+    ViewData["Title"] = "Créer un compte";
+}
+<div class="formulaire-etroit mx-auto">
+    <h1 class="h3 mb-4">Créer un compte</h1>
+    <form method="post" novalidate>
+        <partial name="_Formulaire" for="Formulaire" />
+        <div class="mb-3">
+            <label asp-for="Formulaire.MotDePasse" class="form-label"></label>
+            <input asp-for="Formulaire.MotDePasse" class="form-control" autocomplete="new-password" aria-describedby="aide-mot-de-passe" />
+            <div id="aide-mot-de-passe" class="form-text">Au moins 8 caractères.</div>
+            <span asp-validation-for="Formulaire.MotDePasse" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a class="btn btn-outline-secondary" asp-page="Index">Annuler</a>
+    </form>
+</div>

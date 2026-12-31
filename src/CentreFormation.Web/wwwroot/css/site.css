@@ -1,0 +1,13 @@
+/* Styles communs, en complément de Bootstrap 5 */
+.formulaire-etroit {
+  max-width: 26rem;
+}
+
+/* Pas de cadre d'erreur vide tant que le formulaire est valide */
+.validation-summary-valid {
+  display: none;
+}
+
+.formulaire-large {
+  max-width: 48rem;
+}

@@ -1,0 +1,87 @@
+@model SessionPageModel
+@* Premier bouton du formulaire : la touche Entrée enregistre, au lieu de retirer une séance. *@
+<button type="submit" class="d-none" tabindex="-1" aria-hidden="true"></button>
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+@if (Model.Conflits.Count > 0)
+{
+    <div class="alert alert-warning" id="conflits">
+        <h2 class="h6">Conflits trouvés</h2>
+        <ul class="mb-0">
+            @foreach (var conflit in Model.Conflits)
+            {
+                <li>@conflit</li>
+            }
+        </ul>
+    </div>
+}
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Formulaire.FormationId" class="form-label"></label>
+        <select asp-for="Formulaire.FormationId" asp-items="Model.Formations" class="form-select">
+            <option value="">Choisir une formation</option>
+        </select>
+        <span asp-validation-for="Formulaire.FormationId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Formulaire.FormateurId" class="form-label"></label>
+        <select asp-for="Formulaire.FormateurId" asp-items="Model.Formateurs" class="form-select">
+            <option value="">Choisir un formateur</option>
+        </select>
+        <span asp-validation-for="Formulaire.FormateurId" class="text-danger"></span>
+    </div>
+    <div class="col-sm-6 col-md-3 mb-3">
+        <label asp-for="Formulaire.DateDebut" class="form-label"></label>
+        <input asp-for="Formulaire.DateDebut" class="form-control" />
+        <span asp-validation-for="Formulaire.DateDebut" class="text-danger"></span>
+    </div>
+    <div class="col-sm-6 col-md-3 mb-3">
+        <label asp-for="Formulaire.DateFin" class="form-label"></label>
+        <input asp-for="Formulaire.DateFin" class="form-control" />
+        <span asp-validation-for="Formulaire.DateFin" class="text-danger"></span>
+    </div>
+    <div class="col-sm-6 col-md-3 mb-3">
+        <label asp-for="Formulaire.Tarif" class="form-label"></label>
+        <input asp-for="Formulaire.Tarif" type="number" class="form-control" min="0" step="0.01" />
+        <span asp-validation-for="Formulaire.Tarif" class="text-danger"></span>
+    </div>
+    <div class="col-sm-6 col-md-3 mb-3">
+        <label asp-for="Formulaire.NbPlaces" class="form-label"></label>
+        <input asp-for="Formulaire.NbPlaces" type="number" class="form-control" min="1" step="1" />
+        <span asp-validation-for="Formulaire.NbPlaces" class="text-danger"></span>
+    </div>
+</div>
+<h2 class="h5">Séances</h2>
+@for (int i = 0; i < Model.Formulaire.Seances.Count; i++)
+{
+    <fieldset class="row align-items-start border rounded mx-0 mb-3 pt-3">
+        <legend class="visually-hidden">Séance @(i + 1)</legend>
+        <div class="col-md-4 mb-3">
+            <label asp-for="Formulaire.Seances[i].Debut" class="form-label"></label>
+            <input asp-for="Formulaire.Seances[i].Debut" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+            <span asp-validation-for="Formulaire.Seances[i].Debut" class="text-danger"></span>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="Formulaire.Seances[i].Fin" class="form-label"></label>
+            <input asp-for="Formulaire.Seances[i].Fin" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+            <span asp-validation-for="Formulaire.Seances[i].Fin" class="text-danger"></span>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label asp-for="Formulaire.Seances[i].SalleId" class="form-label"></label>
+            <select asp-for="Formulaire.Seances[i].SalleId" asp-items="Model.Salles" class="form-select">
+                <option value="">Choisir une salle</option>
+            </select>
+            <span asp-validation-for="Formulaire.Seances[i].SalleId" class="text-danger"></span>
+        </div>
+        @if (Model.Formulaire.Seances.Count > 1)
+        {
+            <div class="col-12 mb-3">
+                <button type="submit" class="btn btn-sm btn-outline-danger" asp-page-handler="RetirerSeance" asp-route-index="@i">Retirer la séance @(i + 1)</button>
+            </div>
+        }
+    </fieldset>
+}
+<button type="submit" class="btn btn-outline-primary mb-4" asp-page-handler="AjouterSeance">Ajouter une séance</button>
+<div>
+    <button type="submit" class="btn btn-primary" id="enregistrer">Proposer la session au formateur</button>
+    <a class="btn btn-outline-secondary" asp-page="Index">Annuler</a>
+</div>
