@@ -1,0 +1,31 @@
+@{
+    var pageCourante = ViewContext.RouteData.Values["page"]?.ToString();
+}
+<nav class="navbar navbar-expand-md navbar-dark bg-primary" aria-label="Menu principal">
+    <div class="container">
+        <a class="navbar-brand" asp-page="/Index">Centre de formation</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Afficher le menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav me-auto">
+                @foreach (var entree in Menu.GetEntrees(User.GetRole()))
+                {
+                    var active = entree.Page == pageCourante;
+                    <li class="nav-item">
+                        <a class="nav-link @(active ? "active" : "")" asp-page="@entree.Page"
+                           aria-current="@(active ? "page" : null)">@entree.Libelle</a>
+                    </li>
+                }
+            </ul>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <span class="navbar-text me-3">@User.Identity.Name</span>
+                <form method="post" asp-page="/Deconnexion">
+                    <button type="submit" class="btn btn-outline-light btn-sm">Se déconnecter</button>
+                </form>
+            }
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,54 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Sessions";
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Sessions</h1>
+    <a class="btn btn-primary" asp-page="Planifier">Planifier une session</a>
+</div>
+@if (Model.Sessions.Count == 0)
+{
+    <p>Aucune session n'est planifiée.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Formation</th>
+                    <th scope="col">Dates</th>
+                    <th scope="col">Formateur</th>
+                    <th scope="col" class="text-end">Tarif</th>
+                    <th scope="col" class="text-end">Places</th>
+                    <th scope="col">Statut</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var session in Model.Sessions)
+                {
+                    <tr>
+                        <td>@session.Formation.Titre</td>
+                        <td>du @session.DateDebut.ToString("dd/MM/yyyy") au @session.DateFin.ToString("dd/MM/yyyy")</td>
+                        <td>@session.Formateur.Prenom @session.Formateur.Nom</td>
+                        <td class="text-end text-nowrap">@session.Tarif.ToString("N2")</td>
+                        <td class="text-end">@session.NbPlaces</td>
+                        <td>@session.Statut.Libelle()</td>
+                        <td>
+                            @if (session.Statut == StatutSession.Refusee)
+                            {
+                                <a class="btn btn-sm btn-outline-primary" asp-page="Modifier" asp-route-id="@session.Id">Modifier</a>
+                            }
+                            @if (session.Statut == StatutSession.Acceptee)
+                            {
+                                <a class="btn btn-sm btn-success" asp-page="Publier" asp-route-id="@session.Id">Publier</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

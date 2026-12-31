@@ -1,0 +1,12 @@
+@model SalleFormulaire
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+<div class="mb-3">
+    <label asp-for="Nom" class="form-label"></label>
+    <input asp-for="Nom" class="form-control" maxlength="100" />
+    <span asp-validation-for="Nom" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Capacite" class="form-label"></label>
+    <input asp-for="Capacite" type="number" class="form-control" min="1" step="1" />
+    <span asp-validation-for="Capacite" class="text-danger"></span>
+</div>
