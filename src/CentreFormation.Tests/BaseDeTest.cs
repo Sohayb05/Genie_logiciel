@@ -11,7 +11,7 @@ public abstract class BaseDeTest
 
     private static readonly string? ConnectionString = new ConfigurationBuilder()
         .SetBasePath(AppContext.BaseDirectory)
-        .AddJsonFile("appsettings.Local.json", optional: true)
+        .AddJsonFile("appsettings.Tests.Local.json", optional: true)
         .Build()
         .GetConnectionString("MySqlConnection");
 

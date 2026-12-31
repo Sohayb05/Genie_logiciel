@@ -22,7 +22,7 @@
 
   <!-- Chaîne de connexion de la base de test : ce fichier n'est jamais versionné. -->
   <ItemGroup>
-    <None Update="appsettings.Local.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="appsettings.Tests.Local.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
