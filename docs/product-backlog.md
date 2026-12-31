@@ -205,6 +205,8 @@ Les story points sont une **proposition de départ**. L'équipe doit les confirm
   - **Étant donné** une salle et un formateur libres, **quand** le responsable saisit la formation, les dates, les séances, le tarif et le nombre de places, **alors** la session est enregistrée au statut « Proposée » et transmise au formateur
   - **Étant donné** une salle ou un formateur déjà réservé à ces dates, **quand** il enregistre, **alors** l'enregistrement est refusé et le conflit est affiché (RG01)
   - **Étant donné** une date de fin avant la date de début ou un nombre de places nul, **quand** il enregistre, **alors** l'enregistrement est refusé et le champ en erreur est signalé
+  - **Étant donné** une salle de 12 places, **quand** le responsable saisit une session de plus de 12 places, **alors** l'enregistrement est refusé avec un message clair
+  - **Étant donné** une date de début déjà passée, **quand** il enregistre, **alors** l'enregistrement est refusé avec un message clair
 - Tâches techniques (13 h) :
   - Pages (présentation) : formulaire de session avec ses séances et affichage des conflits (3 h)
   - Service (métier) : `ISessionService.PlanifierSession` et `GetConflits` (4 h)
