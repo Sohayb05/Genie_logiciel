@@ -1,7 +1,7 @@
 # Règles du projet
 
 Application web de gestion d'un **centre de formation** (projet universitaire de Génie Logiciel, équipe de 6).
-L'ancien sujet, la gestion de stock, est abandonné : ignorer les issues #1 à #39.
+Les issues #1 à #39 sont fermées et concernent un sujet abandonné : les ignorer.
 
 ## À lire avant de travailler
 
